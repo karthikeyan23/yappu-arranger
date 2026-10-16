@@ -89,8 +89,13 @@ def test_thirukkural_391_seven_seers():
     assert [adi.name for adi in result.adis] == ["அளவடி", "சிந்தடி"]
     lines = result.notation.splitlines()
     assert len(lines) == 2
+    assert result.poem == "கற்க கசடறக் கற்பவை கற்றபின்\nநிற்க அதற்குத் தக"
+    assert "|" not in result.poem
     assert lines[0].replace("|", "") == "கற்க கசடறக் கற்பவை கற்றபின்"
     assert lines[1].replace("|", "") == "நிற்க அதற்குத் தக"
+    first = result.seers[0].asais[0]
+    assert first.glyphs == "கற்"
+    assert first.to_dict()["token_indices"] == [0, 1]
     assert any(t.algorithm == "Iyarseer Vendhalai" for t in result.thalai)
     assert any(t.algorithm == "Venseer Vendhalai" for t in result.thalai)
     assert result.maathirai
@@ -108,6 +113,7 @@ def test_parse_result_fields():
         "adis",
         "violations",
         "notation",
+        "poem",
         "maathirai",
         "thodai",
     ):

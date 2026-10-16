@@ -6,11 +6,10 @@
   <title>யாப்பு அளவி — ஒலிப்புப் பாகுபாடு</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;650;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@600;700&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --bg: #f4efe6;
-      --bg-2: #ebe3d4;
+      --bg: #f3eee4;
       --paper: #fffdf8;
       --ink: #1b1510;
       --muted: #6d6358;
@@ -22,42 +21,51 @@
       --bad: #b42318;
       --bad-bg: #fde8e6;
       --chip: #f3eadb;
-      --shadow: 0 16px 40px rgba(60, 40, 16, .08);
-      --radius: 18px;
+      --ner: #1f4f7a;
+      --ner-bg: #e6f0f8;
+      --nirai: #7a4a12;
+      --nirai-bg: #f8ecd8;
+      --shadow: 0 10px 28px rgba(60, 40, 16, .07);
+      --radius: 16px;
+      --tamil: "Noto Sans Tamil", "Tamil Sangam MN", "Tamil MN", "Nirmala UI", sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; }
     body {
-      font-family: "Noto Sans Tamil", "Tamil MN", "Nirmala UI", sans-serif;
+      font-family: var(--tamil);
       background:
-        radial-gradient(1200px 500px at 10% -10%, #fff8ee, transparent 50%),
-        radial-gradient(900px 400px at 110% 0%, #f3d9c4, transparent 45%),
+        radial-gradient(900px 420px at 8% -12%, #fff8ee, transparent 52%),
+        radial-gradient(720px 340px at 108% 0%, #f3d9c4, transparent 46%),
         var(--bg);
       color: var(--ink);
     }
-    .wrap { width: min(1080px, calc(100% - 1.5rem)); margin: 0 auto; padding: 1.4rem 0 3rem; }
-    header { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-end; margin-bottom: 1.25rem; }
-    header h1 {
-      font-family: "Noto Serif Tamil", "Tamil MN", serif;
-      font-size: clamp(1.6rem, 3vw, 2.15rem);
-      font-weight: 700;
-      margin: 0 0 .2rem;
-      letter-spacing: .01em;
+    .wrap { width: min(1040px, calc(100% - 1.4rem)); margin: 0 auto; padding: 1.1rem 0 2.4rem; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: .85rem;
+      align-items: flex-end;
+      margin-bottom: .95rem;
     }
-    header p { margin: 0; color: var(--muted); line-height: 1.55; }
+    header h1 {
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+      font-weight: 700;
+      margin: 0 0 .15rem;
+    }
+    header p { margin: 0; color: var(--muted); line-height: 1.5; font-size: .95rem; }
     .mark {
-      font-size: .78rem;
+      font-size: .75rem;
       color: var(--accent);
       border: 1px solid #efc2ad;
       background: #fff4ee;
-      padding: .28rem .55rem;
+      padding: .24rem .5rem;
       border-radius: 999px;
       white-space: nowrap;
     }
     .inputs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+      gap: .75rem;
     }
     .card {
       background: var(--paper);
@@ -65,141 +73,201 @@
       border-radius: var(--radius);
       box-shadow: var(--shadow);
     }
-    .field { padding: 1rem 1rem 1.05rem; }
+    .field { padding: .85rem .9rem .95rem; }
     label {
       display: flex;
       justify-content: space-between;
-      gap: .75rem;
+      gap: .6rem;
       align-items: baseline;
       font-weight: 600;
-      margin-bottom: .55rem;
+      margin-bottom: .45rem;
+      font-size: .95rem;
     }
-    label span { color: var(--muted); font-weight: 400; font-size: .86rem; }
+    label span { color: var(--muted); font-weight: 400; font-size: .8rem; }
     textarea {
       width: 100%;
-      min-height: 8.4rem;
+      min-height: 7.2rem;
       resize: vertical;
       border: 1px solid var(--line);
       background: #fffaf2;
       color: var(--ink);
       border-radius: 12px;
-      padding: .85rem .9rem;
+      padding: .7rem .8rem;
       font: inherit;
-      font-size: 1.18rem;
-      line-height: 1.75;
+      font-size: 1.12rem;
+      line-height: 1.7;
+      letter-spacing: 0;
     }
-    #continuous { font-family: "Noto Serif Tamil", "Tamil MN", serif; }
     textarea:focus { outline: 2px solid #e7b298; border-color: #d98962; }
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: .7rem;
+      gap: .6rem;
       align-items: center;
-      margin: 1rem 0 1.2rem;
+      margin: .85rem 0 1rem;
     }
-    button {
-      font: inherit;
-      border: 0;
-      cursor: pointer;
-    }
+    button { font: inherit; border: 0; cursor: pointer; }
     #parse {
       background: var(--accent);
       color: var(--accent-ink);
-      padding: .7rem 1.25rem;
+      padding: .62rem 1.15rem;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
     #parse:disabled { opacity: .55; cursor: wait; }
-    .ghost {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--line);
-      padding: .62rem .95rem;
-      border-radius: 999px;
-    }
-    #status { color: var(--muted); }
-    #result { padding: 1.15rem 1.2rem 1.4rem; min-height: 12rem; }
+    #status { color: var(--muted); font-size: .9rem; }
+    #result { padding: 1rem 1.05rem 1.15rem; min-height: 11rem; }
     .empty, .loading, .error {
-      min-height: 10rem;
+      min-height: 8.5rem;
       display: grid;
       place-content: center;
       text-align: center;
-      gap: .35rem;
+      gap: .3rem;
       color: var(--muted);
-      padding: 1.5rem;
+      padding: 1.2rem;
     }
-    .empty strong, .loading strong { color: var(--ink); font-size: 1.15rem; }
-    .error { color: var(--bad); background: var(--bad-bg); border-radius: 14px; }
-    .notation {
-      font-family: "Noto Serif Tamil", "Tamil MN", serif;
-      font-size: clamp(1.35rem, 3vw, 1.8rem);
-      line-height: 1.9;
+    .empty strong, .loading strong { color: var(--ink); font-size: 1.08rem; }
+    .error { color: var(--bad); background: var(--bad-bg); border-radius: 12px; }
+    .poem {
+      font-family: "Noto Serif Tamil", "Noto Sans Tamil", "Tamil Sangam MN", "Tamil MN", serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+      line-height: 2.05;
       white-space: pre-wrap;
       background: linear-gradient(180deg, #fff8ee, #fff);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1rem 1.1rem;
-      margin: 0 0 1.1rem;
+      border-radius: 12px;
+      padding: .85rem 1rem;
+      margin: 0;
+      letter-spacing: 0;
     }
-    .section { margin-top: 1.15rem; }
+    .asai-line {
+      white-space: pre-wrap;
+      color: var(--muted);
+      font-size: .98rem;
+      line-height: 1.75;
+      letter-spacing: 0;
+      margin: .55rem 0 0;
+    }
+    .section { margin-top: 1.05rem; }
     .section h2 {
-      margin: 0 0 .55rem;
-      font-size: .92rem;
-      letter-spacing: .04em;
+      margin: 0 0 .5rem;
+      font-size: .82rem;
       color: var(--muted);
       font-weight: 600;
     }
-    .seers {
+    .seer-block {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: .55rem .6rem .6rem;
+      margin-bottom: .55rem;
+      background: #fffaf3;
+    }
+    .seer-head {
       display: flex;
       flex-wrap: wrap;
-      gap: .5rem;
+      gap: .35rem .7rem;
+      align-items: baseline;
+      margin-bottom: .45rem;
+      font-size: .9rem;
     }
-    .seer {
+    .seer-head b { font-weight: 700; }
+    .seer-head .muted { color: var(--muted); }
+    .asai-row {
+      display: grid;
+      grid-template-columns: minmax(4.6rem, 6.4rem) 3.6rem minmax(7.5rem, 11rem) 1fr auto;
+      gap: .45rem .65rem;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #eee4d4;
+      border-radius: 10px;
+      padding: .42rem .55rem;
+      margin-bottom: .35rem;
+    }
+    .asai-row:last-child { margin-bottom: 0; }
+    .asai-glyphs {
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.4;
+    }
+    .kind {
+      display: inline-block;
+      border-radius: 999px;
+      padding: .12rem .42rem;
+      font-size: .72rem;
+      font-weight: 600;
+      text-align: center;
+      width: fit-content;
+    }
+    .kind.ner { background: var(--ner-bg); color: var(--ner); }
+    .kind.nirai { background: var(--nirai-bg); color: var(--nirai); }
+    .template { color: #4d453c; font-size: .88rem; }
+    .beats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .28rem;
+      justify-content: flex-end;
+    }
+    .beat {
       background: var(--chip);
       border-radius: 999px;
-      padding: .35rem .7rem;
-      font-size: .95rem;
+      padding: .16rem .45rem;
+      font-size: .75rem;
+      color: #4d453c;
+      letter-spacing: 0;
     }
-    .seer b { font-weight: 700; margin-right: .25rem; }
-    .thalai { display: grid; gap: .45rem; }
+    .beat b { font-weight: 700; margin-right: .15rem; }
+    .clock {
+      font-weight: 700;
+      font-size: .92rem;
+      min-width: 2.2rem;
+      text-align: right;
+      color: var(--ink);
+    }
+    .seers, .adis, .thodai {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+    .seer, .pill {
+      background: var(--chip);
+      border-radius: 999px;
+      padding: .32rem .65rem;
+      font-size: .9rem;
+    }
+    .seer b { font-weight: 700; margin-right: .2rem; }
+    .thalai { display: grid; gap: .38rem; padding: 0; margin: 0; }
     .thalai li {
       list-style: none;
       display: flex;
-      gap: .65rem;
+      gap: .55rem;
       align-items: flex-start;
-      padding: .65rem .75rem;
-      border-radius: 12px;
-    }
-    .thalai { padding: 0; margin: 0; }
-    .ok { background: var(--good-bg); color: var(--good); }
-    .bad { background: var(--bad-bg); color: var(--bad); }
-    .adis, .thodai, .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .5rem;
-    }
-    .pill {
-      background: var(--chip);
-      border-radius: 12px;
-      padding: .45rem .7rem;
+      padding: .5rem .65rem;
+      border-radius: 10px;
       font-size: .92rem;
     }
-    .chip {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: .28rem .6rem;
-      font-size: .82rem;
-      color: #4d453c;
-    }
+    .ok { background: var(--good-bg); color: var(--good); }
+    .bad { background: var(--bad-bg); color: var(--bad); }
     .violations { color: var(--bad); padding-left: 1.1rem; }
-    footer { margin-top: 1.2rem; color: var(--muted); font-size: .82rem; }
+    footer { margin-top: 1rem; color: var(--muted); font-size: .78rem; }
     @media (max-width: 800px) {
       header { flex-direction: column; align-items: flex-start; }
       .inputs { grid-template-columns: 1fr; }
-      textarea { min-height: 6.5rem; }
+      textarea { min-height: 5.6rem; }
       #parse { width: 100%; }
+      .asai-row {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas:
+          "glyphs kind clock"
+          "template template template"
+          "beats beats beats";
+      }
+      .asai-glyphs { grid-area: glyphs; }
+      .kind { grid-area: kind; }
+      .template { grid-area: template; }
+      .beats { grid-area: beats; justify-content: flex-start; }
+      .clock { grid-area: clock; }
     }
   </style>
 </head>
@@ -208,7 +276,7 @@
     <header>
       <div>
         <h1>யாப்பு அளவி</h1>
-        <p>இடைவெளியுடன் எழுதுங்கள். தொடர்ச்சியான எழுத்துக்களாக அசை · சீர் · தளை · அடி பாகுபடும்.</p>
+        <p>இடைவெளியுடன் எழுதுங்கள். தொடர் எழுத்தில் அசை · மாத்திரை · சீர் · தளை · அடி பாகுபடும்.</p>
       </div>
       <div class="mark">அகராதி இல்லை · ஒலிப்பு மட்டும்</div>
     </header>
@@ -230,11 +298,12 @@
     </div>
 
     <section class="card" id="result" aria-live="polite"></section>
-    <footer>| அசை &nbsp; இடைவெளி சீர் &nbsp; புதிய வரி அடி &nbsp; · &nbsp; துறை 43173</footer>
+    <footer>இடைவெளி சீர் · புதிய வரி அடி · | அசைக்கு இடையே மட்டும் · துறை 43173</footer>
   </div>
   <script>
     const SEED_SPACED = "கற்க கசடறக் கற்பவை கற்றபின் நிற்க அதற்குத் தக";
     const WS = /[\s\u200B\u200C\u200D\uFEFF]/g;
+    const CLOCK = { 0.25: "¼", 0.5: "½", 0.75: "¾", 1: "1", 1.25: "1¼", 1.5: "1½", 1.75: "1¾", 2: "2", 2.5: "2½", 3: "3", 3.5: "3½" };
     const source = document.getElementById("source");
     const continuous = document.getElementById("continuous");
     const parseBtn = document.getElementById("parse");
@@ -249,37 +318,95 @@
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[ch]));
     }
-    function setContinuous(value, caretFrom) {
-      const next = stripWs(value);
-      const pos = stripWs((caretFrom || "").slice(0, (continuous.selectionStart || 0))).length;
-      continuous.value = next;
-      const at = Math.min(pos, next.length);
-      continuous.setSelectionRange(at, at);
+    function fmtClock(n) {
+      const v = Number(n);
+      return CLOCK[v] !== undefined ? CLOCK[v] : String(v);
+    }
+    function setContinuous(value) {
+      continuous.value = stripWs(value);
+    }
+    function poemText(data) {
+      if (data.poem) return data.poem;
+      return (data.adis || []).map((adi) =>
+        (adi.seers || []).map((seer) => seerGlyphs(seer)).join(" ")
+      ).join("\n");
+    }
+    function seerGlyphs(seer) {
+      if (seer.glyphs) return seer.glyphs;
+      return (seer.asais || []).map((asai) => asai.glyphs || "").join("");
+    }
+    function asaiLine(data) {
+      return (data.adis || []).map((adi) =>
+        (adi.seers || []).map((seer) =>
+          (seer.asais || []).map((asai) => asai.glyphs || "").join("|")
+        ).join(" ")
+      ).join("\n");
+    }
+    function maathiraiByIndex(list) {
+      const map = {};
+      (list || []).forEach((item) => { map[item.token_index] = item; });
+      return map;
+    }
+    function asaiBeats(asai, byIndex) {
+      if (asai.maathirai && asai.maathirai.length) return asai.maathirai;
+      const idxs = asai.token_indices || (asai.tokens || []).map((t) => t.index);
+      return idxs.map((i) => byIndex[i]).filter(Boolean);
     }
 
-    source.addEventListener("input", () => {
-      continuous.value = stripWs(source.value);
-    });
-    continuous.addEventListener("input", () => {
-      setContinuous(continuous.value, continuous.value);
-    });
+    source.addEventListener("input", () => setContinuous(source.value));
+    continuous.addEventListener("input", () => setContinuous(continuous.value));
 
     function emptyState() {
       result.innerHTML = '<div class="empty"><strong>இன்னும் அளவீடு இல்லை</strong><div>மேலே பாடலை எழுதி «அளவிடு» அழுத்தவும்.</div></div>';
     }
     function loadingState() {
-      result.innerHTML = '<div class="loading"><strong>அளவிடுகிறது…</strong><div>அசைகளையும் சீர்களையும் தொகுக்கிறோம்.</div></div>';
+      result.innerHTML = '<div class="loading"><strong>அளவிடுகிறது…</strong><div>அசைகளையும் மாத்திரைகளையும் தொகுக்கிறோம்.</div></div>';
     }
     function errorState(message) {
       result.innerHTML = '<div class="error"><strong>அளவிட இயலவில்லை</strong><div>' +
         escapeHtml(message || "பாடலைச் சரிபார்த்து மீண்டும் முயலவும்.") + "</div></div>";
     }
 
+    function renderAsaiRow(asai, byIndex) {
+      const beats = asaiBeats(asai, byIndex);
+      const total = beats.reduce((sum, m) => sum + Number(m.clock || 0), 0);
+      const chips = beats.map((m) =>
+        '<span class="beat"><b>' + escapeHtml(m.glyph) + "</b>" +
+        escapeHtml(m.tamil) + " " + fmtClock(m.clock) + "</span>"
+      ).join("");
+      const kind = asai.kind === "nirai" ? "nirai" : "ner";
+      const kindTa = kind === "nirai" ? "நிரை" : "நேர்";
+      return '<div class="asai-row">' +
+        '<div class="asai-glyphs">' + escapeHtml(asai.glyphs || "") + "</div>" +
+        '<span class="kind ' + kind + '">' + kindTa + "</span>" +
+        '<div class="template">' + escapeHtml(asai.template || "") + "</div>" +
+        '<div class="beats">' + chips + "</div>" +
+        '<div class="clock">' + fmtClock(total) + "</div>" +
+        "</div>";
+    }
+
     function render(data) {
-      const notation = escapeHtml(data.notation || "");
+      const byIndex = maathiraiByIndex(data.maathirai);
+      const poem = escapeHtml(poemText(data));
+      const asais = escapeHtml(asaiLine(data));
+      let seerNo = 0;
+      const asaiBlocks = (data.adis || []).map((adi) => {
+        const groups = (adi.seers || []).map((seer) => {
+          seerNo += 1;
+          const rows = (seer.asais || []).map((asai) => renderAsaiRow(asai, byIndex)).join("");
+          const beats = (seer.asais || []).flatMap((asai) => asaiBeats(asai, byIndex));
+          const total = beats.reduce((sum, m) => sum + Number(m.clock || 0), 0);
+          return '<div class="seer-block"><div class="seer-head"><b>' +
+            seerNo + " " + escapeHtml(seer.name || "சீர்") +
+            "</b><span>" + escapeHtml(seerGlyphs(seer)) +
+            '</span><span class="muted">' + fmtClock(total) +
+            " மாத்திரை</span></div>" + rows + "</div>";
+        }).join("");
+        return groups;
+      }).join("");
       const seers = (data.seers || []).map((seer, i) =>
         '<span class="seer"><b>' + (i + 1) + "</b>" + escapeHtml(seer.name) +
-        " · " + escapeHtml(seer.notation) + "</span>"
+        " · " + escapeHtml(seerGlyphs(seer)) + "</span>"
       ).join("");
       const thalai = (data.thalai || []).map((link) =>
         '<li class="' + (link.satisfied ? "ok" : "bad") + '"><span>' +
@@ -296,20 +423,19 @@
         '<span class="pill">' + escapeHtml(hit.tamil) + " · " +
         escapeHtml(hit.value) + "</span>"
       ).join("");
-      const chips = (data.maathirai || []).map((m) =>
-        '<span class="chip">' + escapeHtml(m.glyph) + " " +
-        escapeHtml(m.tamil) + " " + m.clock + "</span>"
-      ).join("");
       const vios = (data.violations || []).map((v) =>
         "<li>" + escapeHtml(v.code) + ": " + escapeHtml(v.message) + "</li>"
       ).join("");
       result.innerHTML =
-        '<div class="notation">' + notation + "</div>" +
-        (seers ? '<div class="section"><h2>சீர்கள்</h2><div class="seers">' + seers + "</div></div>" : "") +
+        '<div class="section" style="margin-top:0"><h2>இறுதிப் பாடல்</h2>' +
+        '<div class="poem" id="final-poem">' + poem + "</div>" +
+        (asais ? '<div class="asai-line" id="asai-line">' + asais + "</div>" : "") +
+        "</div>" +
+        (asaiBlocks ? '<div class="section"><h2>அசை · மாத்திரை</h2>' + asaiBlocks + "</div>" : "") +
+        (seers ? '<div class="section"><h2>சீர்</h2><div class="seers">' + seers + "</div></div>" : "") +
         (thalai ? '<div class="section"><h2>தளை</h2><ul class="thalai">' + thalai + "</ul></div>" : "") +
         (adis ? '<div class="section"><h2>அடி</h2><div class="adis">' + adis + "</div></div>" : "") +
         (thodai ? '<div class="section"><h2>தொடை</h2><div class="thodai">' + thodai + "</div></div>" : "") +
-        (chips ? '<div class="section"><h2>மாத்திரை</h2><div class="chips">' + chips + "</div></div>" : "") +
         (vios ? '<div class="section"><h2>விதி மீறல்கள்</h2><ul class="violations">' + vios + "</ul></div>" : "");
     }
 

@@ -21,6 +21,9 @@ def test_playground_page():
     assert 'id="continuous"' in res.text
     assert SEED_SPACED in res.text
     assert "இன்னும் அளவீடு இல்லை" in res.text
+    assert "இறுதிப் பாடல்" in res.text
+    assert "அசை · மாத்திரை" in res.text
+    assert "Noto Sans Tamil" in res.text
 
 
 def test_strip_whitespace_includes_zwsp():
@@ -41,6 +44,10 @@ def test_parse_endpoint_kural_391():
         "மலர்",
     ]
     assert [a["name"] for a in body["adis"]] == ["அளவடி", "சிந்தடி"]
+    assert body["poem"] == "கற்க கசடறக் கற்பவை கற்றபின்\nநிற்க அதற்குத் தக"
+    assert "|" not in body["poem"]
+    assert body["seers"][0]["asais"][0]["glyphs"] == "கற்"
+    assert body["seers"][0]["asais"][0]["token_indices"] == [0, 1]
     assert body["notation"].splitlines()[0].replace("|", "") == "கற்க கசடறக் கற்பவை கற்றபின்"
 
 

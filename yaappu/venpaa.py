@@ -6,10 +6,15 @@ parse_venpaa(text) -> ParseResult
 from __future__ import annotations
 
 from yaappu.maathirai import classify_maathirai
-from yaappu.models import ParseResult
+from yaappu.models import Adi, ParseResult
 from yaappu.thalai import beam_seers
 from yaappu.thodai import find_thodai
 from yaappu.tokenize import tokenize
+
+
+def format_poem(adis: list[Adi]) -> str:
+    """Seer spaces and adi newlines only — never insert `|` inside a cluster."""
+    return "\n".join(" ".join(seer.glyphs for seer in adi.seers) for adi in adis)
 
 
 def parse_venpaa(text: str) -> ParseResult:
@@ -27,6 +32,7 @@ def parse_venpaa(text: str) -> ParseResult:
         adis=beam.adis,
         violations=beam.violations,
         notation=notation,
+        poem=format_poem(beam.adis),
         kutriyal=beam.kutriyal,
         maathirai=classify_maathirai(tokens, kutriyal_idx),
         thodai=find_thodai(beam.seers, beam.adis),

@@ -66,6 +66,11 @@ class Asai:
             "pattern": self.pattern,
             "template": self.template,
             "alabedhai": self.alabedhai,
+            "token_indices": [t.index for t in self.tokens],
+            "tokens": [
+                {"glyph": t.glyph, "kind": t.kind, "index": t.index}
+                for t in self.tokens
+            ],
         }
 
 
@@ -189,6 +194,7 @@ class ParseResult:
     adis: list[Adi]
     violations: list[Violation]
     notation: str
+    poem: str = ""
     kutriyal: list[KutriyalDecision] = field(default_factory=list)
     maathirai: list[Maathirai] = field(default_factory=list)
     thodai: list[ThodaiHit] = field(default_factory=list)
@@ -196,6 +202,7 @@ class ParseResult:
     def to_dict(self) -> dict[str, Any]:
         return {
             "text": self.text,
+            "poem": self.poem,
             "notation": self.notation,
             "tokens": [
                 {
