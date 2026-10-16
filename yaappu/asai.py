@@ -13,6 +13,7 @@ Hard gates:
 
 from __future__ import annotations
 
+from yaappu.maathirai import is_alabedhai_pair
 from yaappu.models import Asai, Token
 
 NER = "ner"
@@ -66,6 +67,17 @@ def asai_options(
     j = _absorb(tokens, i + 1, packed, otru_like)
     options = [(Asai(tokens=list(packed), kind=NER), j)]
 
+    # Alabedhai (ஓஓதல்): one extra independent uyir of the same family is
+    # a single Asai and does not count toward the 2-vowel Nirai cap.
+    # Elongation sits on the vowel itself (ஆஅ, ஓஓ, ழாஅ) — not across a packed otru.
+    if j == i + 1 and j < n and token_kind(tokens[j], otru_like) in ("kural", "nedil"):
+        if is_alabedhai_pair(first, tokens[j]):
+            alab = list(packed) + [tokens[j]]
+            k = _absorb(tokens, j + 1, alab, otru_like)
+            options.append((Asai(tokens=alab, kind=NER, alabedhai=True), k))
+            return options
+
+    # நெடில்+குறில் is always கா|டு (1+1); Nedil cannot start Nirai.
     if fk == "kural" and j < n and token_kind(tokens[j], otru_like) in ("kural", "nedil"):
         nirai = packed + [tokens[j]]
         k = _absorb(tokens, j + 1, nirai, otru_like)

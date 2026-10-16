@@ -86,16 +86,31 @@ def test_thirukkural_391_seven_seers():
     assert result.seers[0].notation == "கற்|க"
     assert result.seers[-1].name == "மலர்"
     assert result.adis[-1].eetradi
+    assert [adi.name for adi in result.adis] == ["அளவடி", "சிந்தடி"]
     lines = result.notation.splitlines()
     assert len(lines) == 2
     assert lines[0].replace("|", "") == "கற்க கசடறக் கற்பவை கற்றபின்"
     assert lines[1].replace("|", "") == "நிற்க அதற்குத் தக"
+    assert any(t.algorithm == "Iyarseer Vendhalai" for t in result.thalai)
+    assert any(t.algorithm == "Venseer Vendhalai" for t in result.thalai)
+    assert result.maathirai
+    assert {m.cls for m in result.maathirai}
 
 
 def test_parse_result_fields():
     result = parse_venpaa(KURAL_1)
     payload = result.to_dict()
-    for key in ("tokens", "asais", "seers", "thalai", "adis", "violations", "notation"):
+    for key in (
+        "tokens",
+        "asais",
+        "seers",
+        "thalai",
+        "adis",
+        "violations",
+        "notation",
+        "maathirai",
+        "thodai",
+    ):
         assert key in payload
     assert result.tokens
     assert result.asais

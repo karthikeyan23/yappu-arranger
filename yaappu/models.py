@@ -31,6 +31,7 @@ class Token:
 class Asai:
     tokens: list[Token]
     kind: AsaiKind
+    alabedhai: bool = False
 
     @property
     def bit(self) -> int:
@@ -44,12 +45,27 @@ class Asai:
     def pattern(self) -> str:
         return "+".join(t.pattern_name for t in self.tokens)
 
+    @property
+    def template(self) -> str:
+        vocals = [t for t in self.tokens if t.vocalized]
+        has_otru = any(t.kind == "otru" for t in self.tokens)
+        if self.kind == "ner":
+            nedil = bool(vocals and vocals[0].kind == "nedil")
+            if nedil:
+                return "தனிநெடில் ஒற்று" if has_otru else "தனிநெடில்"
+            return "தனிக்குறில் ஒற்று" if has_otru else "தனிக்குறில்"
+        if len(vocals) >= 2 and vocals[1].kind == "nedil":
+            return "குறில்+நெடில் ஒற்று" if has_otru else "குறில்+நெடில்"
+        return "இருக்குறில் ஒற்று" if has_otru else "இருக்குறில்"
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "glyphs": self.glyphs,
             "kind": self.kind,
             "bit": self.bit,
             "pattern": self.pattern,
+            "template": self.template,
+            "alabedhai": self.alabedhai,
         }
 
 
@@ -91,6 +107,8 @@ class ThalaiLink:
     rule: str
     satisfied: bool
     label: str = "வெண்டளை"
+    algorithm: str = "Iyarseer Vendhalai"
+    meter: str = "venpaa"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -111,6 +129,7 @@ class Adi:
     seers: list[Seer]
     index: int
     eetradi: bool = False
+    name: str = ""
 
     @property
     def notation(self) -> str:
@@ -119,6 +138,7 @@ class Adi:
     def to_dict(self) -> dict[str, Any]:
         return {
             "index": self.index,
+            "name": self.name,
             "eetradi": self.eetradi,
             "notation": self.notation,
             "seers": [s.to_dict() for s in self.seers],
@@ -137,6 +157,29 @@ class KutriyalDecision:
 
 
 @dataclass
+class Maathirai:
+    token_index: int
+    glyph: str
+    cls: str
+    tamil: str
+    clock: float
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class ThodaiHit:
+    kind: str
+    tamil: str
+    value: str
+    seer_indices: list[int]
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
 class ParseResult:
     text: str
     tokens: list[Token]
@@ -147,6 +190,8 @@ class ParseResult:
     violations: list[Violation]
     notation: str
     kutriyal: list[KutriyalDecision] = field(default_factory=list)
+    maathirai: list[Maathirai] = field(default_factory=list)
+    thodai: list[ThodaiHit] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -168,4 +213,6 @@ class ParseResult:
             "adis": [a.to_dict() for a in self.adis],
             "violations": [v.to_dict() for v in self.violations],
             "kutriyal": [k.to_dict() for k in self.kutriyal],
+            "maathirai": [m.to_dict() for m in self.maathirai],
+            "thodai": [t.to_dict() for t in self.thodai],
         }

@@ -153,16 +153,25 @@ PLAYGROUND_HTML = """<!DOCTYPE html>
         '</td><td>' + s.class + '</td></tr>').join('');
       const thalai = (d.thalai || []).map(t =>
         '<tr><td class="' + (t.satisfied ? 'ok' : 'bad') + '">' +
-        (t.satisfied ? '✓' : '✗') + '</td><td>' + t.label + '</td><td>' +
+        (t.satisfied ? '✓' : '·') + '</td><td>' + t.label +
+        ' <small>(' + (t.algorithm || '') + ')</small></td><td>' +
         t.prev_name + ' → ' + t.rule + ' → ' + t.next_name + '</td></tr>').join('');
+      const adis = (d.adis || []).map(a =>
+        (a.index+1) + '. ' + (a.name || '') + ' (' + (a.seers||[]).length + ')').join(' · ');
+      const thodai = (d.thodai || []).map(t =>
+        t.tamil + ': ' + t.value).join(' · ');
+      const asais = (d.asais || []).map(a => a.glyphs + ' ' + a.template).join(' · ');
       const vios = (d.violations || []).map(v =>
         '<li class="bad">' + v.code + ': ' + v.message + '</li>').join('');
       const kut = (d.kutriyal || []).map(k =>
         k.glyph + ' @' + k.token_index + ' = ' + k.reading).join(' · ');
       return '<div class="notation">' + escapeHtml(d.notation) + '</div>' +
+        (asais ? '<p>அசை: ' + asais + '</p>' : '') +
         '<table><thead><tr><th>#</th><th>சீர்</th><th>பெயர்</th><th>வகை</th></tr></thead><tbody>' +
         seers + '</tbody></table>' +
         (thalai ? '<h3>தளை</h3><table><tbody>' + thalai + '</tbody></table>' : '') +
+        (adis ? '<p>அடி: ' + adis + '</p>' : '') +
+        (thodai ? '<p>தொடை: ' + thodai + '</p>' : '') +
         (kut ? '<p>குற்றியலுகரம்: ' + kut + '</p>' : '') +
         (vios ? '<h3>Violations</h3><ul>' + vios + '</ul>' : '');
     }

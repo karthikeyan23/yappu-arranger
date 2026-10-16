@@ -7,6 +7,10 @@ def test_cli_prints_notation(capsys):
     out = capsys.readouterr().out
     assert "அக|ர" in out
     assert "மலர்" in out
+    assert "மாத்திரை" in out
+    assert "அசை" in out
+    assert "இயற்சீர் வெண்டளை" in out
+    assert "அளவடி" in out
 
 
 def test_cli_json(capsys):

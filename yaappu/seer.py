@@ -55,9 +55,26 @@ def is_maa(bits: tuple[int, ...]) -> bool:
     return IYARSEER.get(bits, (None, None))[1] == "maa"
 
 
+def is_vila(bits: tuple[int, ...]) -> bool:
+    return IYARSEER.get(bits, (None, None))[1] == "vila"
+
+
 def is_kaai(bits: tuple[int, ...]) -> bool:
     return VENSEER.get(bits, (None, None))[1] == "kaai"
 
 
 def is_eetru_shape(bits: tuple[int, ...]) -> bool:
     return bits in EETRU_SEER
+
+
+def adi_class(n_seers: int) -> str:
+    """குறளடி / சிந்தடி / அளவடி / நெடிலடி / கழிநெடிலடி."""
+    if n_seers <= 2:
+        return "குறளடி"
+    if n_seers == 3:
+        return "சிந்தடி"
+    if n_seers == 4:
+        return "அளவடி"
+    if n_seers == 5:
+        return "நெடிலடி"
+    return "கழிநெடிலடி"

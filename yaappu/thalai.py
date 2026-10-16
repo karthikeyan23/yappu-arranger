@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from yaappu.asai import asai_options, has_intervening_otru
 from yaappu.kutriyal import apply_kutriyal
 from yaappu.models import Adi, Asai, KutriyalDecision, Seer, ThalaiLink, Token, Violation
-from yaappu.seer import classify_seer, is_eetru_shape, is_kaai, is_maa
+from yaappu.seer import adi_class, classify_seer, is_eetru_shape, is_kaai, is_maa, is_vila
 
 BEAM_WIDTH = 2
 THALAI_MAA = "மா முன் நிரை"
@@ -84,9 +84,16 @@ def _lookahead_kinds(tokens: list[Token], start: int) -> set[str]:
 
 def _legal(bits: tuple[int, ...], kinds: set[str], at_end: bool) -> bool:
     if at_end:
-        return is_maa(bits) or is_kaai(bits) or is_eetru_shape(bits)
+        return (
+            is_maa(bits)
+            or is_kaai(bits)
+            or is_vila(bits)
+            or is_eetru_shape(bits)
+        )
     if is_maa(bits):
         return "nirai" in kinds
+    if is_vila(bits):
+        return "ner" in kinds
     if is_kaai(bits):
         return "ner" in kinds
     return False
@@ -119,12 +126,17 @@ def _score_foot(
             )
         return cost, violations, seer
 
-    if seer.seer_class in ("vila", "kani"):
+    if seer.seer_class == "kani":
+        cost += 6
+        violations.append(
+            Violation("kani", f"{seer.name} is Vanjipaa (ஒன்றிய/ஒன்றாத வஞ்சித்தளை)", None)
+        )
+    elif seer.seer_class == "vila" and not at_end and "ner" not in kinds:
         cost += 6
         violations.append(
             Violation(
                 "vila-kani",
-                f"{seer.name} is not a preferred Venpaa body foot",
+                f"{seer.name} needs விளம் முன் நேர் for இயற்சீர் வெண்டளை",
                 None,
             )
         )
@@ -133,6 +145,9 @@ def _score_foot(
     if seer.seer_class == "maa" and "nirai" not in kinds:
         cost += 10
         violations.append(Violation("thalai", f"{seer.name}: {THALAI_MAA} failed", None))
+    elif seer.seer_class == "vila" and "ner" not in kinds:
+        cost += 10
+        violations.append(Violation("thalai", f"{seer.name}: விளம் முன் நேர் failed", None))
     elif seer.seer_class == "kaai" and "ner" not in kinds:
         cost += 10
         violations.append(Violation("thalai", f"{seer.name}: {THALAI_KAAI} failed", None))
@@ -142,7 +157,7 @@ def _score_foot(
 def _expect_after(seer: Seer) -> str | None:
     if seer.seer_class == "maa":
         return "nirai"
-    if seer.seer_class == "kaai":
+    if seer.seer_class in ("kaai", "vila"):
         return "ner"
     return None
 
@@ -201,6 +216,8 @@ def _expand(state: _State, tokens: list[Token]) -> list[_State]:
         packed = sum(1 for a in asais if has_intervening_otru(a))
         if packed:
             cost += 5 * packed
+        if any(a.alabedhai for a in asais):
+            cost -= 2
         seers_after = len(state.seers) + 1
         if at_end:
             if seers_after % 4 == 3:
@@ -246,24 +263,64 @@ def group_adis(seers: list[Seer]) -> list[Adi]:
         shaped = classify_seer(rest[-1].asais, eetru=True)
         rest[-1].name = shaped.name
         rest[-1].seer_class = shaped.seer_class
+    for adi in adis:
+        adi.name = adi_class(len(adi.seers))
     return adis
 
 
+def _body_class(seer: Seer) -> str:
+    if seer.seer_class != "eetru":
+        return seer.seer_class
+    return "maa" if seer.bits and seer.bits[-1] == 1 else "vila"
+
+
+def classify_link(prev: Seer, nxt: Seer) -> ThalaiLink:
+    """Assign one of the seven Thalai labels to a seer junction."""
+    first = nxt.asais[0].kind if nxt.asais else "ner"
+    cls = _body_class(prev)
+    if cls == "maa" and first == "nirai":
+        return ThalaiLink(
+            prev.name, nxt.name, THALAI_MAA, True,
+            "இயற்சீர் வெண்டளை", "Iyarseer Vendhalai", "venpaa",
+        )
+    if cls == "maa" and first == "ner":
+        return ThalaiLink(
+            prev.name, nxt.name, "மா முன் நேர்", False,
+            "நேரோன்றாசிரியத்தளை", "Neronraasiriya", "asiriyappaa",
+        )
+    if cls == "vila" and first == "ner":
+        return ThalaiLink(
+            prev.name, nxt.name, "விளம் முன் நேர்", True,
+            "இயற்சீர் வெண்டளை", "Iyarseer Vendhalai", "venpaa",
+        )
+    if cls == "vila" and first == "nirai":
+        return ThalaiLink(
+            prev.name, nxt.name, "விளம் முன் நிரை", False,
+            "நிரையொன்றாசிரியத்தளை", "Niraiyonraasiriya", "asiriyappaa",
+        )
+    if cls == "kaai" and first == "ner":
+        return ThalaiLink(
+            prev.name, nxt.name, THALAI_KAAI, True,
+            "வெண்சீர் வெண்டளை", "Venseer Vendhalai", "venpaa",
+        )
+    if cls == "kaai" and first == "nirai":
+        return ThalaiLink(
+            prev.name, nxt.name, "காய் முன் நிரை", False,
+            "கலித்தளை", "Kalidhalai", "kalipaa",
+        )
+    if cls == "kani" and first == "nirai":
+        return ThalaiLink(
+            prev.name, nxt.name, "கனி முன் நிரை", False,
+            "ஒன்றிய வஞ்சித்தளை", "Ondriya Vanjithalai", "vanjipaa",
+        )
+    return ThalaiLink(
+        prev.name, nxt.name, "கனி முன் நேர்", False,
+        "ஒன்றாத வஞ்சித்தளை", "Ondraadha Vanjithalai", "vanjipaa",
+    )
+
+
 def _fill_thalai(seers: list[Seer]) -> list[ThalaiLink]:
-    links: list[ThalaiLink] = []
-    for prev, cur in zip(seers, seers[1:]):
-        first = cur.asais[0] if cur.asais else None
-        if first is None:
-            continue
-        if prev.seer_class == "maa":
-            links.append(
-                ThalaiLink(prev.name, cur.name, THALAI_MAA, first.kind == "nirai")
-            )
-        elif prev.seer_class == "kaai":
-            links.append(
-                ThalaiLink(prev.name, cur.name, THALAI_KAAI, first.kind == "ner")
-            )
-    return links
+    return [classify_link(prev, cur) for prev, cur in zip(seers, seers[1:])]
 
 
 def beam_seers(tokens: list[Token], *, width: int = BEAM_WIDTH) -> BeamResult:
