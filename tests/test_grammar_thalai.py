@@ -49,7 +49,19 @@ def test_all_seven_thalai_labels():
         link = classify_link(prev, nxt)
         assert link.algorithm == algo
         assert link.label == label
-        assert link.satisfied is venpaa
+        assert link.satisfied is True
+        assert (link.meter == "venpaa") is venpaa
+
+
+def test_kural_compiles_as_venpaa():
+    from yaappu.venpaa import parse_venpaa
+
+    result = parse_venpaa("கற்ககசடறக்கற்பவைகற்றபின்நிற்கஅதற்குத்தக")
+    assert result.paa["meter"] == "venpaa"
+    assert result.paa["tamil"] == "வெண்பா"
+    assert result.paa["osai"] == "செப்பலோசை"
+    assert result.paa["fits"] is True
+    assert set(result.paa["counts"]) == {"venpaa"}
 
 
 def test_adi_class_names():

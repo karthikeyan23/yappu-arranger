@@ -11,27 +11,54 @@ def _letters(seer: Seer) -> list[Token]:
     return [t for a in seer.asais for t in a.tokens]
 
 
-def first_letter(seer: Seer) -> str | None:
+def _head(seer: Seer) -> Token | None:
     tokens = _letters(seer)
-    if not tokens:
+    return tokens[0] if tokens else None
+
+
+def _second(seer: Seer) -> Token | None:
+    tokens = _letters(seer)
+    return tokens[1] if len(tokens) > 1 else None
+
+
+def first_letter(seer: Seer) -> str | None:
+    """Monai letter: the மெய், or the உயிர் when the foot starts with a vowel."""
+    token = _head(seer)
+    if token is None or token.kind == "otru":
         return None
-    t = tokens[0]
-    return t.consonant or t.vowel or t.glyph[0]
+    return token.consonant or token.vowel
+
+
+def letter_id(token: Token) -> str:
+    """Full எழுத்து. ஒற்று matches only the same ஒற்று, not உயிர்மெய் of that மெய்."""
+    if token.kind == "otru":
+        return "mei:" + (token.consonant or token.glyph)
+    if token.consonant:
+        return f"{token.consonant}:{token.vowel or ''}"
+    return "uyir:" + (token.vowel or token.glyph)
+
+
+def display_letter(token: Token) -> str:
+    if token.kind == "otru":
+        return token.consonant or token.glyph
+    return token.glyph
 
 
 def second_letter(seer: Seer) -> str | None:
-    tokens = _letters(seer)
-    if len(tokens) < 2:
+    token = _second(seer)
+    if token is None:
         return None
-    t = tokens[1]
-    return t.consonant or t.vowel or t.glyph[0]
+    return display_letter(token)
 
 
-def first_length(seer: Seer) -> str | None:
-    for token in _letters(seer):
-        if token.vocalized:
-            return token.kind
-    return None
+def ethukai_key(seer: Seer) -> str | None:
+    """Second எழுத்து plus the first letter's குறில்/நெடில்."""
+    first = _head(seer)
+    second = _second(seer)
+    if first is None or second is None or first.kind == "otru":
+        return None
+    length = "nedil" if first.kind == "nedil" else "kural"
+    return f"{letter_id(second)}|{length}"
 
 
 def last_syllable(seer: Seer) -> str | None:
@@ -77,18 +104,18 @@ def find_thodai(seers: list[Seer], adis: list[Adi] | None = None) -> list[Thodai
 
         ethukai_items = []
         for i, seer in group:
-            second = second_letter(seer)
-            length = first_length(seer)
-            if second and length:
-                ethukai_items.append((i, f"{second}:{length}"))
+            key = ethukai_key(seer)
+            shown = second_letter(seer)
+            if key and shown:
+                ethukai_items.append((i, f"{shown}|{key}"))
         for hit in _group_hits("ethukai", "எதுகை", ethukai_items):
-            hit.value = hit.value.split(":")[0]
+            hit.value = hit.value.split("|", 1)[0]
             hits.append(hit)
 
         iyaibu = [(i, last_syllable(s) or "") for i, s in group]
         hits.extend(_group_hits("iyaibu", "இயைபு", [(i, v) for i, v in iyaibu if v]))
 
-    # Line-to-line எதுகை: first seer of each adi.
+    # அடி மோனை / அடி எதுகை: first seer of each adi only.
     if adis and len(adis) >= 2:
         heads: list[tuple[int, Seer]] = []
         idx = 0
@@ -96,15 +123,24 @@ def find_thodai(seers: list[Seer], adis: list[Adi] | None = None) -> list[Thodai
             if adi.seers:
                 heads.append((idx, adi.seers[0]))
             idx += len(adi.seers)
-        items = []
-        for i, seer in heads:
-            second = second_letter(seer)
-            length = first_length(seer)
-            if second and length:
-                items.append((i, f"{second}:{length}"))
-        for hit in _group_hits("ethukai", "எதுகை", items):
-            hit.value = hit.value.split(":")[0]
-            if hit not in hits and len(hit.seer_indices) >= 2:
+        seen = {(hit.kind, hit.value, tuple(hit.seer_indices)) for hit in hits}
+        monai_heads = [(i, first_letter(s) or "") for i, s in heads]
+        for hit in _group_hits("adi-monai", "மோனை", [(i, v) for i, v in monai_heads if v]):
+            mark = (hit.kind, hit.value, tuple(hit.seer_indices))
+            if mark not in seen:
                 hits.append(hit)
+                seen.add(mark)
+        ethukai_heads = []
+        for i, seer in heads:
+            key = ethukai_key(seer)
+            shown = second_letter(seer)
+            if key and shown:
+                ethukai_heads.append((i, f"{shown}|{key}"))
+        for hit in _group_hits("adi-ethukai", "எதுகை", ethukai_heads):
+            hit.value = hit.value.split("|", 1)[0]
+            mark = (hit.kind, hit.value, tuple(hit.seer_indices))
+            if mark not in seen and len(hit.seer_indices) >= 2:
+                hits.append(hit)
+                seen.add(mark)
 
     return hits

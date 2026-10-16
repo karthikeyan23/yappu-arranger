@@ -12,7 +12,7 @@ from yaappu.venpaa import parse_venpaa
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="yaappu",
-        description="Tamil Yaappu acoustic parser (Venpaa scansion, no dictionary).",
+        description="Tamil Yaappu acoustic parser (Venpaa, Asiriyappa, Kalippa, Vanjippa).",
     )
     parser.add_argument("text", nargs="?", help="Unspaced Tamil (or stdin)")
     parser.add_argument("--json", action="store_true", help="Print ParseResult JSON")
@@ -46,6 +46,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     print(result.notation)
+    if result.paa.get("tamil"):
+        mark = "✓" if result.paa.get("fits") else "·"
+        osai = result.paa.get("osai") or ""
+        print(f"{mark} {result.paa['tamil']}" + (f" · {osai}" if osai else ""))
     if result.maathirai:
         print()
         print("மாத்திரை:")

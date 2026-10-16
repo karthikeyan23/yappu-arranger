@@ -63,6 +63,10 @@ def is_kaai(bits: tuple[int, ...]) -> bool:
     return VENSEER.get(bits, (None, None))[1] == "kaai"
 
 
+def is_kani(bits: tuple[int, ...]) -> bool:
+    return VENSEER.get(bits, (None, None))[1] == "kani"
+
+
 def is_eetru_shape(bits: tuple[int, ...]) -> bool:
     return bits in EETRU_SEER
 

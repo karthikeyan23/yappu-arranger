@@ -1,9 +1,9 @@
 # Yaappu Acoustic Parser
 
-Turns unspaced Tamil into Venpaa scansion using only phonetic and metric rules. No dictionary.
+Turns unspaced Tamil into Yaappu scansion — Venpaa, Asiriyappa, Kalippa, Vanjippa — using only phonetic and metric rules. No dictionary.
 
 ```
-Unspaced Tamil → grapheme tokens → Asai DFA → Seer look-ahead → Venpaa adi
+Unspaced Tamil → grapheme tokens → Asai DFA → Seer look-ahead → Thalai → Paa
 ```
 
 Kutriyalukaram forks feed Seer choice. Notation: `|` Asai boundary, space Seer boundary, newline Adi (4 seers, last line 3).

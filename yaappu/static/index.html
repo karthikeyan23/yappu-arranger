@@ -6,309 +6,892 @@
   <title>யாப்பு அளவி — ஒலிப்புப் பாகுபாடு</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <script>
+    try {
+      var storedTheme = localStorage.getItem("yaappu-theme");
+      if (!storedTheme && matchMedia("(prefers-color-scheme: dark)").matches) storedTheme = "dark";
+      document.documentElement.dataset.theme = storedTheme || "light";
+    } catch (e) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
   <style>
     :root {
-      --bg: #f3eee4;
-      --paper: #fffdf8;
-      --ink: #1b1510;
-      --muted: #6d6358;
-      --line: #ddd2c0;
-      --accent: #c24b1a;
-      --accent-ink: #fff8f3;
-      --good: #1f7a43;
-      --good-bg: #e5f5ea;
-      --bad: #b42318;
-      --bad-bg: #fde8e6;
-      --chip: #f3eadb;
-      --ner: #1f4f7a;
-      --ner-bg: #e6f0f8;
-      --nirai: #7a4a12;
-      --nirai-bg: #f8ecd8;
-      --shadow: 0 10px 28px rgba(60, 40, 16, .07);
-      --radius: 16px;
+      --bg: #f3efe8;
+      --manuscript: #f7f3ec;
+      --proof: #faf8f5;
+      --panel: #fffdfb;
+      --ink: #1c1712;
+      --muted: #6f675c;
+      --line: #e4dcd0;
+      --accent: #c2410c;
+      --accent-ink: #fff7f3;
+      --good: #146c32;
+      --good-bg: #e7f6ec;
+      --bad: #a61b12;
+      --bad-bg: #fdeceb;
+      --chip: #efe6d8;
+      --ner: #1d4e89;
+      --ner-bg: #e7f0f8;
+      --nirai: #8a4b12;
+      --nirai-bg: #f8ecda;
+      --maa: #2c5f8a;
+      --vila: #1f7a6b;
+      --kaai: #b86a12;
+      --kani: #a33b55;
+      --eetru: #6d4ea8;
+      --shadow: 0 1px 0 rgba(28, 23, 18, .04);
       --tamil: "Noto Sans Tamil", "Tamil Sangam MN", "Tamil MN", "Nirmala UI", sans-serif;
+      color-scheme: light;
+    }
+    html[data-theme="dark"] {
+      --bg: #100e0c;
+      --manuscript: #181613;
+      --proof: #12110f;
+      --panel: #221f1b;
+      --ink: #f4efe8;
+      --muted: #b3a89c;
+      --line: #3a342c;
+      --accent: #e07a45;
+      --accent-ink: #1c100b;
+      --good: #8ed7a8;
+      --good-bg: #173224;
+      --bad: #ffb4ac;
+      --bad-bg: #3d1d1a;
+      --chip: #2c2822;
+      --ner: #9ec4ea;
+      --ner-bg: #1a3146;
+      --nirai: #f0c48a;
+      --nirai-bg: #3a2a16;
+      --maa: #7eb0d8;
+      --vila: #7dcec2;
+      --kaai: #e2b06a;
+      --kani: #e7a0b2;
+      --eetru: #c4b0e6;
+      --shadow: none;
+      color-scheme: dark;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; }
     body {
       font-family: var(--tamil);
-      background:
-        radial-gradient(900px 420px at 8% -12%, #fff8ee, transparent 52%),
-        radial-gradient(720px 340px at 108% 0%, #f3d9c4, transparent 46%),
-        var(--bg);
+      background: var(--bg);
       color: var(--ink);
     }
-    .wrap { width: min(1040px, calc(100% - 1.4rem)); margin: 0 auto; padding: 1.1rem 0 2.4rem; }
-    header {
+    button, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .app {
+      display: grid;
+      grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .composer {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      background: var(--manuscript);
+      border-right: 1px solid var(--line);
+      padding: 1.25rem 1.15rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+    }
+    .brand {
       display: flex;
       justify-content: space-between;
-      gap: .85rem;
-      align-items: flex-end;
-      margin-bottom: .95rem;
+      gap: .75rem;
+      align-items: flex-start;
     }
-    header h1 {
-      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
-      font-weight: 700;
-      margin: 0 0 .15rem;
-    }
-    header p { margin: 0; color: var(--muted); line-height: 1.5; font-size: .95rem; }
     .mark {
-      font-size: .75rem;
-      color: var(--accent);
-      border: 1px solid #efc2ad;
-      background: #fff4ee;
-      padding: .24rem .5rem;
-      border-radius: 999px;
-      white-space: nowrap;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: var(--proof);
+      font-family: var(--tamil);
+      font-weight: 700;
+      font-size: 1.05rem;
+      flex: none;
     }
-    .inputs {
+    .brand-text { min-width: 0; }
+    h1 {
+      font-family: var(--tamil);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .lede {
+      margin: .28rem 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.55;
+    }
+    .theme {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 999px;
+      padding: .28rem .62rem;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--muted);
+      flex: none;
+    }
+    .theme:hover { color: var(--ink); border-color: var(--muted); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+      border-radius: 999px;
+      padding: .18rem .5rem;
+      margin-top: .55rem;
+    }
+    .field { display: flex; flex-direction: column; gap: .35rem; }
+    .fields { display: flex; flex-direction: column; gap: .55rem; flex: none; }
+    .side-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: .75rem;
+      gap: .3rem;
+      background: color-mix(in srgb, var(--line) 55%, transparent);
+      padding: .2rem;
+      border-radius: 999px;
     }
-    .card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+    .side-tabs button {
+      border: 0;
+      background: transparent;
+      border-radius: 999px;
+      padding: .32rem .4rem;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .side-tabs button[aria-selected="true"] {
+      background: var(--panel);
+      color: var(--ink);
       box-shadow: var(--shadow);
     }
-    .field { padding: .85rem .9rem .95rem; }
+    .side-panels { flex: 1; min-height: 0; overflow: auto; padding-right: .1rem; }
+    .catalog { display: flex; flex-direction: column; gap: .85rem; }
+    .catalog[hidden], .grammar[hidden] { display: none; }
+    .catalog h2, .grammar h2 {
+      margin: 0 0 .35rem;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .sample {
+      display: grid;
+      gap: .08rem;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 12px;
+      padding: .48rem .62rem .52rem;
+      margin-bottom: .35rem;
+      color: var(--ink);
+    }
+    .sample:hover { border-color: var(--muted); }
+    .sample[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .sample-kicker { font-size: .7rem; font-weight: 700; color: var(--accent); }
+    .sample-preview {
+      font-family: var(--tamil);
+      font-size: .98rem;
+      line-height: 1.4;
+    }
+    .sample-note { font-size: .72rem; color: var(--muted); line-height: 1.4; }
+    .grammar { display: flex; flex-direction: column; gap: .7rem; }
+    .grammar article {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 12px;
+      padding: .6rem .65rem .7rem;
+    }
+    .grammar h3 { margin: 0 0 .28rem; font-size: .9rem; }
+    .grammar p, .blurb, .lesson p, .seer-note, .thodai-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.5;
+    }
+    .glist { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .22rem; }
+    .glist li { font-size: .78rem; line-height: 1.4; }
+    .glist b { font-weight: 700; }
+    .gtable {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto;
+      gap: .18rem .45rem;
+      margin-top: .4rem;
+      font-size: .74rem;
+    }
+    .gtable b { font-weight: 700; }
+    .gtable span { color: var(--muted); }
     label {
       display: flex;
       justify-content: space-between;
       gap: .6rem;
       align-items: baseline;
-      font-weight: 600;
-      margin-bottom: .45rem;
-      font-size: .95rem;
+      font-weight: 650;
+      font-size: .92rem;
     }
-    label span { color: var(--muted); font-weight: 400; font-size: .8rem; }
+    label span { color: var(--muted); font-weight: 500; font-size: .75rem; }
     textarea {
       width: 100%;
-      min-height: 7.2rem;
+      min-height: 4.5rem;
+      max-height: 7.2rem;
       resize: vertical;
       border: 1px solid var(--line);
-      background: #fffaf2;
-      color: var(--ink);
+      background: var(--panel);
       border-radius: 12px;
-      padding: .7rem .8rem;
-      font: inherit;
+      padding: .75rem .8rem;
       font-size: 1.12rem;
       line-height: 1.7;
-      letter-spacing: 0;
+      box-shadow: var(--shadow);
     }
-    textarea:focus { outline: 2px solid #e7b298; border-color: #d98962; }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .6rem;
-      align-items: center;
-      margin: .85rem 0 1rem;
-    }
-    button { font: inherit; border: 0; cursor: pointer; }
+    textarea::placeholder { color: color-mix(in srgb, var(--muted) 75%, transparent); }
+    textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+    .link-note { margin: 0; color: var(--muted); font-size: .75rem; min-height: 1.1em; }
+    .actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
     #parse {
       background: var(--accent);
       color: var(--accent-ink);
-      padding: .62rem 1.15rem;
+      border: 0;
       border-radius: 999px;
+      padding: .62rem 1.15rem;
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 1rem;
+      flex: 1;
     }
-    #parse:disabled { opacity: .55; cursor: wait; }
-    #status { color: var(--muted); font-size: .9rem; }
-    #result { padding: 1rem 1.05rem 1.15rem; min-height: 11rem; }
+    #parse:hover { filter: brightness(1.05); }
+    #parse:disabled { opacity: .6; cursor: wait; }
+    .ghost {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 999px;
+      padding: .58rem .9rem;
+      font-weight: 650;
+      font-size: .92rem;
+    }
+    .ghost:hover { border-color: var(--muted); }
+    #status { color: var(--muted); font-size: .82rem; min-height: 1.15em; }
+    .hint { margin: 0; color: var(--muted); font-size: .75rem; }
+    kbd {
+      font-family: var(--tamil);
+      border: 1px solid var(--line);
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      padding: 0 .28rem;
+      background: var(--panel);
+      font-size: .72rem;
+    }
+    .canvas {
+      position: relative;
+      background: var(--proof);
+      padding: 1.35rem 1.4rem 2.2rem;
+      min-width: 0;
+    }
+    .canvas::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 38%;
+      height: 2px;
+      background: var(--accent);
+      transform: translateX(-120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    body[data-busy="1"] .canvas::before {
+      opacity: 1;
+      animation: sweep .9s ease-in-out infinite;
+    }
+    @keyframes sweep {
+      from { transform: translateX(-120%); }
+      to { transform: translateX(280%); }
+    }
+    #result { min-height: 70vh; }
     .empty, .loading, .error {
-      min-height: 8.5rem;
+      min-height: 18rem;
       display: grid;
       place-content: center;
       text-align: center;
-      gap: .3rem;
+      gap: .35rem;
       color: var(--muted);
-      padding: 1.2rem;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--panel) 70%, transparent);
+      padding: 1.5rem;
     }
-    .empty strong, .loading strong { color: var(--ink); font-size: 1.08rem; }
-    .error { color: var(--bad); background: var(--bad-bg); border-radius: 12px; }
-    .poem {
-      font-family: "Noto Serif Tamil", "Noto Sans Tamil", "Tamil Sangam MN", "Tamil MN", serif;
-      font-size: clamp(1.35rem, 2.8vw, 1.8rem);
-      line-height: 2.05;
-      white-space: pre-wrap;
-      background: linear-gradient(180deg, #fff8ee, #fff);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: .85rem 1rem;
-      margin: 0;
-      letter-spacing: 0;
+    .empty strong, .loading strong { color: var(--ink); font-size: 1.15rem; font-family: var(--tamil); }
+    .glyph-watermark {
+      font-family: var(--tamil);
+      font-size: 4.5rem;
+      line-height: 1;
+      color: color-mix(in srgb, var(--ink) 12%, transparent);
+      margin-bottom: .2rem;
     }
-    .asai-line {
-      white-space: pre-wrap;
-      color: var(--muted);
-      font-size: .98rem;
-      line-height: 1.75;
-      letter-spacing: 0;
-      margin: .55rem 0 0;
+    .error {
+      color: var(--bad);
+      background: var(--bad-bg);
+      border-style: solid;
+      border-color: color-mix(in srgb, var(--bad) 35%, var(--line));
     }
-    .section { margin-top: 1.05rem; }
-    .section h2 {
-      margin: 0 0 .5rem;
-      font-size: .82rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .seer-block {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: .55rem .6rem .6rem;
-      margin-bottom: .55rem;
-      background: #fffaf3;
-    }
-    .seer-head {
+    .stats {
       display: flex;
       flex-wrap: wrap;
-      gap: .35rem .7rem;
+      gap: .45rem;
+      margin-bottom: .9rem;
+    }
+    .stat {
+      margin: 0;
+      min-width: 4.6rem;
+      padding: .5rem .7rem .45rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+    .stat b {
+      display: block;
+      font-family: var(--tamil);
+      font-size: 1.28rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .stat span { color: var(--muted); font-size: .75rem; }
+    .stat.ok { background: var(--good-bg); border-color: color-mix(in srgb, var(--good) 35%, var(--line)); }
+    .stat.ok b, .stat.ok span { color: var(--good); }
+    .stat.bad { background: var(--bad-bg); border-color: color-mix(in srgb, var(--bad) 35%, var(--line)); }
+    .stat.bad b, .stat.bad span { color: var(--bad); }
+    .section { margin-top: 1.15rem; }
+    .section h2 {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin: 0 0 .6rem;
+      font-size: .8rem;
+      font-weight: 650;
+      color: var(--muted);
+    }
+    .section h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    .head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .6rem;
+    }
+    .head-row h2 { flex: 1; margin: 0; }
+    .poem {
+      font-family: var(--tamil);
+      font-size: 1rem;
+      line-height: 1.45;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: .85rem 1rem .95rem;
+      margin: .65rem 0 0;
+      max-width: 44rem;
+    }
+    .line { display: flex; gap: .7rem; align-items: baseline; }
+    .words { display: flex; flex-wrap: wrap; gap: .15rem .55rem; align-items: baseline; }
+    .word { font-weight: 700; line-height: 1.2; }
+    .ln {
+      font-family: var(--tamil);
+      font-size: .78rem;
+      color: var(--muted);
+      min-width: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .asai-line {
+      max-width: 44rem;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      margin: .55rem 0 0;
+    }
+    .adi-group { margin-bottom: .85rem; }
+    .adi-label {
+      display: flex;
+      justify-content: space-between;
+      gap: .5rem;
       align-items: baseline;
-      margin-bottom: .45rem;
-      font-size: .9rem;
+      font-size: .82rem;
+      color: var(--muted);
+      margin: 0 0 .4rem;
+    }
+    .adi-label b { color: var(--ink); font-weight: 700; }
+    .chip-tag {
+      border-radius: 999px;
+      padding: .05rem .4rem;
+      background: var(--chip);
+      color: var(--ink);
+      font-size: .72rem;
+      margin-left: .3rem;
+    }
+    .meter {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: .55rem;
+    }
+    .seer-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: .7rem .75rem .65rem;
+      border-top: 3px solid var(--line);
+      min-width: 0;
+    }
+    .seer-card[data-class="maa"] { border-top-color: var(--maa); }
+    .seer-card[data-class="vila"] { border-top-color: var(--vila); }
+    .seer-card[data-class="kaai"] { border-top-color: var(--kaai); }
+    .seer-card[data-class="kani"] { border-top-color: var(--kani); }
+    .seer-card[data-class="eetru"] { border-top-color: var(--eetru); }
+    .seer-head {
+      display: flex;
+      justify-content: space-between;
+      gap: .45rem;
+      align-items: baseline;
+      font-size: .92rem;
     }
     .seer-head b { font-weight: 700; }
-    .seer-head .muted { color: var(--muted); }
-    .asai-row {
-      display: grid;
-      grid-template-columns: minmax(4.6rem, 6.4rem) 3.6rem minmax(7.5rem, 11rem) 1fr auto;
-      gap: .45rem .65rem;
-      align-items: center;
-      background: #fff;
-      border: 1px solid #eee4d4;
-      border-radius: 10px;
-      padding: .42rem .55rem;
-      margin-bottom: .35rem;
-    }
-    .asai-row:last-child { margin-bottom: 0; }
-    .asai-glyphs {
-      font-size: 1.18rem;
+    .idx { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: .25rem; }
+    .clock {
       font-weight: 700;
-      letter-spacing: 0;
-      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+      font-size: .88rem;
     }
+    .seer-glyphs {
+      font-family: var(--tamil);
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin: .1rem 0 .05rem;
+    }
+    .seer-note { margin: 0 0 .4rem; }
+    .lesson {
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+      background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+      border-radius: 12px;
+      padding: .6rem .7rem;
+      margin-bottom: .75rem;
+    }
+    .lesson b { font-size: .82rem; }
+    .blurb { margin: -.25rem 0 .55rem; }
+    .linkish {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: .75rem;
+      padding: 0;
+    }
+    .thodai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .45rem; }
+    .thodai-card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 12px;
+      padding: .5rem .6rem .55rem;
+    }
+    .thodai-card .thodai-name { display: block; font-size: .9rem; font-weight: 700; }
+    .thodai-card .val { font-family: var(--tamil); font-size: 1.05rem; }
+    .thodai-card .feet { color: var(--ink); font-size: .95rem; margin: .12rem 0 .2rem; }
+    .thodai-card .feet b { font-weight: 700; color: var(--accent); }
+    .paa {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem .75rem;
+      align-items: baseline;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+      padding: .55rem .75rem;
+      margin-bottom: .75rem;
+    }
+    .paa b { font-family: var(--tamil); font-size: 1.2rem; }
+    .paa span { color: var(--muted); font-size: .82rem; }
+    .paa.fits { background: var(--good-bg); border-color: color-mix(in srgb, var(--good) 35%, var(--line)); }
+    .paa.fits b, .paa.fits span { color: var(--good); }
+    .asai {
+      border-top: 1px solid var(--line);
+      padding: .42rem 0 .15rem;
+    }
+    .asai-top {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .asai-glyphs { font-weight: 700; font-size: 1.05rem; }
     .kind {
-      display: inline-block;
       border-radius: 999px;
-      padding: .12rem .42rem;
-      font-size: .72rem;
-      font-weight: 600;
-      text-align: center;
-      width: fit-content;
+      padding: .08rem .42rem;
+      font-size: .7rem;
+      font-weight: 700;
     }
     .kind.ner { background: var(--ner-bg); color: var(--ner); }
     .kind.nirai { background: var(--nirai-bg); color: var(--nirai); }
-    .template { color: #4d453c; font-size: .88rem; }
-    .beats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .28rem;
-      justify-content: flex-end;
-    }
+    .asai .clock { margin-left: auto; color: var(--muted); font-size: .8rem; }
+    .template { color: var(--muted); font-size: .78rem; margin: .12rem 0 .28rem; }
+    .beats { display: flex; flex-wrap: wrap; gap: .28rem; padding-bottom: .2rem; }
     .beat {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .28rem;
+      max-width: 100%;
       background: var(--chip);
       border-radius: 999px;
-      padding: .16rem .45rem;
-      font-size: .75rem;
-      color: #4d453c;
-      letter-spacing: 0;
-    }
-    .beat b { font-weight: 700; margin-right: .15rem; }
-    .clock {
-      font-weight: 700;
-      font-size: .92rem;
-      min-width: 2.2rem;
-      text-align: right;
+      padding: .14rem .48rem;
+      font-size: .72rem;
       color: var(--ink);
     }
-    .seers, .adis, .thodai {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .4rem;
-    }
-    .seer, .pill {
-      background: var(--chip);
-      border-radius: 999px;
-      padding: .32rem .65rem;
-      font-size: .9rem;
-    }
-    .seer b { font-weight: 700; margin-right: .2rem; }
-    .thalai { display: grid; gap: .38rem; padding: 0; margin: 0; }
-    .thalai li {
-      list-style: none;
-      display: flex;
+    .beat b { font-weight: 700; }
+    .beat-name { color: var(--muted); }
+    .beat-n { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .thalai, .violations { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+    .thalai li, .violations li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
       gap: .55rem;
-      align-items: flex-start;
-      padding: .5rem .65rem;
-      border-radius: 10px;
-      font-size: .92rem;
+      align-items: start;
+      padding: .55rem .7rem;
+      border-radius: 12px;
+      font-size: .9rem;
+      line-height: 1.45;
     }
     .ok { background: var(--good-bg); color: var(--good); }
     .bad { background: var(--bad-bg); color: var(--bad); }
-    .violations { color: var(--bad); padding-left: 1.1rem; }
-    footer { margin-top: 1rem; color: var(--muted); font-size: .78rem; }
-    @media (max-width: 800px) {
-      header { flex-direction: column; align-items: flex-start; }
-      .inputs { grid-template-columns: 1fr; }
-      textarea { min-height: 5.6rem; }
-      #parse { width: 100%; }
-      .asai-row {
-        grid-template-columns: minmax(0, 1fr) auto auto;
-        grid-template-areas:
-          "glyphs kind clock"
-          "template template template"
-          "beats beats beats";
+    .mark-dot { font-weight: 700; padding-top: .05rem; }
+    .flow { color: inherit; opacity: .9; font-size: .84rem; margin-top: .12rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .pill {
+      background: var(--chip);
+      border-radius: 999px;
+      padding: .32rem .65rem;
+      font-size: .88rem;
+    }
+    .copy {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 999px;
+      padding: .22rem .6rem;
+      font-size: .75rem;
+      font-weight: 650;
+      color: var(--muted);
+      flex: none;
+    }
+    .copy:hover { color: var(--ink); border-color: var(--muted); }
+    footer { margin-top: auto; color: var(--muted); font-size: .75rem; padding-top: .4rem; }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 920px) {
+      .app { grid-template-columns: 1fr; }
+      .composer {
+        position: relative;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
       }
-      .asai-glyphs { grid-area: glyphs; }
-      .kind { grid-area: kind; }
-      .template { grid-area: template; }
-      .beats { grid-area: beats; justify-content: flex-start; }
-      .clock { grid-area: clock; }
+      textarea { min-height: 5.2rem; }
+      .side-panels { max-height: 18rem; }
+      #result { min-height: 16rem; }
+      .canvas { padding: 1rem .85rem 1.8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .canvas::before { animation: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <h1>யாப்பு அளவி</h1>
-        <p>இடைவெளியுடன் எழுதுங்கள். தொடர் எழுத்தில் அசை · மாத்திரை · சீர் · தளை · அடி பாகுபடும்.</p>
+  <div class="app">
+    <aside class="composer">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">யா</div>
+        <div class="brand-text">
+          <h1>யாப்பு அளவி</h1>
+          <p class="lede">வெண்பா, ஆசிரியப்பா, கலிப்பா, வஞ்சிப்பா. அசை, சீர், தளை, அடி தானே அமையும்.</p>
+          <div class="badge">அகராதி இல்லை · ஒலிப்பு மட்டும்</div>
+        </div>
+        <button class="theme" id="theme" type="button" aria-pressed="false">இருள்</button>
       </div>
-      <div class="mark">அகராதி இல்லை · ஒலிப்பு மட்டும்</div>
-    </header>
 
-    <div class="inputs">
-      <section class="card field">
-        <label for="source">பாடல் <span>இடைவெளி அனுமதி</span></label>
-        <textarea id="source" spellcheck="false" placeholder="கற்க கசடறக் கற்பவை கற்றபின்…"></textarea>
+      <div class="fields">
+        <section class="field">
+          <label for="source">பாடல் <span>இடைவெளி அனுமதி</span></label>
+          <textarea id="source" spellcheck="false" autocomplete="off" placeholder="கற்க கசடறக் கற்பவை கற்றபின்…"></textarea>
+        </section>
+        <section class="field">
+          <label for="continuous">தொடர் எழுத்து <span id="count">இடைவெளியின்றி</span></label>
+          <textarea id="continuous" spellcheck="false" autocomplete="off" placeholder="கற்ககசடறக்கற்பவைகற்றபின்…"></textarea>
+          <p class="link-note" id="link-note"></p>
+        </section>
+      </div>
+
+      <div class="actions">
+        <button id="parse" type="button">அளவிடு</button>
+        <button id="clear" class="ghost" type="button">அழி</button>
+      </div>
+      <div id="status" role="status"></div>
+      <p class="hint"><kbd>⌘</kbd> <kbd>Enter</kbd> உடனே அளவிடும். எழுதும்போதே நேரலை.</p>
+      <div class="side-tabs" role="tablist">
+        <button type="button" id="tab-examples" role="tab" aria-selected="true" aria-controls="samples">எடுத்துக்காட்டு</button>
+        <button type="button" id="tab-grammar" role="tab" aria-selected="false" aria-controls="grammar">இலக்கணம்</button>
+      </div>
+      <div class="side-panels">
+        <div class="catalog" id="samples" role="tabpanel" aria-label="எடுத்துக்காட்டுகள்"></div>
+        <div class="grammar" id="grammar" role="tabpanel" hidden>
+          <article id="g-mathirai">
+            <h2>மாத்திரை</h2>
+            <p>எழுத்தின் அளவு. அகராதி இல்லை; ஒலிப்பு வகுப்பு மட்டும்.</p>
+            <ul class="glist">
+              <li><b>1</b> உயிர்க் குறில், உயிர்மெய்க் குறில்</li>
+              <li><b>2</b> உயிர் நெடில், உயிர்மெய் நெடில்</li>
+              <li><b>½</b> மெய், ஆய்தம், குற்றியலுகரம், குற்றியலிகரம்</li>
+              <li><b>¼</b> ஆய்தக்குறுக்கம், மகரக்குறுக்கம்</li>
+            </ul>
+          </article>
+          <article id="g-asai">
+            <h2>அசை</h2>
+            <p>நேர் = 1, நிரை = 0. நெடில் நிரையைத் தொடங்காது. உயிரொலி இரண்டுவரை. மூன்றாவது புதிய அசை. பின்னொற்று அதே அசையில் சேரும்.</p>
+            <ul class="glist">
+              <li><b>நேர்</b> தனிக்குறில், தனிநெடில். ஒற்று சேர்ந்தாலும் நேர்.</li>
+              <li><b>நிரை</b> இருக்குறில், அல்லது குறில்+நெடில். ஒற்று சேரலாம்.</li>
+            </ul>
+          </article>
+          <article id="g-seer">
+            <h2>சீர்</h2>
+            <p>இயற்சீர் இரண்டு அசை. வெண்சீர் மூன்று அசை. பெயர் இறுதி அசையால் மா, விளம், காய், கனி.</p>
+            <div class="gtable">
+              <b>தேமா</b><span>நேர் நேர்</span><span>மா</span>
+              <b>புளிமா</b><span>நிரை நேர்</span><span>மா</span>
+              <b>கருவிளம்</b><span>நேர் நிரை</span><span>விளம்</span>
+              <b>கூவிளம்</b><span>நிரை நிரை</span><span>விளம்</span>
+              <b>தேமாங்காய்</b><span>நேர் நேர் நேர்</span><span>காய்</span>
+              <b>புளிமாங்காய்</b><span>நிரை நேர் நேர்</span><span>காய்</span>
+              <b>கருவிளங்காய்</b><span>நேர் நிரை நேர்</span><span>காய்</span>
+              <b>கூவிளங்காய்</b><span>நிரை நிரை நேர்</span><span>காய்</span>
+              <b>தேமாங்கனி</b><span>நேர் நேர் நிரை</span><span>கனி</span>
+              <b>புளிமாங்கனி</b><span>நிரை நேர் நிரை</span><span>கனி</span>
+              <b>கருவிளங்கனி</b><span>நேர் நிரை நிரை</span><span>கனி</span>
+              <b>கூவிளங்கனி</b><span>நிரை நிரை நிரை</span><span>கனி</span>
+            </div>
+          </article>
+          <article id="g-thalai">
+            <h2>தளை</h2>
+            <p>நின்ற சீரின் இறுதி வகையும் வரும் சீரின் முதல் அசையும் சேர்வது தளை. ஏழு தொடர்பு. வெண்பா தளை 3, 4 மட்டும்.</p>
+            <div class="gtable">
+              <b>நேரோன்றாசிரியத்தளை</b><span>மா → நேர்</span><span>ஆசிரியம்</span>
+              <b>நிரையொன்றாசிரியத்தளை</b><span>விளம் → நிரை</span><span>ஆசிரியம்</span>
+              <b>இயற்சீர் வெண்டளை</b><span>மா → நிரை</span><span>வெண்பா</span>
+              <b>இயற்சீர் வெண்டளை</b><span>விளம் → நேர்</span><span>வெண்பா</span>
+              <b>வெண்சீர் வெண்டளை</b><span>காய் → நேர்</span><span>வெண்பா</span>
+              <b>கலித்தளை</b><span>காய் → நிரை</span><span>கலி</span>
+              <b>ஒன்றிய வஞ்சித்தளை</b><span>கனி → நிரை</span><span>வஞ்சி</span>
+              <b>ஒன்றாத வஞ்சித்தளை</b><span>கனி → நேர்</span><span>வஞ்சி</span>
+            </div>
+          </article>
+          <article id="g-paa">
+            <h2>பா</h2>
+            <p>தளை வகையும் அடி எண்ணும் சேர்ந்து நான்கு பாவில் ஒன்றைச் சுட்டும்.</p>
+            <ul class="glist">
+              <li><b>வெண்பா</b> செப்பலோசை. இயற்சீர், வெண்சீர் வெண்டளை. அடிகள் நான்கு சீர்; இறுதி அடி மூன்று. ஈறு நாள், மலர், காசு, பிறப்பு.</li>
+              <li><b>ஆசிரியப்பா</b> அகவலோசை. நேரோன்றாசிரியம், நிரையொன்றாசிரியம். அளவடி.</li>
+              <li><b>கலிப்பா</b> துள்ளலோசை. கலித்தளை. அளவடி.</li>
+              <li><b>வஞ்சிப்பா</b> தூங்கலோசை. ஒன்றிய, ஒன்றாத வஞ்சித்தளை. குறளடி அல்லது சிந்தடி.</li>
+            </ul>
+          </article>
+          <article id="g-adi">
+            <h2>அடி</h2>
+            <p>சீர் எண்ணிக்கையால் அடி. வெண்பா 4…3. ஆசிரியம், கலி நான்கு சீர். வஞ்சி இரண்டு அல்லது மூன்று.</p>
+            <ul class="glist">
+              <li><b>குறளடி</b> இரண்டு சீர் வரை</li>
+              <li><b>சிந்தடி</b> மூன்று சீர்</li>
+              <li><b>அளவடி</b> நான்கு சீர்</li>
+              <li><b>நெடிலடி</b> ஐந்து · <b>கழிநெடிலடி</b> அதற்கு மேல்</li>
+            </ul>
+            <div class="gtable">
+              <b>நாள்</b><span>நேர்</span><span>ஈறு</span>
+              <b>மலர்</b><span>நிரை</span><span>ஈறு</span>
+              <b>காசு</b><span>நேர் நேர்</span><span>ஈறு</span>
+              <b>பிறப்பு</b><span>நிரை நேர்</span><span>ஈறு</span>
+            </div>
+          </article>
+          <article id="g-thodai">
+            <h2>தொடை</h2>
+            <p>எழுத்து ஒப்புமை மட்டும். பொருள் முரண் பார்க்கப்படவில்லை.</p>
+            <ul class="glist">
+              <li><b>மோனை</b> அடியின் சீர்கள் முதல் எழுத்தில் ஒன்றுபடல்.</li>
+              <li><b>எதுகை</b> இரண்டாம் எழுத்து ஒன்ற, முதல் எழுத்து குறிலோ நெடிலோ ஒன்ற. ற் எதுகை றியோடு ஒன்றாது. அடிதோறும் முதற் சீரிலும் பார்க்கப்படும்.</li>
+              <li><b>இயைபு</b> சீரின் இறுதி அசை ஒன்றுபடல்.</li>
+              <li><b>முரண் · அந்தாதி · இரட்டை · செந்தொடை</b> பொருள் அல்லது சொல் மீட்பு வேண்டும். இந்தப் பாகுபாடு எழுத்து ஒப்பை மட்டும் பார்க்கிறது.</li>
+            </ul>
+          </article>
+          <article id="g-kutriyal">
+            <h2>குற்றியலுகரம்</h2>
+            <p>வல்லினத்தை அடுத்து, சீர் ஓரத்தில் வரும் குறில் உ அல்லது ு. முழுக் குறிலாகவும் ஒற்றுபோலவும் இரண்டு வாசிப்பு. இரண்டும் வெண்டளைக்கு ஒத்துப்போனால் ஒற்றுபோன்ற வாசிப்பு தேர்வு. அப்போது மாத்திரை ½.</p>
+          </article>
+          <article id="g-mark">
+            <h2>குறியீடு</h2>
+            <ul class="glist">
+              <li><b>|</b> அசை எல்லை</li>
+              <li><b>இடைவெளி</b> சீர் எல்லை</li>
+              <li><b>புதிய வரி</b> அடி எல்லை</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <footer>குறியீடு: | அசை · இடைவெளி சீர் · வரி அடி · துறை 43173</footer>
+    </aside>
+
+    <main class="canvas">
+      <section id="result" aria-live="polite">
+        <div class="empty">
+          <div class="glyph-watermark" aria-hidden="true">அ</div>
+          <strong>இன்னும் அளவீடு இல்லை</strong>
+          <div>மேலே பாடலை எழுதி «அளவிடு» அழுத்தவும்.</div>
+        </div>
       </section>
-      <section class="card field">
-        <label for="continuous">தொடர் எழுத்து <span>இடைவெளியின்றி, திருத்தலாம்</span></label>
-        <textarea id="continuous" spellcheck="false" placeholder="கற்ககசடறக்கற்பவைகற்றபின்…"></textarea>
-      </section>
-    </div>
-
-    <div class="actions">
-      <button id="parse" type="button">அளவிடு</button>
-      <span id="status"></span>
-    </div>
-
-    <section class="card" id="result" aria-live="polite"></section>
-    <footer>இடைவெளி சீர் · புதிய வரி அடி · | அசைக்கு இடையே மட்டும் · துறை 43173</footer>
+    </main>
   </div>
   <script>
     const SEED_SPACED = "கற்க கசடறக் கற்பவை கற்றபின் நிற்க அதற்குத் தக";
+    const KURAL_1 = "அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு";
+    const KURAL_2 = "கற்றதனால் ஆய பயனென்கொல் வாலறிவன் நற்றாள் தொழாஅர் எனின்";
+    const KURAL_3 = "மலர்மிசை ஏகினான் மாணடி சேர்ந்தார் நிலமிசை நீடுவாழ் வார்";
+    const KURAL_4 = "வேண்டுதல் வேண்டாமை இலானடி சேர்ந்தார்க்கு யாண்டும் இடும்பை இல";
+    const GROUPS = [
+      {
+        title: "வெண்பா",
+        items: [
+          { label: "குறள் 391", text: SEED_SPACED, note: "அளவடி + சிந்தடி. ஈறு மலர். க மோனை, ற எதுகை." },
+          { label: "குறள் 1", text: KURAL_1, note: "புளிமா தொடக்கம். ஈறு மலர். உலகுவில் குற்றியலுகரம்." },
+          { label: "குறள் 2", text: KURAL_2, note: "ஈறு காசு. தொழாஅர் அளபெடை. க மோனை, ற எதுகை." },
+          { label: "குறள் 3", text: KURAL_3, note: "ஈறு நாள். ம, ந மோனை. நெடில் நேராக நிற்கும்." },
+          { label: "குறள் 4", text: KURAL_4, note: "தேமாங்காய் மிகுதி. ஈறு காசு. இ மோனை." }
+        ]
+      },
+      {
+        title: "சீர்",
+        items: [
+          { label: "தேமா", text: "கற்க", note: "நேர் நேர். கற் தனிக்குறில் ஒற்று, க தனிக்குறில்." },
+          { label: "புளிமா", text: "அகர", note: "நிரை நேர். அக இருக்குறில், ர தனிக்குறில்." },
+          { label: "தேமாங்காய்", text: "ஏகினான்", note: "மூன்று நேர். ஏ, னான் தனிநெடில்." },
+          { label: "கருவிளங்காய்", text: "கற்க கசடறக் கற்பவை கற்றபின்", note: "முதல் அடி மட்டும். மூன்றாம் சீர் நேர் நிரை நேர். முழுக் குறள் 391 இதைத் தேமாங்காயாக மாற்றும். ஈற்றடி இல்லாததால் மீறல் வரும்." },
+          { label: "குறில்+நெடில்", text: "தொழாஅர் எனின்", note: "தொழா நிரை: முதல் குறில், அடுத்து நெடில். ஆஅ அளபெடை." }
+        ]
+      },
+      {
+        title: "ஈற்றுச்சீர்",
+        items: [
+          { label: "மலர்", text: SEED_SPACED, note: "ஒற்றை நிரை. குறள் 391 இறுதிச் சீர் தக." },
+          { label: "நாள்", text: KURAL_3, note: "ஒற்றை நேர். குறள் 3 இறுதிச் சீர் வார்." },
+          { label: "காசு", text: KURAL_2, note: "நேர் நேர். குறள் 2 இறுதிச் சீர் எனின்." }
+        ]
+      },
+      {
+        title: "தொடை · குற்றியல்",
+        items: [
+          { label: "மோனை · எதுகை", text: KURAL_2, note: "க மோனை முதல் எழுத்தில். ற எதுகை இரண்டாம் எழுத்தில்." },
+          { label: "அடி எதுகை", text: KURAL_1, note: "அகர, பகவன். இரண்டாம் எழுத்து க. அடிதோறும் முதற் சீர்." },
+          { label: "குற்றியலுகரம்", text: KURAL_1, note: "உலகு இறுதி கு. ஒற்றுபோன்ற வாசிப்பு தேர்வு. மாத்திரை ½." }
+        ]
+      }
+    ];
     const WS = /[\s\u200B\u200C\u200D\uFEFF]/g;
-    const CLOCK = { 0.25: "¼", 0.5: "½", 0.75: "¾", 1: "1", 1.25: "1¼", 1.5: "1½", 1.75: "1¾", 2: "2", 2.5: "2½", 3: "3", 3.5: "3½" };
+    const FRACS = ["", "¼", "½", "¾"];
     const source = document.getElementById("source");
     const continuous = document.getElementById("continuous");
     const parseBtn = document.getElementById("parse");
+    const clearBtn = document.getElementById("clear");
     const result = document.getElementById("result");
     const status = document.getElementById("status");
+    const countEl = document.getElementById("count");
+    const linkNote = document.getElementById("link-note");
+    const samplesEl = document.getElementById("samples");
+    const themeBtn = document.getElementById("theme");
+    let seq = 0;
+    let timer = 0;
+    let hasResult = false;
+    let lastPoem = "";
+    let lastNotation = "";
+    let activeSample = GROUPS[0].items[0];
+    const SEER_GLOSS = {
+      "தேமா": "இயற்சீர் · மா · நேர் நேர்",
+      "புளிமா": "இயற்சீர் · மா · நிரை நேர்",
+      "கருவிளம்": "இயற்சீர் · விளம் · நேர் நிரை",
+      "கூவிளம்": "இயற்சீர் · விளம் · நிரை நிரை",
+      "தேமாங்காய்": "வெண்சீர் · காய் · நேர் நேர் நேர்",
+      "புளிமாங்காய்": "வெண்சீர் · காய் · நிரை நேர் நேர்",
+      "கருவிளங்காய்": "வெண்சீர் · காய் · நேர் நிரை நேர்",
+      "கூவிளங்காய்": "வெண்சீர் · காய் · நிரை நிரை நேர்",
+      "தேமாங்கனி": "வெண்சீர் · கனி · நேர் நேர் நிரை",
+      "புளிமாங்கனி": "வெண்சீர் · கனி · நிரை நேர் நிரை",
+      "கருவிளங்கனி": "வெண்சீர் · கனி · நேர் நிரை நிரை",
+      "கூவிளங்கனி": "வெண்சீர் · கனி · நிரை நிரை நிரை",
+      "நாள்": "ஈற்றுச்சீர் · நேர்",
+      "மலர்": "ஈற்றுச்சீர் · நிரை",
+      "காசு": "ஈற்றுச்சீர் · நேர் நேர்",
+      "பிறப்பு": "ஈற்றுச்சீர் · நிரை நேர்"
+    };
+    const RULE_GLOSS = {
+      "மா முன் நிரை": "மாச் சீருக்கு அடுத்த அசை நிரை. வெண்பா.",
+      "காய் முன் நேர்": "காய்ச் சீருக்கு அடுத்த அசை நேர். வெண்பா.",
+      "விளம் முன் நேர்": "விளஞ் சீருக்கு அடுத்த அசை நேர். வெண்பா.",
+      "மா முன் நேர்": "மாச் சீருக்கு அடுத்த அசை நேர். ஆசிரியப்பா.",
+      "விளம் முன் நிரை": "விளஞ் சீருக்கு அடுத்த அசை நிரை. ஆசிரியப்பா.",
+      "காய் முன் நிரை": "காய்ச் சீருக்கு அடுத்த அசை நிரை. கலிப்பா.",
+      "கனி முன் நிரை": "கனிச் சீருக்கு அடுத்த அசை நிரை. வஞ்சிப்பா.",
+      "கனி முன் நேர்": "கனிச் சீருக்கு அடுத்த அசை நேர். வஞ்சிப்பா."
+    };
+    const METER_TA = {
+      venpaa: "வெண்பா",
+      asiriyappaa: "ஆசிரியப்பா",
+      kalipaa: "கலிப்பா",
+      vanjipaa: "வஞ்சிப்பா"
+    };
+    const THODAI_GLOSS = {
+      monai: "ஓரடியில் சீர்களின் முதல் மெய் ஒன்றுபடல். குறில், நெடில் வேறுபாடு இல்லை.",
+      "adi-monai": "அடிதோறும் முதற் சீரின் முதல் எழுத்து ஒன்றுபடல்.",
+      ethukai: "ஓரடியில் இரண்டாம் எழுத்து ஒன்ற. முதல் எழுத்து குறிலோ நெடிலோ ஒன்ற. ஒற்று, உயிர்மெய்யோடு ஒன்றாது.",
+      "adi-ethukai": "அடிதோறும் முதற் சீரின் இரண்டாம் எழுத்து ஒன்ற, முதல் எழுத்தின் அளவு ஒன்ற.",
+      iyaibu: "சீரின் இறுதி அசை ஒன்றுபடல்."
+    };
+    const THODAI_TITLE = {
+      monai: "சீர் மோனை",
+      "adi-monai": "அடி மோனை",
+      ethukai: "சீர் எதுகை",
+      "adi-ethukai": "அடி எதுகை",
+      iyaibu: "இயைபு"
+    };
+    function seerShape(seer) {
+      const bits = (seer.bits || []).map((bit) => bit ? "நேர்" : "நிரை").join(" ");
+      const count = (seer.asais || []).length || (seer.bits || []).length;
+      const kind = seer.eetru ? "ஈற்றுச்சீர்" : (count >= 3 ? "வெண்சீர்" : "இயற்சீர்");
+      return [kind, bits].filter(Boolean).join(" · ");
+    }
+    const ADI_GLOSS = {
+      "குறளடி": "இரண்டு சீர் வரை",
+      "சிந்தடி": "மூன்று சீர் · வெண்பா ஈற்றடி",
+      "அளவடி": "நான்கு சீர்",
+      "நெடிலடி": "ஐந்து சீர்",
+      "கழிநெடிலடி": "ஐந்துக்கு மேல்"
+    };
 
     function stripWs(value) {
       return (value || "").replace(WS, "");
@@ -320,10 +903,38 @@
     }
     function fmtClock(n) {
       const v = Number(n);
-      return CLOCK[v] !== undefined ? CLOCK[v] : String(v);
+      if (!Number.isFinite(v)) return "";
+      const rounded = Math.round(v * 4) / 4;
+      const whole = Math.floor(rounded + 1e-9);
+      const frac = Math.round((rounded - whole) * 4);
+      if (frac <= 0) return String(whole);
+      return (whole ? String(whole) : "") + (FRACS[frac] || "");
     }
-    function setContinuous(value) {
-      continuous.value = stripWs(value);
+    function clockSize(clock) {
+      const value = Math.max(0, Number(clock) || 0);
+      const rem = Math.min(2.4, 0.72 + Math.sqrt(value) * 0.78);
+      return rem.toFixed(3) + "rem";
+    }
+    function countSize(count) {
+      const value = Math.abs(Number(count) || 0);
+      const rem = Math.min(1.85, 0.98 + Math.sqrt(value) * 0.16);
+      return rem.toFixed(3) + "rem";
+    }
+    function graphemeParts(value) {
+      const text = String(value || "");
+      if (typeof Intl !== "undefined" && Intl.Segmenter) {
+        return [...new Intl.Segmenter("ta", { granularity: "grapheme" }).segment(text)].map((part) => part.segment);
+      }
+      return [...text];
+    }
+    function graphemes(value) {
+      return graphemeParts(value).length;
+    }
+    function markGrapheme(value, index) {
+      const parts = graphemeParts(value);
+      if (!parts.length) return "";
+      const at = index < 0 ? parts.length + index : index;
+      return parts.map((part, i) => i === at ? "<b>" + escapeHtml(part) + "</b>" : escapeHtml(part)).join("");
     }
     function poemText(data) {
       if (data.poem) return data.poem;
@@ -336,6 +947,7 @@
       return (seer.asais || []).map((asai) => asai.glyphs || "").join("");
     }
     function asaiLine(data) {
+      if (data.notation) return data.notation;
       return (data.adis || []).map((adi) =>
         (adi.seers || []).map((seer) =>
           (seer.asais || []).map((asai) => asai.glyphs || "").join("|")
@@ -352,124 +964,345 @@
       const idxs = asai.token_indices || (asai.tokens || []).map((t) => t.index);
       return idxs.map((i) => byIndex[i]).filter(Boolean);
     }
+    function refreshMeta() {
+      const text = stripWs(continuous.value);
+      countEl.textContent = text ? graphemes(text) + " எழுத்து" : "இடைவெளியின்றி";
+      const linked = text === stripWs(source.value);
+      linkNote.textContent = text
+        ? (linked ? "பாடல் பெட்டியிலிருந்து இடைவெளி நீக்கப்பட்டுள்ளது" : "தொடர் பெட்டி தனியாகத் திருத்தப்பட்டுள்ளது")
+        : "";
+      const current = text;
+      if (activeSample && stripWs(activeSample.text) !== current) activeSample = null;
+      samplesEl.querySelectorAll(".sample").forEach((btn) => {
+        btn.setAttribute("aria-pressed", stripWs(btn.dataset.text) === current ? "true" : "false");
+      });
+    }
+    function setContinuousFromSource() {
+      continuous.value = stripWs(source.value);
+      refreshMeta();
+    }
 
-    source.addEventListener("input", () => setContinuous(source.value));
-    continuous.addEventListener("input", () => setContinuous(continuous.value));
+    GROUPS.forEach((group) => {
+      const block = document.createElement("section");
+      const heading = document.createElement("h2");
+      heading.textContent = group.title;
+      block.appendChild(heading);
+      group.items.forEach((sample) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sample";
+        btn.dataset.text = sample.text;
+        btn.innerHTML = '<span class="sample-kicker">' + escapeHtml(sample.label) + "</span>" +
+          '<span class="sample-preview">' + escapeHtml(sample.text) + "</span>" +
+          '<span class="sample-note">' + escapeHtml(sample.note) + "</span>";
+        btn.addEventListener("click", () => {
+          activeSample = sample;
+          source.value = sample.text;
+          setContinuousFromSource();
+          runParse();
+        });
+        block.appendChild(btn);
+      });
+      samplesEl.appendChild(block);
+    });
+
+    function showTab(name) {
+      const examples = name === "examples";
+      document.getElementById("tab-examples").setAttribute("aria-selected", examples ? "true" : "false");
+      document.getElementById("tab-grammar").setAttribute("aria-selected", examples ? "false" : "true");
+      samplesEl.hidden = !examples;
+      document.getElementById("grammar").hidden = examples;
+    }
+    document.getElementById("tab-examples").addEventListener("click", () => showTab("examples"));
+    document.getElementById("tab-grammar").addEventListener("click", () => showTab("grammar"));
+    document.addEventListener("click", (event) => {
+      const opener = event.target.closest("[data-open-grammar]");
+      if (!opener) return;
+      showTab("grammar");
+      const target = document.getElementById(opener.dataset.openGrammar);
+      if (target) target.scrollIntoView({ block: "nearest" });
+    });
+
+    source.addEventListener("input", () => {
+      setContinuousFromSource();
+      schedule();
+    });
+    continuous.addEventListener("input", () => {
+      const start = continuous.selectionStart || 0;
+      const raw = continuous.value;
+      const next = stripWs(raw);
+      if (next !== raw) {
+        const removed = raw.slice(0, start).length - stripWs(raw.slice(0, start)).length;
+        continuous.value = next;
+        const pos = Math.max(0, start - removed);
+        continuous.setSelectionRange(pos, pos);
+      }
+      refreshMeta();
+      schedule();
+    });
 
     function emptyState() {
-      result.innerHTML = '<div class="empty"><strong>இன்னும் அளவீடு இல்லை</strong><div>மேலே பாடலை எழுதி «அளவிடு» அழுத்தவும்.</div></div>';
+      hasResult = false;
+      result.innerHTML = '<div class="empty"><div class="glyph-watermark" aria-hidden="true">அ</div><strong>இன்னும் அளவீடு இல்லை</strong><div>மேலே பாடலை எழுதி «அளவிடு» அழுத்தவும்.</div></div>';
     }
     function loadingState() {
       result.innerHTML = '<div class="loading"><strong>அளவிடுகிறது…</strong><div>அசைகளையும் மாத்திரைகளையும் தொகுக்கிறோம்.</div></div>';
     }
     function errorState(message) {
+      hasResult = false;
       result.innerHTML = '<div class="error"><strong>அளவிட இயலவில்லை</strong><div>' +
         escapeHtml(message || "பாடலைச் சரிபார்த்து மீண்டும் முயலவும்.") + "</div></div>";
     }
 
-    function renderAsaiRow(asai, byIndex) {
+    function renderAsai(asai, byIndex) {
       const beats = asaiBeats(asai, byIndex);
       const total = beats.reduce((sum, m) => sum + Number(m.clock || 0), 0);
       const chips = beats.map((m) =>
-        '<span class="beat"><b>' + escapeHtml(m.glyph) + "</b>" +
-        escapeHtml(m.tamil) + " " + fmtClock(m.clock) + "</span>"
+        '<span class="beat"><b style="font-size:' + clockSize(m.clock) + '">' + escapeHtml(m.glyph) + '</b>' +
+        '<span class="beat-name">' + escapeHtml(m.tamil) + '</span>' +
+        '<span class="beat-n" style="font-size:' + clockSize(m.clock) + '">' + fmtClock(m.clock) + "</span></span>"
       ).join("");
       const kind = asai.kind === "nirai" ? "nirai" : "ner";
       const kindTa = kind === "nirai" ? "நிரை" : "நேர்";
-      return '<div class="asai-row">' +
-        '<div class="asai-glyphs">' + escapeHtml(asai.glyphs || "") + "</div>" +
+      return '<div class="asai"><div class="asai-top">' +
+        '<span class="asai-glyphs" style="font-size:' + clockSize(total) + '">' + escapeHtml(asai.glyphs || "") + "</span>" +
         '<span class="kind ' + kind + '">' + kindTa + "</span>" +
+        '<span class="clock" style="font-size:' + clockSize(total) + '">' + fmtClock(total) + "</span></div>" +
         '<div class="template">' + escapeHtml(asai.template || "") + "</div>" +
-        '<div class="beats">' + chips + "</div>" +
-        '<div class="clock">' + fmtClock(total) + "</div>" +
-        "</div>";
+        '<div class="beats">' + chips + "</div></div>";
+    }
+
+    function seerClock(seer, byIndex) {
+      const beats = (seer.asais || []).flatMap((asai) => asaiBeats(asai, byIndex));
+      return beats.reduce((sum, item) => sum + Number(item.clock || 0), 0);
+    }
+    function renderPoem(data, byIndex) {
+      const adis = data.adis || [];
+      const lines = adis.length
+        ? adis.map((adi) => (adi.seers || []).map((seer) =>
+            '<span class="word" style="font-size:' + clockSize(seerClock(seer, byIndex)) + '">' +
+            escapeHtml(seerGlyphs(seer)) + "</span>"
+          ).join(""))
+        : String(poemText(data) || "").split("\n").map((line) => escapeHtml(line));
+      return '<div class="poem" id="final-poem">' + lines.map((line, i) =>
+        '<div class="line"><span class="ln">' + (i + 1) + '</span><span class="words">' + line + "</span></div>"
+      ).join("") + "</div>";
     }
 
     function render(data) {
       const byIndex = maathiraiByIndex(data.maathirai);
-      const poem = escapeHtml(poemText(data));
-      const asais = escapeHtml(asaiLine(data));
+      lastPoem = poemText(data);
+      lastNotation = asaiLine(data);
+      const thalai = data.thalai || [];
+      const thalaiOk = thalai.filter((link) => link.satisfied).length;
+      const vios = data.violations || [];
+      const seerCount = (data.seers || []).length;
+      const adiCount = (data.adis || []).length;
+      const totalClock = (data.maathirai || []).reduce((sum, m) => sum + Number(m.clock || 0), 0);
+      const thalaiClass = thalai.length && thalaiOk === thalai.length ? " ok" : (thalaiOk < thalai.length ? " bad" : "");
+      const vioClass = vios.length ? " bad" : " ok";
       let seerNo = 0;
       const asaiBlocks = (data.adis || []).map((adi) => {
-        const groups = (adi.seers || []).map((seer) => {
+        const cards = (adi.seers || []).map((seer) => {
           seerNo += 1;
-          const rows = (seer.asais || []).map((asai) => renderAsaiRow(asai, byIndex)).join("");
+          const rows = (seer.asais || []).map((asai) => renderAsai(asai, byIndex)).join("");
           const beats = (seer.asais || []).flatMap((asai) => asaiBeats(asai, byIndex));
           const total = beats.reduce((sum, m) => sum + Number(m.clock || 0), 0);
-          return '<div class="seer-block"><div class="seer-head"><b>' +
-            seerNo + " " + escapeHtml(seer.name || "சீர்") +
-            "</b><span>" + escapeHtml(seerGlyphs(seer)) +
-            '</span><span class="muted">' + fmtClock(total) +
-            " மாத்திரை</span></div>" + rows + "</div>";
+          const eetru = seer.eetru ? ' <span class="chip-tag">ஈறு</span>' : "";
+          const gloss = SEER_GLOSS[seer.name] || seerShape(seer);
+          return '<article class="seer-card" data-class="' + escapeHtml(seer.class || "") + '">' +
+            '<div class="seer-head"><div><span class="idx">' + seerNo + '</span><b>' +
+            escapeHtml(seer.name || "சீர்") + "</b>" + eetru + "</div>" +
+            '<span class="clock" style="font-size:' + clockSize(total) + '">' + fmtClock(total) + "</span></div>" +
+            '<div class="seer-glyphs" style="font-size:' + clockSize(total) + '">' + escapeHtml(seerGlyphs(seer)) + "</div>" +
+            '<p class="seer-note">' + escapeHtml(gloss) + "</p>" +
+            rows + "</article>";
         }).join("");
-        return groups;
+        const eetradi = adi.eetradi ? '<span class="chip-tag">ஈற்றடி</span>' : "";
+        const adiNote = ADI_GLOSS[adi.name] ? " · " + ADI_GLOSS[adi.name] : "";
+        return '<div class="adi-group"><div class="adi-label"><div><b>' +
+          escapeHtml(adi.name || "அடி") + "</b>" + eetradi +
+          '<span class="sample-note">' + escapeHtml(adiNote) + "</span></div><span>" +
+          (adi.seers || []).length + " சீர்</span></div><div class=\"meter\">" + cards + "</div></div>";
       }).join("");
-      const seers = (data.seers || []).map((seer, i) =>
-        '<span class="seer"><b>' + (i + 1) + "</b>" + escapeHtml(seer.name) +
-        " · " + escapeHtml(seerGlyphs(seer)) + "</span>"
-      ).join("");
-      const thalai = (data.thalai || []).map((link) =>
-        '<li class="' + (link.satisfied ? "ok" : "bad") + '"><span>' +
+      const thalaiHtml = thalai.map((link) =>
+        '<li class="' + (link.satisfied ? "ok" : "bad") + '"><span class="mark-dot">' +
         (link.satisfied ? "✓" : "✗") + "</span><div><b>" +
-        escapeHtml(link.label) + "</b> · " + escapeHtml(link.algorithm || "") +
-        "<div>" + escapeHtml(link.prev_name) + " → " + escapeHtml(link.rule) +
-        " → " + escapeHtml(link.next_name) + "</div></div></li>"
+        escapeHtml(link.label) + "</b> · " + escapeHtml(METER_TA[link.meter] || link.algorithm || "") +
+        '<div class="flow">' + escapeHtml(link.prev_name) + " → " + escapeHtml(link.rule) +
+        " → " + escapeHtml(link.next_name) + "</div>" +
+        (RULE_GLOSS[link.rule] ? '<div class="flow">' + escapeHtml(RULE_GLOSS[link.rule]) + "</div>" : "") +
+        "</div></li>"
       ).join("");
-      const adis = (data.adis || []).map((adi) =>
-        '<span class="pill">' + escapeHtml(adi.name || "அடி") +
-        " · " + (adi.seers || []).length + " சீர்</span>"
+      const thodai = (data.thodai || []).map((hit) => {
+        const title = THODAI_TITLE[hit.kind] || hit.tamil;
+        const feet = (hit.seer_indices || []).map((index) => {
+          const seer = (data.seers || [])[index];
+          if (!seer) return "";
+          const at = hit.kind === "iyaibu" ? -1 : (String(hit.kind).indexOf("ethukai") >= 0 ? 1 : 0);
+          return '<span class="word" style="font-size:' + clockSize(seerClock(seer, byIndex)) + '">' +
+            markGrapheme(seerGlyphs(seer), at) + "</span>";
+        }).filter(Boolean).join('<span class="dot"> · </span>');
+        return '<article class="thodai-card"><span class="thodai-name">' + escapeHtml(title) + "</span>" +
+          '<div class="val">' + escapeHtml(hit.value) + "</div>" +
+          (feet ? '<p class="feet">' + feet + "</p>" : "") +
+          '<p>' + escapeHtml(THODAI_GLOSS[hit.kind] || THODAI_GLOSS[hit.tamil] || "") + "</p></article>";
+      }).join("");
+      const kutriyal = (data.kutriyal || []).map((item) => {
+        const how = item.reading === "otru-like"
+          ? "ஒற்றுபோல · ½ மாத்திரை"
+          : "முழுக் குறில் · 1 மாத்திரை";
+        return '<article class="thodai-card"><b>' + escapeHtml(item.glyph) + "</b>" +
+          '<div class="val">' + escapeHtml(how) + "</div>" +
+          "<p>சீர் ஓரத்துக் குறில் உ. " + (item.preferred ? "இந்த வாசிப்பு தேர்வு." : "மாற்று வாசிப்பு.") + "</p></article>";
+      }).join("");
+      const vioHtml = vios.map((v) =>
+        '<li class="bad"><span class="mark-dot">!</span><div><b>' + escapeHtml(v.code) +
+        "</b> · " + escapeHtml(v.message) + "</div></li>"
       ).join("");
-      const thodai = (data.thodai || []).map((hit) =>
-        '<span class="pill">' + escapeHtml(hit.tamil) + " · " +
-        escapeHtml(hit.value) + "</span>"
-      ).join("");
-      const vios = (data.violations || []).map((v) =>
-        "<li>" + escapeHtml(v.code) + ": " + escapeHtml(v.message) + "</li>"
-      ).join("");
-      result.innerHTML =
-        '<div class="section" style="margin-top:0"><h2>இறுதிப் பாடல்</h2>' +
-        '<div class="poem" id="final-poem">' + poem + "</div>" +
-        (asais ? '<div class="asai-line" id="asai-line">' + asais + "</div>" : "") +
+      hasResult = true;
+      const lesson = activeSample
+        ? '<aside class="lesson"><b>' + escapeHtml(activeSample.label) + "</b><p>" +
+          escapeHtml(activeSample.note) + "</p></aside>"
+        : "";
+      const paa = data.paa || {};
+      const paaNote = !paa.tamil ? ""
+        : (paa.fits ? "இந்த அடி அமைவும் தளையும் ஒத்துள்ளன."
+          : (paa.meter === "mixed" ? "தளைகள் ஒன்றுக்கு மேற்பட்ட பா வகையில் உள்ளன."
+            : "தளை இந்த பாவைச் சாரும். அடி எண்ணிக்கை அந்த பாவின் அமைவு அல்ல."));
+      const paaHtml = paa.tamil
+        ? '<div class="paa' + (paa.fits ? " fits" : "") + '"><b>' + escapeHtml(paa.tamil) +
+          "</b><span>" + escapeHtml(paa.osai || "") + "</span><span>" + escapeHtml(paaNote) + "</span></div>"
+        : "";
+      result.innerHTML = lesson + paaHtml +
+        '<div class="stats">' +
+        '<p class="stat"><b style="font-size:' + countSize(adiCount) + '">' + adiCount + '</b><span>அடி</span></p>' +
+        '<p class="stat"><b style="font-size:' + countSize(seerCount) + '">' + seerCount + '</b><span>சீர்</span></p>' +
+        '<p class="stat"><b style="font-size:' + countSize(totalClock) + '">' + fmtClock(totalClock) + '</b><span>மாத்திரை</span></p>' +
+        '<p class="stat' + thalaiClass + '"><b style="font-size:' + countSize(thalai.length) + '">' + thalaiOk + "/" + thalai.length + '</b><span>தளை</span></p>' +
+        '<p class="stat' + vioClass + '"><b style="font-size:' + countSize(vios.length) + '">' + vios.length + '</b><span>மீறல்</span></p>' +
         "</div>" +
-        (asaiBlocks ? '<div class="section"><h2>அசை · மாத்திரை</h2>' + asaiBlocks + "</div>" : "") +
-        (seers ? '<div class="section"><h2>சீர்</h2><div class="seers">' + seers + "</div></div>" : "") +
-        (thalai ? '<div class="section"><h2>தளை</h2><ul class="thalai">' + thalai + "</ul></div>" : "") +
-        (adis ? '<div class="section"><h2>அடி</h2><div class="adis">' + adis + "</div></div>" : "") +
-        (thodai ? '<div class="section"><h2>தொடை</h2><div class="thodai">' + thodai + "</div></div>" : "") +
-        (vios ? '<div class="section"><h2>விதி மீறல்கள்</h2><ul class="violations">' + vios + "</ul></div>" : "");
+        '<div class="section" style="margin-top:0"><div class="head-row"><h2>இறுதிப் பாடல்</h2>' +
+        '<button class="copy" type="button" data-copy="poem">நகலெடு</button></div>' +
+        '<p class="blurb">இடைவெளி சீர் எல்லை. புதிய வரி அடி எல்லை. <button type="button" class="linkish" data-open-grammar="g-mark">குறியீடு</button></p>' +
+        renderPoem(data, byIndex) +
+        (lastNotation ? '<div class="asai-line" id="asai-line">' + escapeHtml(lastNotation) + "</div>" : "") +
+        "</div>" +
+        (asaiBlocks ? '<div class="section"><h2>அசை · மாத்திரை</h2>' +
+        '<p class="blurb">நேர் ஒரு உயிரொலி. நிரை இரண்டு. நெடில் நிரையைத் தொடங்காது. <button type="button" class="linkish" data-open-grammar="g-asai">அசை</button> · <button type="button" class="linkish" data-open-grammar="g-seer">சீர்</button></p>' +
+        asaiBlocks + "</div>" : "") +
+        (thalaiHtml ? '<div class="section"><h2>தளை</h2>' +
+        '<p class="blurb">ஏழு தளை. வெண்பாவுக்கு மா முன் நிரை, விளம் முன் நேர், காய் முன் நேர். <button type="button" class="linkish" data-open-grammar="g-thalai">தளை</button> · <button type="button" class="linkish" data-open-grammar="g-paa">பா</button></p>' +
+        '<ul class="thalai">' + thalaiHtml + "</ul></div>" : "") +
+        (thodai ? '<div class="section"><h2>தொடை</h2>' +
+        '<p class="blurb">மோனை முதல் மெய். எதுகை இரண்டாம் எழுத்து; ஒற்று உயிர்மெய்யோடு ஒன்றாது. பொருந்திய எழுத்து நிறம் மாறிக் காட்டப்படும். <button type="button" class="linkish" data-open-grammar="g-thodai">தொடை</button></p>' +
+        '<div class="thodai-grid">' + thodai + "</div></div>" : "") +
+        (kutriyal ? '<div class="section"><h2>குற்றியலுகரம்</h2>' +
+        '<p class="blurb">சீர் ஓரத்துக் குறில் உ. ஒத்துப்போனால் ஒற்றுபோல. <button type="button" class="linkish" data-open-grammar="g-kutriyal">விளக்கம்</button></p>' +
+        '<div class="thodai-grid">' + kutriyal + "</div></div>" : "") +
+        (vioHtml ? '<div class="section"><h2>விதி மீறல்கள்</h2>' +
+        '<p class="blurb">பா அமைவோடு ஒன்றாத இடம். <button type="button" class="linkish" data-open-grammar="g-paa">பா</button></p>' +
+        '<ul class="violations">' + vioHtml + "</ul></div>" : "");
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(runParse, 280);
     }
 
     async function runParse() {
+      clearTimeout(timer);
       const text = stripWs(continuous.value);
-      continuous.value = text;
+      if (continuous.value !== text) continuous.value = text;
+      refreshMeta();
       if (!text) {
-        errorState("தொடர் எழுத்துப் பெட்டி காலியாக உள்ளது.");
+        seq += 1;
+        emptyState();
+        status.textContent = "";
+        document.body.dataset.busy = "";
+        parseBtn.disabled = false;
         return;
       }
+      const id = ++seq;
       parseBtn.disabled = true;
       status.textContent = "அளவிடுகிறது…";
-      loadingState();
+      document.body.dataset.busy = "1";
+      if (!hasResult) loadingState();
       try {
         const res = await fetch("/parse", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ text })
         });
+        if (id !== seq) return;
         if (!res.ok) throw new Error(await res.text());
-        render(await res.json());
-        status.textContent = "";
+        const data = await res.json();
+        render(data);
+        const vios = (data.violations || []).length;
+        status.textContent = (data.seers || []).length + " சீர் · " + (data.adis || []).length + " அடி" +
+          (vios ? " · " + vios + " மீறல்" : "");
       } catch (err) {
+        if (id !== seq) return;
         errorState(String(err.message || err));
-        status.textContent = "";
+        status.textContent = "அளவிட இயலவில்லை";
       } finally {
-        parseBtn.disabled = false;
+        if (id === seq) {
+          parseBtn.disabled = false;
+          document.body.dataset.busy = "";
+        }
       }
     }
 
+    result.addEventListener("click", async (event) => {
+      const btn = event.target.closest("[data-copy]");
+      if (!btn) return;
+      const text = btn.dataset.copy === "notation" ? lastNotation : lastPoem;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      const previous = btn.textContent;
+      btn.textContent = "நகலானது";
+      setTimeout(() => { btn.textContent = previous; }, 1200);
+    });
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem("yaappu-theme", theme); } catch (err) { /* ignore */ }
+      const dark = theme === "dark";
+      themeBtn.textContent = dark ? "ஒளி" : "இருள்";
+      themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+    }
+    themeBtn.addEventListener("click", () => {
+      applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+    applyTheme(document.documentElement.dataset.theme || "light");
+
+    clearBtn.addEventListener("click", () => {
+      source.value = "";
+      continuous.value = "";
+      refreshMeta();
+      runParse();
+      source.focus();
+    });
     parseBtn.addEventListener("click", runParse);
+    document.addEventListener("keydown", (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+        event.preventDefault();
+        runParse();
+      }
+    });
+
     source.value = SEED_SPACED;
     continuous.value = stripWs(SEED_SPACED);
-    emptyState();
+    refreshMeta();
+    runParse();
   </script>
 </body>
 </html>

@@ -198,6 +198,7 @@ class ParseResult:
     kutriyal: list[KutriyalDecision] = field(default_factory=list)
     maathirai: list[Maathirai] = field(default_factory=list)
     thodai: list[ThodaiHit] = field(default_factory=list)
+    paa: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -222,4 +223,5 @@ class ParseResult:
             "kutriyal": [k.to_dict() for k in self.kutriyal],
             "maathirai": [m.to_dict() for m in self.maathirai],
             "thodai": [t.to_dict() for t in self.thodai],
+            "paa": self.paa,
         }
