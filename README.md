@@ -29,7 +29,7 @@ python -m yaappu --json "அகரமுதலஎழுத்தெல்லா�
 python -m yaappu --serve
 ```
 
-Opens a FastAPI page on [http://127.0.0.1:43173](http://127.0.0.1:43173).
+Opens a FastAPI page on [http://127.0.0.1:43173](http://127.0.0.1:43173). Type spaced Tamil in the first box; the second stays a continuous string. அளவிடு runs `parse_venpaa`.
 
 ## Tests
 

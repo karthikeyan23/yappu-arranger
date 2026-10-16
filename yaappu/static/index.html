@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>யாப்பு அளவி — ஒலிப்புப் பாகுபாடு</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;650;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --bg-2: #ebe3d4;
+      --paper: #fffdf8;
+      --ink: #1b1510;
+      --muted: #6d6358;
+      --line: #ddd2c0;
+      --accent: #c24b1a;
+      --accent-ink: #fff8f3;
+      --good: #1f7a43;
+      --good-bg: #e5f5ea;
+      --bad: #b42318;
+      --bad-bg: #fde8e6;
+      --chip: #f3eadb;
+      --shadow: 0 16px 40px rgba(60, 40, 16, .08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: "Noto Sans Tamil", "Tamil MN", "Nirmala UI", sans-serif;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #fff8ee, transparent 50%),
+        radial-gradient(900px 400px at 110% 0%, #f3d9c4, transparent 45%),
+        var(--bg);
+      color: var(--ink);
+    }
+    .wrap { width: min(1080px, calc(100% - 1.5rem)); margin: 0 auto; padding: 1.4rem 0 3rem; }
+    header { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-end; margin-bottom: 1.25rem; }
+    header h1 {
+      font-family: "Noto Serif Tamil", "Tamil MN", serif;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 700;
+      margin: 0 0 .2rem;
+      letter-spacing: .01em;
+    }
+    header p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .mark {
+      font-size: .78rem;
+      color: var(--accent);
+      border: 1px solid #efc2ad;
+      background: #fff4ee;
+      padding: .28rem .55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .field { padding: 1rem 1rem 1.05rem; }
+    label {
+      display: flex;
+      justify-content: space-between;
+      gap: .75rem;
+      align-items: baseline;
+      font-weight: 600;
+      margin-bottom: .55rem;
+    }
+    label span { color: var(--muted); font-weight: 400; font-size: .86rem; }
+    textarea {
+      width: 100%;
+      min-height: 8.4rem;
+      resize: vertical;
+      border: 1px solid var(--line);
+      background: #fffaf2;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: .85rem .9rem;
+      font: inherit;
+      font-size: 1.18rem;
+      line-height: 1.75;
+    }
+    #continuous { font-family: "Noto Serif Tamil", "Tamil MN", serif; }
+    textarea:focus { outline: 2px solid #e7b298; border-color: #d98962; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .7rem;
+      align-items: center;
+      margin: 1rem 0 1.2rem;
+    }
+    button {
+      font: inherit;
+      border: 0;
+      cursor: pointer;
+    }
+    #parse {
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: .7rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    #parse:disabled { opacity: .55; cursor: wait; }
+    .ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: .62rem .95rem;
+      border-radius: 999px;
+    }
+    #status { color: var(--muted); }
+    #result { padding: 1.15rem 1.2rem 1.4rem; min-height: 12rem; }
+    .empty, .loading, .error {
+      min-height: 10rem;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      gap: .35rem;
+      color: var(--muted);
+      padding: 1.5rem;
+    }
+    .empty strong, .loading strong { color: var(--ink); font-size: 1.15rem; }
+    .error { color: var(--bad); background: var(--bad-bg); border-radius: 14px; }
+    .notation {
+      font-family: "Noto Serif Tamil", "Tamil MN", serif;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      line-height: 1.9;
+      white-space: pre-wrap;
+      background: linear-gradient(180deg, #fff8ee, #fff);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      margin: 0 0 1.1rem;
+    }
+    .section { margin-top: 1.15rem; }
+    .section h2 {
+      margin: 0 0 .55rem;
+      font-size: .92rem;
+      letter-spacing: .04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .seers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .seer {
+      background: var(--chip);
+      border-radius: 999px;
+      padding: .35rem .7rem;
+      font-size: .95rem;
+    }
+    .seer b { font-weight: 700; margin-right: .25rem; }
+    .thalai { display: grid; gap: .45rem; }
+    .thalai li {
+      list-style: none;
+      display: flex;
+      gap: .65rem;
+      align-items: flex-start;
+      padding: .65rem .75rem;
+      border-radius: 12px;
+    }
+    .thalai { padding: 0; margin: 0; }
+    .ok { background: var(--good-bg); color: var(--good); }
+    .bad { background: var(--bad-bg); color: var(--bad); }
+    .adis, .thodai, .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .pill {
+      background: var(--chip);
+      border-radius: 12px;
+      padding: .45rem .7rem;
+      font-size: .92rem;
+    }
+    .chip {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .28rem .6rem;
+      font-size: .82rem;
+      color: #4d453c;
+    }
+    .violations { color: var(--bad); padding-left: 1.1rem; }
+    footer { margin-top: 1.2rem; color: var(--muted); font-size: .82rem; }
+    @media (max-width: 800px) {
+      header { flex-direction: column; align-items: flex-start; }
+      .inputs { grid-template-columns: 1fr; }
+      textarea { min-height: 6.5rem; }
+      #parse { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>யாப்பு அளவி</h1>
+        <p>இடைவெளியுடன் எழுதுங்கள். தொடர்ச்சியான எழுத்துக்களாக அசை · சீர் · தளை · அடி பாகுபடும்.</p>
+      </div>
+      <div class="mark">அகராதி இல்லை · ஒலிப்பு மட்டும்</div>
+    </header>
+
+    <div class="inputs">
+      <section class="card field">
+        <label for="source">பாடல் <span>இடைவெளி அனுமதி</span></label>
+        <textarea id="source" spellcheck="false" placeholder="கற்க கசடறக் கற்பவை கற்றபின்…"></textarea>
+      </section>
+      <section class="card field">
+        <label for="continuous">தொடர் எழுத்து <span>இடைவெளியின்றி, திருத்தலாம்</span></label>
+        <textarea id="continuous" spellcheck="false" placeholder="கற்ககசடறக்கற்பவைகற்றபின்…"></textarea>
+      </section>
+    </div>
+
+    <div class="actions">
+      <button id="parse" type="button">அளவிடு</button>
+      <span id="status"></span>
+    </div>
+
+    <section class="card" id="result" aria-live="polite"></section>
+    <footer>| அசை &nbsp; இடைவெளி சீர் &nbsp; புதிய வரி அடி &nbsp; · &nbsp; துறை 43173</footer>
+  </div>
+  <script>
+    const SEED_SPACED = "கற்க கசடறக் கற்பவை கற்றபின் நிற்க அதற்குத் தக";
+    const WS = /[\s\u200B\u200C\u200D\uFEFF]/g;
+    const source = document.getElementById("source");
+    const continuous = document.getElementById("continuous");
+    const parseBtn = document.getElementById("parse");
+    const result = document.getElementById("result");
+    const status = document.getElementById("status");
+
+    function stripWs(value) {
+      return (value || "").replace(WS, "");
+    }
+    function escapeHtml(value) {
+      return String(value || "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+    function setContinuous(value, caretFrom) {
+      const next = stripWs(value);
+      const pos = stripWs((caretFrom || "").slice(0, (continuous.selectionStart || 0))).length;
+      continuous.value = next;
+      const at = Math.min(pos, next.length);
+      continuous.setSelectionRange(at, at);
+    }
+
+    source.addEventListener("input", () => {
+      continuous.value = stripWs(source.value);
+    });
+    continuous.addEventListener("input", () => {
+      setContinuous(continuous.value, continuous.value);
+    });
+
+    function emptyState() {
+      result.innerHTML = '<div class="empty"><strong>இன்னும் அளவீடு இல்லை</strong><div>மேலே பாடலை எழுதி «அளவிடு» அழுத்தவும்.</div></div>';
+    }
+    function loadingState() {
+      result.innerHTML = '<div class="loading"><strong>அளவிடுகிறது…</strong><div>அசைகளையும் சீர்களையும் தொகுக்கிறோம்.</div></div>';
+    }
+    function errorState(message) {
+      result.innerHTML = '<div class="error"><strong>அளவிட இயலவில்லை</strong><div>' +
+        escapeHtml(message || "பாடலைச் சரிபார்த்து மீண்டும் முயலவும்.") + "</div></div>";
+    }
+
+    function render(data) {
+      const notation = escapeHtml(data.notation || "");
+      const seers = (data.seers || []).map((seer, i) =>
+        '<span class="seer"><b>' + (i + 1) + "</b>" + escapeHtml(seer.name) +
+        " · " + escapeHtml(seer.notation) + "</span>"
+      ).join("");
+      const thalai = (data.thalai || []).map((link) =>
+        '<li class="' + (link.satisfied ? "ok" : "bad") + '"><span>' +
+        (link.satisfied ? "✓" : "✗") + "</span><div><b>" +
+        escapeHtml(link.label) + "</b> · " + escapeHtml(link.algorithm || "") +
+        "<div>" + escapeHtml(link.prev_name) + " → " + escapeHtml(link.rule) +
+        " → " + escapeHtml(link.next_name) + "</div></div></li>"
+      ).join("");
+      const adis = (data.adis || []).map((adi) =>
+        '<span class="pill">' + escapeHtml(adi.name || "அடி") +
+        " · " + (adi.seers || []).length + " சீர்</span>"
+      ).join("");
+      const thodai = (data.thodai || []).map((hit) =>
+        '<span class="pill">' + escapeHtml(hit.tamil) + " · " +
+        escapeHtml(hit.value) + "</span>"
+      ).join("");
+      const chips = (data.maathirai || []).map((m) =>
+        '<span class="chip">' + escapeHtml(m.glyph) + " " +
+        escapeHtml(m.tamil) + " " + m.clock + "</span>"
+      ).join("");
+      const vios = (data.violations || []).map((v) =>
+        "<li>" + escapeHtml(v.code) + ": " + escapeHtml(v.message) + "</li>"
+      ).join("");
+      result.innerHTML =
+        '<div class="notation">' + notation + "</div>" +
+        (seers ? '<div class="section"><h2>சீர்கள்</h2><div class="seers">' + seers + "</div></div>" : "") +
+        (thalai ? '<div class="section"><h2>தளை</h2><ul class="thalai">' + thalai + "</ul></div>" : "") +
+        (adis ? '<div class="section"><h2>அடி</h2><div class="adis">' + adis + "</div></div>" : "") +
+        (thodai ? '<div class="section"><h2>தொடை</h2><div class="thodai">' + thodai + "</div></div>" : "") +
+        (chips ? '<div class="section"><h2>மாத்திரை</h2><div class="chips">' + chips + "</div></div>" : "") +
+        (vios ? '<div class="section"><h2>விதி மீறல்கள்</h2><ul class="violations">' + vios + "</ul></div>" : "");
+    }
+
+    async function runParse() {
+      const text = stripWs(continuous.value);
+      continuous.value = text;
+      if (!text) {
+        errorState("தொடர் எழுத்துப் பெட்டி காலியாக உள்ளது.");
+        return;
+      }
+      parseBtn.disabled = true;
+      status.textContent = "அளவிடுகிறது…";
+      loadingState();
+      try {
+        const res = await fetch("/parse", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text })
+        });
+        if (!res.ok) throw new Error(await res.text());
+        render(await res.json());
+        status.textContent = "";
+      } catch (err) {
+        errorState(String(err.message || err));
+        status.textContent = "";
+      } finally {
+        parseBtn.disabled = false;
+      }
+    }
+
+    parseBtn.addEventListener("click", runParse);
+    source.value = SEED_SPACED;
+    continuous.value = stripWs(SEED_SPACED);
+    emptyState();
+  </script>
+</body>
+</html>
