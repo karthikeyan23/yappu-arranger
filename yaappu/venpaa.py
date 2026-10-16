@@ -2,20 +2,21 @@
 
 parse_venpaa(text) -> ParseResult
 
-Tokenize → Asai stream (with Kutriyalukaram forks) → Seer stream with
-Thalai links → adis of 4 seers, last adi 3 (eetradi).
+Tokenize → Seer look-ahead beam (Asai options + Kutriyalukaram forks +
+வெண்டளை) → adis of 4 seers, last adi 3 (eetradi).
 """
 
 from __future__ import annotations
 
-from yaappu.kutriyal import best_fork
 from yaappu.models import ParseResult
+from yaappu.thalai import beam_seers
 from yaappu.tokenize import tokenize
 
 
 def parse_venpaa(text: str) -> ParseResult:
     tokens = tokenize(text)
-    beam, asais, kutriyal = best_fork(tokens)
+    beam = beam_seers(tokens)
+    asais = [asai for seer in beam.seers for asai in seer.asais]
     notation = "\n".join(adi.notation for adi in beam.adis)
     return ParseResult(
         text=text,
@@ -26,5 +27,5 @@ def parse_venpaa(text: str) -> ParseResult:
         adis=beam.adis,
         violations=beam.violations,
         notation=notation,
-        kutriyal=kutriyal,
+        kutriyal=beam.kutriyal,
     )

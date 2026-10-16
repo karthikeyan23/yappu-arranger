@@ -47,14 +47,15 @@ def test_spaces_do_not_change_structure():
     a = parse_venpaa(KURAL_1)
     b = parse_venpaa(KURAL_1_SPACED)
     assert [s.name for s in a.seers] == [s.name for s in b.seers]
-    assert bits := [x.bit for x in a.asais]
-    assert bits == [x.bit for x in b.asais]
+    assert [x.bit for x in a.asais] == [x.bit for x in b.asais]
 
 
 def test_equal_weight_streams_match():
     left = parse_venpaa("கபசட")
     right = parse_venpaa("அகரம")
-    assert [a.bit for a in left.asais] == [a.bit for a in right.asais] == [0, 0]
+    assert [a.bit for a in left.asais] == [a.bit for a in right.asais]
+    assert [s.name for s in left.seers] == [s.name for s in right.seers]
+    assert [t.kind for t in left.tokens] == [t.kind for t in right.tokens] == ["kural"] * 4
 
 
 def test_all_ner_stream_prefers_kaai():

@@ -1,6 +1,7 @@
-from yaappu.asai import bits_of, parse_asais
-from yaappu.kutriyal import best_fork, find_candidates, is_kuril_u
+from yaappu.asai import parse_asais
+from yaappu.kutriyal import find_candidates, is_kuril_u
 from yaappu.tokenize import tokenize
+from yaappu.venpaa import parse_venpaa
 
 
 def test_kuril_u_detection():
@@ -26,10 +27,9 @@ def test_mu_in_muthala_is_not_edge_candidate():
 
 
 def test_prefer_otru_like_when_both_satisfy():
-    tokens = tokenize("அகரமுதலஎழுத்தெல்லாம்ஆதிபகவன்முதற்றேஉலகு")
-    result, asais, decisions = best_fork(tokens)
-    ku = [d for d in decisions if d.glyph == "கு"]
+    result = parse_venpaa("அகரமுதலஎழுத்தெல்லாம்ஆதிபகவன்முதற்றேஉலகு")
+    ku = [d for d in result.kutriyal if d.glyph == "கு"]
     assert ku
     assert ku[0].reading == "otru-like"
-    assert bits_of(asais)[-1] == 0
-    assert asais[-1].glyphs.endswith("கு")
+    assert result.asais[-1].bit == 0
+    assert result.asais[-1].glyphs.endswith("கு")

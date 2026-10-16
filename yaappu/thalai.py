@@ -1,20 +1,24 @@
-"""Venpaa வெண்டளை look-ahead beam.
+"""Venpaa வெண்டளை look-ahead beam (width 2).
 
-Before committing a foot, try length 2 then length 3:
+Operates on tokens. At each index, try a 2-Asai Maa foot then a 3-Asai
+Kaai foot, building the next Asai from the next 1–4 tokens:
 
 1. If 2 Asai form Maa and lookahead is Nirai → Iyarseer
 2. If 3 Asai form Kaai and lookahead is Ner → Venseer
-3. If both succeed, keep both and score the next foot (beam width 2)
+3. If both succeed, keep both and score the next foot
 4. If both fail, record a Thalai violation and continue with the cheaper split
 
 Vila / Kani are used only when no legal Maa/Kaai path exists.
+Kutriyalukaram Otru-like forks are scored here and preferred on a tie.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
-from yaappu.models import Adi, Asai, Seer, ThalaiLink, Violation
+from yaappu.asai import asai_options
+from yaappu.kutriyal import apply_kutriyal
+from yaappu.models import Adi, Asai, KutriyalDecision, Seer, ThalaiLink, Token, Violation
 from yaappu.seer import classify_seer, is_eetru_shape, is_kaai, is_maa
 
 BEAM_WIDTH = 2
@@ -28,11 +32,14 @@ class _State:
     seers: list[Seer]
     violations: list[Violation]
     thalai: list[ThalaiLink]
+    kutriyal: list[KutriyalDecision]
     score: int
     maa_kaai: int = 0
+    expect: str | None = None
 
-    def key(self) -> tuple[int, int, int]:
-        return (self.score, -self.maa_kaai, -len(self.seers))
+    def key(self) -> tuple[int, int, int, int]:
+        otru_likes = sum(1 for k in self.kutriyal if k.reading == "otru-like")
+        return (self.score, -self.maa_kaai, -otru_likes, -len(self.seers))
 
 
 @dataclass
@@ -41,45 +48,76 @@ class BeamResult:
     thalai: list[ThalaiLink]
     violations: list[Violation]
     adis: list[Adi]
+    kutriyal: list[KutriyalDecision] = field(default_factory=list)
     score: int = 0
 
 
-def _lookahead_legal(asais: list[Asai], start: int, length: int) -> bool:
-    end = start + length
-    bits = tuple(a.bit for a in asais[start:end])
-    nxt = asais[end] if end < len(asais) else None
+def gather_asais(
+    tokens: list[Token],
+    start: int,
+    count: int,
+    expect: str | None = None,
+) -> list[tuple[list[Asai], int]]:
+    found: list[tuple[list[Asai], int]] = []
+
+    def rec(i: int, acc: list[Asai]) -> None:
+        if len(acc) == count:
+            found.append((list(acc), i))
+            return
+        opts = asai_options(tokens, i)
+        if not acc and expect:
+            opts = [(a, n) for a, n in opts if a.kind == expect]
+        for asai, nxt in opts:
+            if nxt <= i:
+                return
+            acc.append(asai)
+            rec(nxt, acc)
+            acc.pop()
+
+    rec(start, [])
+    return found
+
+
+def _lookahead_kinds(tokens: list[Token], start: int) -> set[str]:
+    return {asai.kind for asai, _ in asai_options(tokens, start)}
+
+
+def _legal(bits: tuple[int, ...], kinds: set[str], at_end: bool) -> bool:
+    if at_end:
+        return is_maa(bits) or is_kaai(bits) or is_eetru_shape(bits)
     if is_maa(bits):
-        return nxt is None or nxt.kind == "nirai"
+        return "nirai" in kinds
     if is_kaai(bits):
-        return nxt is None or nxt.kind == "ner"
+        return "ner" in kinds
     return False
 
 
-def _foot_cost(
+def _at_eetru_slot(n_seers: int) -> bool:
+    return n_seers >= 6 and n_seers % 4 == 2
+
+
+def _score_foot(
     asais: list[Asai],
-    start: int,
-    length: int,
     *,
     eetru: bool,
-) -> tuple[int, list[Violation], ThalaiLink | None, Seer]:
-    chunk = asais[start : start + length]
-    seer = classify_seer(chunk, eetru=eetru)
-    nxt = asais[start + length] if start + length < len(asais) else None
+    kinds: set[str],
+    at_end: bool,
+) -> tuple[int, list[Violation], Seer]:
+    seer = classify_seer(asais, eetru=eetru)
+    bits = seer.bits
     violations: list[Violation] = []
-    link: ThalaiLink | None = None
     cost = 0
-
     if eetru:
-        if not is_eetru_shape(tuple(a.bit for a in chunk)):
+        if not is_eetru_shape(bits):
             cost += 8
             violations.append(
                 Violation(
                     "eetru-shape",
                     f"ஈற்றுச்சீர் {seer.glyphs!r} is not நாள்/மலர்/காசு/பிறப்பு",
-                    start,
+                    None,
                 )
             )
-        return cost, violations, link, seer
+        return cost, violations, seer
 
     if seer.seer_class in ("vila", "kani"):
         cost += 6
@@ -87,85 +125,100 @@ def _foot_cost(
             Violation(
                 "vila-kani",
                 f"{seer.name} is not a preferred Venpaa body foot",
-                start,
+                None,
             )
         )
+    if at_end:
+        return cost, violations, seer
+    if seer.seer_class == "maa" and "nirai" not in kinds:
+        cost += 10
+        violations.append(Violation("thalai", f"{seer.name}: {THALAI_MAA} failed", None))
+    elif seer.seer_class == "kaai" and "ner" not in kinds:
+        cost += 10
+        violations.append(Violation("thalai", f"{seer.name}: {THALAI_KAAI} failed", None))
+    return cost, violations, seer
 
-    if nxt is None:
-        return cost, violations, link, seer
 
+def _expect_after(seer: Seer) -> str | None:
     if seer.seer_class == "maa":
-        ok = nxt.kind == "nirai"
-        link = ThalaiLink(seer.name, nxt.kind, THALAI_MAA, ok)
-        if not ok:
-            cost += 10
-            violations.append(
-                Violation("thalai", f"{seer.name}: {THALAI_MAA} failed", start)
-            )
-    elif seer.seer_class == "kaai":
-        ok = nxt.kind == "ner"
-        link = ThalaiLink(seer.name, nxt.kind, THALAI_KAAI, ok)
-        if not ok:
-            cost += 10
-            violations.append(
-                Violation("thalai", f"{seer.name}: {THALAI_KAAI} failed", start)
-            )
-    return cost, violations, link, seer
+        return "nirai"
+    if seer.seer_class == "kaai":
+        return "ner"
+    return None
 
 
-def _at_eetru_slot(n_seers: int) -> bool:
-    """Third seer of a line after at least one complete 4-seer adi."""
-    return n_seers >= 6 and n_seers % 4 == 2
+def _candidate_feet(
+    tokens: list[Token],
+    start: int,
+    n_seers: int,
+    expect: str | None,
+) -> list[tuple[list[Asai], int, bool, KutriyalDecision | None]]:
+    eetru_slot = _at_eetru_slot(n_seers)
+    remaining_hint = len(tokens) - start
+    lengths = [2, 3]
+    if eetru_slot:
+        lengths = [1, 2, 3]
+    elif remaining_hint <= 4 and n_seers >= 4:
+        lengths = [1, 2, 3]
+
+    out: list[tuple[list[Asai], int, bool, KutriyalDecision | None]] = []
+    for count in lengths:
+        eetru = eetru_slot and count <= 2
+        for asais, end in gather_asais(tokens, start, count, expect):
+            out.append((asais, end, eetru, None))
+            variant = apply_kutriyal(asais)
+            if variant is None:
+                continue
+            vasais, dec = variant
+            if not vasais:
+                continue
+            if expect and vasais[0].kind != expect:
+                continue
+            v_eetru = eetru_slot and len(vasais) <= 2
+            if len(vasais) in lengths or v_eetru:
+                out.append((vasais, end, v_eetru, dec))
+    return out
 
 
-def _expand(state: _State, asais: list[Asai]) -> list[_State]:
-    remaining = len(asais) - state.index
-    if remaining <= 0:
+def _expand(state: _State, tokens: list[Token]) -> list[_State]:
+    if state.index >= len(tokens):
+        return []
+    raw = _candidate_feet(tokens, state.index, len(state.seers), state.expect)
+    if not raw:
         return []
 
-    eetru_slot = _at_eetru_slot(len(state.seers))
-    options: list[tuple[int, int, bool]] = []
-
-    if eetru_slot and remaining in (1, 2):
-        options.append((remaining, 0, True))
-    if remaining >= 2:
-        options.append((2, 0, eetru_slot and remaining == 2))
-    if remaining >= 3:
-        options.append((3, 0, False))
-    if remaining == 1 and not eetru_slot:
-        options.append((1, 4, True))
-
-    legal: list[tuple[int, int, bool]] = []
-    for length, _, eetru in options:
-        if eetru:
-            legal.append((length, 0, True))
-        elif _lookahead_legal(asais, state.index, length):
-            legal.append((length, 0, False))
-
-    chosen = legal if legal else options
-    next_states: list[_State] = []
-    for length, extra, eetru in chosen:
-        cost, vios, link, seer = _foot_cost(
-            asais, state.index, length, eetru=eetru
-        )
-        cost += extra
-        if not legal and not eetru:
-            cost += 2
-        new_seers = state.seers + [seer]
-        new_vios = state.violations + vios
-        new_thalai = state.thalai + ([link] if link else [])
+    scored: list[tuple[int, _State, bool]] = []
+    for asais, end, eetru, dec in raw:
+        kinds = _lookahead_kinds(tokens, end)
+        at_end = end >= len(tokens)
+        bits = tuple(a.bit for a in asais)
+        legal = _legal(bits, kinds, at_end) if not eetru else is_eetru_shape(bits)
+        cost, vios, seer = _score_foot(asais, eetru=eetru, kinds=kinds, at_end=at_end)
+        if dec:
+            cost -= 3 if len(asais) < 2 or eetru else 1
+        if state.expect is None and asais and asais[0].kind == "nirai":
+            cost -= 3
+        if at_end and len(state.seers) + 1 >= 7 and (len(state.seers) + 1) % 4 == 3:
+            cost -= 8
         bonus = 1 if seer.seer_class in ("maa", "kaai", "eetru") else 0
-        next_states.append(
-            _State(
-                index=state.index + length,
-                seers=new_seers,
-                violations=new_vios,
-                thalai=new_thalai,
-                score=state.score + cost,
-                maa_kaai=state.maa_kaai + bonus,
-            )
+        nxt = _State(
+            index=end,
+            seers=state.seers + [seer],
+            violations=state.violations + vios,
+            thalai=state.thalai,
+            kutriyal=state.kutriyal + ([dec] if dec else []),
+            score=state.score + cost,
+            maa_kaai=state.maa_kaai + bonus,
+            expect=None if eetru else _expect_after(seer),
         )
-    return next_states
+        scored.append((cost, nxt, legal))
+
+    legal_states = [s for _, s, ok in scored if ok]
+    chosen = legal_states if legal_states else [s for _, s, _ in scored]
+    if not legal_states:
+        for s in chosen:
+            s.score += 2
+    return chosen
 
 
 def group_adis(seers: list[Seer]) -> list[Adi]:
@@ -177,50 +230,78 @@ def group_adis(seers: list[Seer]) -> list[Adi]:
         adis.append(Adi(seers=seers[i : i + 4], index=len(adis), eetradi=False))
         i += 4
     rest = seers[i:]
-    adis.append(Adi(seers=rest, index=len(adis), eetradi=True))
-    if rest:
+    complete = len(seers) >= 3 and len(seers) % 4 == 3
+    adis.append(Adi(seers=rest, index=len(adis), eetradi=complete))
+    if rest and complete:
         rest[-1].eetru = True
-        if rest[-1].seer_class != "eetru":
-            shaped = classify_seer(rest[-1].asais, eetru=True)
-            rest[-1].name = shaped.name
-            rest[-1].seer_class = shaped.seer_class
+        shaped = classify_seer(rest[-1].asais, eetru=True)
+        rest[-1].name = shaped.name
+        rest[-1].seer_class = shaped.seer_class
     return adis
 
 
-def beam_seers(asais: list[Asai], *, width: int = BEAM_WIDTH) -> BeamResult:
-    if not asais:
-        return BeamResult(seers=[], thalai=[], violations=[], adis=[], score=0)
+def _fill_thalai(seers: list[Seer]) -> list[ThalaiLink]:
+    links: list[ThalaiLink] = []
+    for prev, cur in zip(seers, seers[1:]):
+        first = cur.asais[0] if cur.asais else None
+        if first is None:
+            continue
+        if prev.seer_class == "maa":
+            links.append(
+                ThalaiLink(prev.name, cur.name, THALAI_MAA, first.kind == "nirai")
+            )
+        elif prev.seer_class == "kaai":
+            links.append(
+                ThalaiLink(prev.name, cur.name, THALAI_KAAI, first.kind == "ner")
+            )
+    return links
 
-    beam = [_State(index=0, seers=[], violations=[], thalai=[], score=0)]
+
+def beam_seers(tokens: list[Token], *, width: int = BEAM_WIDTH) -> BeamResult:
+    if not tokens:
+        return BeamResult(seers=[], thalai=[], violations=[], adis=[])
+
+    beam = [_State(index=0, seers=[], violations=[], thalai=[], kutriyal=[], score=0)]
     complete: list[_State] = []
 
-    while beam:
+    for _ in range(len(tokens) + 2):
         nxt: list[_State] = []
         for state in beam:
-            if state.index >= len(asais):
+            if state.index >= len(tokens):
                 complete.append(state)
                 continue
-            nxt.extend(_expand(state, asais))
+            nxt.extend(_expand(state, tokens))
         if not nxt:
             break
         nxt.sort(key=lambda s: s.key())
         beam = nxt[:width]
-        for state in list(beam):
-            if state.index >= len(asais):
+        still: list[_State] = []
+        for state in beam:
+            if state.index >= len(tokens):
                 complete.append(state)
-                beam.remove(state)
+            else:
+                still.append(state)
+        beam = still
+        if not beam:
+            break
 
     if not complete:
-        leftover = _State(
-            index=len(asais),
-            seers=beam[0].seers if beam else [],
-            violations=(beam[0].violations if beam else [])
-            + [Violation("incomplete", "Asai stream was not fully grouped", None)],
-            thalai=beam[0].thalai if beam else [],
-            score=(beam[0].score if beam else 99) + 20,
-            maa_kaai=beam[0].maa_kaai if beam else 0,
-        )
-        complete.append(leftover)
+        leftovers = beam[:1]
+        extra = [
+            Violation("incomplete", "Token stream was not fully grouped", None)
+        ]
+        if leftovers:
+            leftovers[0].violations.extend(extra)
+            leftovers[0].score += 20
+            complete.extend(leftovers)
+        else:
+            return BeamResult(
+                seers=[],
+                thalai=[],
+                violations=extra,
+                adis=[],
+                score=99,
+            )
 
     for state in complete:
         n = len(state.seers)
@@ -237,33 +318,15 @@ def beam_seers(asais: list[Asai], *, width: int = BEAM_WIDTH) -> BeamResult:
             )
         if state.seers and not is_eetru_shape(state.seers[-1].bits):
             state.score += 4
+        state.thalai = _fill_thalai(state.seers)
 
     complete.sort(key=lambda s: s.key())
     best = complete[0]
-    adis = group_adis(best.seers)
-    _fill_seer_thalai(best)
     return BeamResult(
         seers=best.seers,
         thalai=best.thalai,
         violations=best.violations,
-        adis=adis,
+        adis=group_adis(best.seers),
+        kutriyal=best.kutriyal,
         score=best.score,
     )
-
-
-def _fill_seer_thalai(state: _State) -> None:
-    """Rebuild Thalai links from committed seers so names stay aligned."""
-    links: list[ThalaiLink] = []
-    for prev, cur in zip(state.seers, state.seers[1:]):
-        first = cur.asais[0] if cur.asais else None
-        if first is None:
-            continue
-        if prev.seer_class == "maa":
-            links.append(
-                ThalaiLink(prev.name, cur.name, THALAI_MAA, first.kind == "nirai")
-            )
-        elif prev.seer_class == "kaai":
-            links.append(
-                ThalaiLink(prev.name, cur.name, THALAI_KAAI, first.kind == "ner")
-            )
-    state.thalai = links

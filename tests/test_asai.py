@@ -39,8 +39,8 @@ def test_trailing_otru_absorbs():
     assert len(asais) == 1
     assert asais[0].kind == "ner"
     assert asais[0].pattern == "Kural+Otru"
-    assert bits("அகர்த்") == (0,)
-    assert parse_asais(tokenize("அகர்த்"))[0].pattern == "Kural+Kural+Otru"
+    assert bits("அகத்") == (0,)
+    assert parse_asais(tokenize("அகத்"))[0].pattern == "Kural+Kural+Otru"
 
 
 def test_aytham_is_otru():

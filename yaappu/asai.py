@@ -2,10 +2,13 @@
 
 Left-to-right window over vocalized tokens. Trailing Otru always absorb.
 
-- Nedil cannot start or extend a Nirai. A Nedil is நேர் (1); the next
-  vocalized token starts a new Asai.
+Hard gates:
+- Nedil cannot start or extend a Nirai. A leading Nedil is நேர் (1).
 - At most two vocalized sounds. The third starts a new Asai.
 - Nirai (0) is only குறில்+குறில் or குறில்+நெடில்.
+
+`parse_asais` is the greedy (longest) reading used by unit tests.
+`asai_options` yields Ner and optional Nirai so the Seer beam can choose.
 """
 
 from __future__ import annotations
@@ -16,59 +19,84 @@ NER = "ner"
 NIRAI = "nirai"
 
 
+def token_kind(token: Token, otru_like: frozenset[int] | set[int] | None = None) -> str:
+    if otru_like and token.index in otru_like:
+        return "otru"
+    return token.kind
+
+
+def _skip_otru(
+    tokens: list[Token], i: int, otru_like: frozenset[int] | set[int] | None
+) -> int:
+    n = len(tokens)
+    while i < n and token_kind(tokens[i], otru_like) == "otru":
+        i += 1
+    return i
+
+
+def _absorb(
+    tokens: list[Token],
+    i: int,
+    collected: list[Token],
+    otru_like: frozenset[int] | set[int] | None,
+) -> int:
+    n = len(tokens)
+    while i < n and token_kind(tokens[i], otru_like) == "otru":
+        collected.append(tokens[i])
+        i += 1
+    return i
+
+
+def asai_options(
+    tokens: list[Token],
+    start: int,
+    otru_like: frozenset[int] | set[int] | None = None,
+) -> list[tuple[Asai, int]]:
+    """Possible Asai starting at `start`: always Ner; Nirai if the gates allow."""
+    i = _skip_otru(tokens, start, otru_like)
+    n = len(tokens)
+    if i >= n:
+        return []
+    first = tokens[i]
+    fk = token_kind(first, otru_like)
+    if fk not in ("kural", "nedil"):
+        return []
+
+    packed = [first]
+    j = _absorb(tokens, i + 1, packed, otru_like)
+    options = [(Asai(tokens=list(packed), kind=NER), j)]
+
+    if fk == "kural" and j < n and token_kind(tokens[j], otru_like) in ("kural", "nedil"):
+        nirai = packed + [tokens[j]]
+        k = _absorb(tokens, j + 1, nirai, otru_like)
+        options.append((Asai(tokens=nirai, kind=NIRAI), k))
+    return options
+
+
 def parse_asais(
     tokens: list[Token],
     *,
     otru_like: frozenset[int] | set[int] | None = None,
 ) -> list[Asai]:
-    """Compile tokens into Asai. `otru_like` token indices are treated as Otru."""
-    overrides = otru_like or frozenset()
-    effective = [_effective(token, overrides) for token in tokens]
+    """Greedy longest Asai stream (prefer Nirai when the gates allow)."""
     asais: list[Asai] = []
     i = 0
-    n = len(effective)
-
+    n = len(tokens)
     while i < n:
-        token, kind = effective[i]
-        if kind == "otru":
-            if asais:
-                asais[-1].tokens.append(token)
-            i += 1
-            continue
-
-        collected = [token]
-        i += 1
-        i = _absorb_otru(effective, i, collected)
-
-        if kind == "kural" and i < n and effective[i][1] in ("kural", "nedil"):
-            collected.append(effective[i][0])
-            i += 1
-            i = _absorb_otru(effective, i, collected)
-            asais.append(Asai(tokens=collected, kind=NIRAI))
-        else:
-            asais.append(Asai(tokens=collected, kind=NER))
-
+        options = asai_options(tokens, i, otru_like)
+        if not options:
+            if token_kind(tokens[i], otru_like) == "otru":
+                if asais:
+                    asais[-1].tokens.append(tokens[i])
+                i += 1
+                continue
+            break
+        asai, nxt = options[-1]
+        if nxt <= i:
+            break
+        asais.append(asai)
+        i = nxt
     return asais
-
-
-def _effective(
-    token: Token, overrides: frozenset[int] | set[int]
-) -> tuple[Token, str]:
-    if token.index in overrides:
-        return token, "otru"
-    return token, token.kind
-
-
-def _absorb_otru(
-    effective: list[tuple[Token, str]],
-    i: int,
-    collected: list[Token],
-) -> int:
-    n = len(effective)
-    while i < n and effective[i][1] == "otru":
-        collected.append(effective[i][0])
-        i += 1
-    return i
 
 
 def bits_of(asais: list[Asai]) -> tuple[int, ...]:
