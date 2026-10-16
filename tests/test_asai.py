@@ -1,4 +1,4 @@
-from yaappu.asai import bits_of, parse_asais
+from yaappu.asai import asai_options, bits_of, has_intervening_otru, parse_asais
 from yaappu.tokenize import tokenize
 
 
@@ -47,6 +47,20 @@ def test_aytham_is_otru():
     asais = parse_asais(tokenize("அஃ"))
     assert asais[0].kind == "ner"
     assert "Otru" in asais[0].pattern
+
+
+def test_kural_otru_kural_is_ambiguous():
+    opts = asai_options(tokenize("கற்க"), 0)
+    kinds = {asai.glyphs: asai.kind for asai, _ in opts}
+    assert kinds["கற்"] == "ner"
+    assert kinds["கற்க"] == "nirai"
+    packed = next(asai for asai, _ in opts if asai.glyphs == "கற்க")
+    split = next(asai for asai, _ in opts if asai.glyphs == "கற்")
+    assert has_intervening_otru(packed)
+    assert not has_intervening_otru(split)
+    trailing = parse_asais(tokenize("அகத்"))[0]
+    assert trailing.kind == "nirai"
+    assert not has_intervening_otru(trailing)
 
 
 def test_otru_like_override_merges():

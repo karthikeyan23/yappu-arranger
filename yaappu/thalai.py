@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from yaappu.asai import asai_options
+from yaappu.asai import asai_options, has_intervening_otru
 from yaappu.kutriyal import apply_kutriyal
 from yaappu.models import Adi, Asai, KutriyalDecision, Seer, ThalaiLink, Token, Violation
 from yaappu.seer import classify_seer, is_eetru_shape, is_kaai, is_maa
@@ -198,8 +198,17 @@ def _expand(state: _State, tokens: list[Token]) -> list[_State]:
             cost -= 3 if len(asais) < 2 or eetru else 1
         if state.expect is None and asais and asais[0].kind == "nirai":
             cost -= 3
-        if at_end and len(state.seers) + 1 >= 7 and (len(state.seers) + 1) % 4 == 3:
-            cost -= 8
+        packed = sum(1 for a in asais if has_intervening_otru(a))
+        if packed:
+            cost += 5 * packed
+        seers_after = len(state.seers) + 1
+        if at_end:
+            if seers_after % 4 == 3:
+                cost -= 20
+            else:
+                cost += 12
+        elif seers_after % 4 == 3:
+            cost -= 2
         bonus = 1 if seer.seer_class in ("maa", "kaai", "eetru") else 0
         nxt = _State(
             index=end,

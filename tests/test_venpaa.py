@@ -64,6 +64,34 @@ def test_all_ner_stream_prefers_kaai():
     assert any(s.seer_class == "kaai" for s in result.seers)
 
 
+KURAL_391 = "கற்ககசடறக்கற்பவைகற்றபின்நிற்கஅதற்குத்தக"
+
+
+def test_thirukkural_391_seven_seers():
+    result = parse_venpaa(KURAL_391)
+    assert [len(adi.seers) for adi in result.adis] == [4, 3]
+    assert len(result.seers) == 7
+    assert len(result.seers) % 4 == 3
+    assert not any(v.code == "adi-count" for v in result.violations)
+    assert [s.glyphs for s in result.seers] == [
+        "கற்க",
+        "கசடறக்",
+        "கற்பவை",
+        "கற்றபின்",
+        "நிற்க",
+        "அதற்குத்",
+        "தக",
+    ]
+    assert result.seers[0].name == "தேமா"
+    assert result.seers[0].notation == "கற்|க"
+    assert result.seers[-1].name == "மலர்"
+    assert result.adis[-1].eetradi
+    lines = result.notation.splitlines()
+    assert len(lines) == 2
+    assert lines[0].replace("|", "") == "கற்க கசடறக் கற்பவை கற்றபின்"
+    assert lines[1].replace("|", "") == "நிற்க அதற்குத் தக"
+
+
 def test_parse_result_fields():
     result = parse_venpaa(KURAL_1)
     payload = result.to_dict()

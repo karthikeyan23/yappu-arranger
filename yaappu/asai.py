@@ -99,5 +99,26 @@ def parse_asais(
     return asais
 
 
+def has_intervening_otru(asai: Asai) -> bool:
+    """True when a Nirai packs Kural+Otru+Kural (otru between the two vocals).
+
+    Trailing otru after both vocals (அகத், எழுத்) is not intervening.
+    That packed reading is ambiguous with நேர்+நேர்; the Seer beam decides.
+    """
+    if asai.kind != "nirai":
+        return False
+    seen_vocal = False
+    otru_since_vocal = False
+    for token in asai.tokens:
+        if token.vocalized:
+            if seen_vocal and otru_since_vocal:
+                return True
+            seen_vocal = True
+            otru_since_vocal = False
+        elif token.kind == "otru" and seen_vocal:
+            otru_since_vocal = True
+    return False
+
+
 def bits_of(asais: list[Asai]) -> tuple[int, ...]:
     return tuple(a.bit for a in asais)
