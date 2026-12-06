@@ -359,7 +359,7 @@
     f.className = "site-foot";
     const ic = n => (window.icon ? window.icon(n).outerHTML : "");
     f.innerHTML =
-      '<span>© 2026 Karthikeyan Venkatesan · <a href="' + REPO + '/blob/main/LICENSE" target="_blank" rel="noopener">' + ic("scale") + 'Apache 2.0 உரிமம்</a></span>' +
+      '<a href="' + REPO + '/blob/main/LICENSE" target="_blank" rel="noopener">' + ic("scale") + 'Apache 2.0 உரிமம்</a>' +
       '<a href="' + REPO + '" target="_blank" rel="noopener">' + ic("code-xml") + 'மூல நிரல் · GitHub</a>' +
       '<a href="/urimangal">' + ic("heart") + 'திறந்த மூல நன்றி</a>';
     document.body.append(f);
