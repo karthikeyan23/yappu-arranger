@@ -51,7 +51,8 @@ pytest
 3. **Kutriyalukaram** — word-final உகரம் on a வல்லினம் (not `அது`, `பசு`) is read full or as a ½-மாத்திரை ஒற்று; both readings are in the lattice.
 4. **Seer DP** — for each of Venpaa, Kalippaa, Vanjippaa and Asiriyappaa an exact dynamic programme groups Asai into Seer with the fewest rule breaks (தளை, allowed சீர், line lengths, ஈற்றுச்சீர் நாள் / மலர் / காசு / பிறப்பு, signature கலித்தளை / கனிச்சீர்). Seers follow words unless the grammar forces a cut.
 5. **Verdict** — a paa the text satisfies wins. If none does, the one whose *shape* is closest wins and its தளை breaks are reported as mistakes, so a குறள் with one bad தளை is still called a வெண்பா with one error.
-6. **Thodai** — மோனை with இன எழுத்து, எதுகை and அளபெடை, each with the இணை / பொழிப்பு / ஒரூஉ… patterns; அடி மோனை / எதுகை, இயைபு, அந்தாதி (சீர் / அசை / எழுத்து), இரட்டை and செந்தொடை. Letters only, so no முரண்.
+6. **Paavinam** — the twelve kin forms (தாழிசை / துறை / விருத்தம் of each paa) by line shape: how many அடி and how many சீர் each holds. That shape is read with seers that follow the words, under no paa's rules. When no paa fits but the lines match a பாவினம், it names the verse (status `inam`), and that word-following reading becomes the scansion, so a கம்பராமாயணம் verse comes out as an அறுசீர்க் கழிநெடிலடி ஆசிரிய விருத்தம் and is not counted as a broken வெண்பா. Needs line breaks.
+7. **Thodai** — மோனை with இன எழுத்து, எதுகை and அளபெடை, each with the இணை / பொழிப்பு / ஒரூஉ… patterns; அடி மோனை / எதுகை, இயைபு, அந்தாதி (சீர் / அசை / எழுத்து), இரட்டை and செந்தொடை. Letters only, so no முரண்.
 
 The API is `POST /parse {"text": "...", "ignore_gaps": false, "meter": null}`. `meter` (`venpaa`, `asiriyappaa`, `kalipaa`, `vanjipaa`) reads the text as that paa instead of the best fit.
 

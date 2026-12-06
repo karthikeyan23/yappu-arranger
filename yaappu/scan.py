@@ -82,6 +82,15 @@ VANJIPAA = Profile(
 # Tie-break order when two paa break the same number of rules: most specific first.
 PROFILES: tuple[Profile, ...] = (VENPAA, KALIPPAA, VANJIPAA, ASIRIYAPPAA)
 
+# No paa at all: every சீர் and தளை allowed, no line lengths. Seers then follow
+# the words, which is what பாவினம் (counted by சீர் per அடி) is judged on.
+_ANY = frozenset({"maa", "vila", "kaai", "kani"})
+FREE = Profile(
+    "free", "அடி வடிவம்", "",
+    _ANY,
+    frozenset((c, k) for c in _ANY for k in (NER, NIRAI)),
+)
+
 def loc(prof: "Profile") -> str:
     """வெண்பாவில் — the paa name in the locative."""
     return prof.tamil + "வில்"
@@ -233,6 +242,8 @@ def _seer_checks(
 def _line_checks(prof: Profile, ctx: _Ctx, rank: int, count: int) -> list[tuple[str, int]]:
     L = ctx.n_lines
     last = rank == L - 1
+    if prof.key == "free":
+        return []
     if prof.key == "venpaa":
         ok = count == (3 if last else 4)
     elif prof.key == "vanjipaa":
@@ -245,6 +256,8 @@ def _line_checks(prof: Profile, ctx: _Ctx, rank: int, count: int) -> list[tuple[
 
 
 def _count_ok(prof: Profile, n: int) -> bool:
+    if prof.key == "free":
+        return True
     if prof.key == "venpaa":
         return n % 4 == 3 and n >= 7
     if prof.key == "vanjipaa":
@@ -277,6 +290,8 @@ def _solve(prof: Profile, ctx: _Ctx) -> PaaScan:
                 cost = base + opt.soft
                 for _code, weight, _scope in _seer_checks(prof, ctx, opt, prev_cls, is_last):
                     cost += weight
+                if prof.key == "free":
+                    cost += _free_extra(ctx, opt, is_last)
                 new_cls = opt.cls if len(opt.edges) > 1 else None
                 new_sig = sig or (
                     prof.signature == "kani" and opt.cls == "kani"
@@ -507,6 +522,29 @@ def scan_all(tokens: list[Token]) -> tuple[Lattice, list[PaaScan], bool]:
     fragment = len(best_path(lattice)) < FRAGMENT_ASAI
     ctx = _Ctx(lattice, fragment)
     return lattice, [_solve(p, ctx) for p in PROFILES], fragment
+
+
+def _free_extra(ctx: _Ctx, opt: _Opt, is_last: bool) -> int:
+    """The word-following reading: keep words apart unless a one-asai word must join.
+
+    A one-asai last word (நாள், இல) stands alone, and joining two words costs more
+    than reading a குற்றியலுகரம் in full.
+    """
+    extra = 0
+    if is_last and len(opt.edges) == 1:
+        extra -= COST_SHORT_FINAL
+    S = ctx.S
+    for k in range(opt.edges[0].start, opt.end - 1):
+        if S[k].word != S[k + 1].word:
+            extra += COST_STRADDLE * 2
+    return extra
+
+
+def scan_free(lattice: Lattice, fragment: bool) -> PaaScan | None:
+    """Seers that follow the words, under no paa's rules (see FREE)."""
+    if not lattice.syllables:
+        return None
+    return _solve(FREE, _Ctx(lattice, fragment))
 
 
 STRUCTURE_CODES = frozenset({"adi-count", "adi-few", "eetru", "signature"})

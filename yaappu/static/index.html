@@ -304,7 +304,14 @@
       border-left: 4px solid var(--muted); display: grid; gap: .05rem; min-width: 0; }
     .sec-btn:hover { border-color: var(--muted); }
     .sec-btn[aria-current="true"] { background: var(--hl); border-color: var(--accent); border-left-color: var(--accent); }
-    .sec-btn.st-fits { border-left-color: var(--good); } .sec-btn.st-near { border-left-color: var(--warn); } .sec-btn.st-none { border-left-color: var(--bad); }
+    .sec-btn.st-fits, .sec-btn.st-inam { border-left-color: var(--good); }
+    .sec-btn.st-inam small { color: var(--good); }
+    .v-inam { border-left: 4px solid var(--good); }
+    .v-inam .v-badge { background: var(--good-bg); color: var(--good); }
+    .inam { border: 1px solid var(--line); border-radius: 10px; background: var(--manuscript); padding: .5rem .7rem; margin-top: .6rem; }
+    .inam h4 { margin: 0; font-size: .92rem; display: flex; gap: .5rem; flex-wrap: wrap; align-items: baseline; }
+    .inam h4 small { font-weight: 500; color: var(--muted); font-size: .74rem; }
+    .inam p { margin: .2rem 0 0; font-size: .78rem; color: var(--muted); } .sec-btn.st-near { border-left-color: var(--warn); } .sec-btn.st-none { border-left-color: var(--bad); }
     .sec-btn b { font-size: .72rem; color: var(--muted); display: flex; justify-content: space-between; gap: .4rem; }
     .sec-btn span { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sec-btn small { font-size: .7rem; color: var(--muted); }
@@ -450,6 +457,11 @@
     { title: "ஆசிரியப்பா", items: [
       { label: "குறுந்தொகை 40", text: KURUNTOKAI, note: "செம்புலப் பெயல்நீரார். நேரொன்றாசிரியத்தளை, நிரையொன்றாசிரியத்தளை; அடிக்கு 3–4 சீர்." },
     ]},
+    { title: "பாவினம்", items: [
+      { label: "கம்பராமாயணம் · அறுசீர் விருத்தம்", text: "தோள்கண்டார் தோளே கண்டார் தொடுகழல் கமலம் அன்ன\nதாள்கண்டார் தாளே கண்டார் தடக்கை கண்டாரும் அஃதே\nவாள்கண்ட கண்ணார் யாரே வடிவினை முடியக் கண்டார்\nஊழ்கண்ட சமயத் தன்னான் உருவுகண் டாரை ஒத்தார்",
+        note: "நான்கு அடி, ஒவ்வொன்றும் ஆறு சீர்: அறுசீர்க் கழிநெடிலடி ஆசிரிய விருத்தம்." },
+      { label: "குறளடி நான்கு (பயிற்சி)", text: "மாலை வருமே\nமேகம் தருமே\nகாலை வருமே\nகாற்று வருமே", note: "நான்கு குறளடி: வஞ்சித்துறை. மூன்று அடுக்கினால் வஞ்சித்தாழிசை." },
+    ]},
     { title: "பிழை எப்படிக் காட்டப்படும்", items: [
       { label: "தளை தட்டுகிறது", text: "கசடறக் கற்க கற்பவை கற்றபின்\nநிற்க அதற்குத் தக", note: "குறள் 391-இன் முதல் இரு சொற்கள் இடம் மாறின: கற்க (தேமா) முன் கற்பவை நேரில் தொடங்குகிறது. தளை தட்டிய இடத்தைக் குறிக்கும்." },
       { label: "அடி பிரிப்பு தவறு", text: "கற்க கசடறக் கற்பவை கற்றபின் நிற்க\nஅதற்குத் தக", note: "சீர்கள் சரி; வரிப் பிரிப்பு 5+2. வெண்பா அடி 4+3 வேண்டும்." },
@@ -574,8 +586,11 @@
   }
 
   /* analysis: an outline of the sections, then one section at a time */
-  const STATUS_ICON = { fits: "✓", near: "≈", none: "✗", fragment: "…" };
+  const STATUS_ICON = { fits: "✓", inam: "◈", near: "≈", none: "✗", fragment: "…" };
+  // A பாவினம் names the verse when no paa fits it outright.
+  const statusOf = r => (r.paa.paavinam ? "inam" : r.paa.status);
   function shortVerdict(r) {
+    if (r.paa.paavinam) return `${r.paa.paavinam} · பாவினம்`;
     if (!r.seers.length) return "தமிழ் இல்லை";
     const err = r.violations.filter(v => v.severity === "error").length;
     return { fits: subtype(r), near: `${r.paa.tamil} · ${err} மீறல்`, none: `${r.paa.tamil}? · ${err} மீறல்`, fragment: "துண்டு" }[r.paa.status] || r.paa.tamil;
@@ -594,23 +609,24 @@
   }
   function outline() {
     const all = state.last;
-    const counts = { fits: 0, near: 0, none: 0, fragment: 0 };
+    const counts = { fits: 0, inam: 0, near: 0, none: 0, fragment: 0 };
     let adis = 0, seers = 0;
-    all.forEach(r => { counts[r.paa.status] = (counts[r.paa.status] || 0) + 1; adis += r.adis.length; seers += r.seers.length; });
+    all.forEach(r => { const st = statusOf(r); counts[st] = (counts[st] || 0) + 1; adis += r.adis.length; seers += r.seers.length; });
     const kinds = {};
-    all.forEach(r => { if (r.paa.tamil) kinds[r.paa.tamil] = (kinds[r.paa.tamil] || 0) + 1; });
+    all.forEach(r => { const k = r.paa.paavinam || r.paa.tamil; if (k) kinds[k] = (kinds[k] || 0) + 1; });
     const box = h("section", { class: "card outline" });
     box.append(h("div", { class: "outline-head" },
       h("h2", { text: `பாடல் வரைபடம் · ${all.length} பகுதி` }), pager()));
     box.append(h("div", { class: "stats", style: "margin-bottom:.7rem" },
       stat(adis, "அடி"), stat(seers, "சீர்"),
       stat(counts.fits, "பொருந்துவன", "good"),
+      counts.inam ? stat(counts.inam, "பாவினம்", "good") : null,
       counts.near ? stat(counts.near, "நெருக்கம்") : null,
       counts.none ? stat(counts.none, "பொருந்தாதவை", "bad") : null,
       h("div", { class: "stat" }, h("b", { style: "font-size:.85rem", text: Object.entries(kinds).map(([k, v]) => `${k} ${v}`).join(" · ") || "—" }), h("span", { text: "பா வகை" }))));
     box.append(h("div", { class: "sec-grid" }, all.map((r, k) =>
-      h("button", { class: `sec-btn st-${r.paa.status}`, type: "button", "aria-current": String(k === state.sec), onclick: () => goSection(k, false) },
-        h("b", {}, h("span", { text: `பகுதி ${k + 1}` }), h("span", { text: STATUS_ICON[r.paa.status] || "" })),
+      h("button", { class: `sec-btn st-${statusOf(r)}`, type: "button", "aria-current": String(k === state.sec), onclick: () => goSection(k, false) },
+        h("b", {}, h("span", { text: `பகுதி ${k + 1}` }), h("span", { text: STATUS_ICON[statusOf(r)] || "" })),
         h("span", { text: (state.verses[k] || "").split("\n")[0] }),
         h("small", { text: shortVerdict(r) })))));
     return box;
@@ -647,7 +663,8 @@
       "காய் முன் நிரை — கலித்தளை (கலிப்பா) · கனி முன் நிரை / நேர் — ஒன்றிய / ஒன்றாத வஞ்சித்தளை (வஞ்சிப்பா)."],
     adi: ["குறளடி 2 · சிந்தடி 3 · அளவடி (நேரடி) 4 · நெடிலடி 5 · கழிநெடிலடி 6 அல்லது மேல் சீர்.",
       "வெண்பா: ஈற்றடி சிந்தடி (3 சீர்), மற்றவை அளவடி; குறள் 4 + 3.",
-      "ஆசிரியப்பா: அளவடிகள், குறைந்தது மூன்று அடி; ஈற்றயலடி சிந்தடி ஆகலாம் (நேரிசை)."],
+      "ஆசிரியப்பா: அளவடிகள், குறைந்தது மூன்று அடி; ஈற்றயலடி சிந்தடி ஆகலாம் (நேரிசை).",
+      "பாவினம்: ஒவ்வொரு பாவுக்கும் தாழிசை, துறை, விருத்தம் என மூன்று இனம். அடியின் எண்ணிக்கையும் அடிக்குச் சீர் எண்ணிக்கையும் இனத்தைச் சொல்லும் — எ.கா. நான்கு அளவடி கலிவிருத்தம், நான்கு அறுசீரடி ஆசிரிய விருத்தம்."],
     thodai: ["மோனை முதல் எழுத்து · எதுகை இரண்டாம் எழுத்து · இயைபு இறுதி எழுத்து ஒன்றுதல்.",
       "அளபெடை, அந்தாதி (அடியின் இறுதியே அடுத்த அடியின் தொடக்கம்), இரட்டை (ஒரே சொல்), செந்தொடை (தொடை இல்லாதது).",
       "முரண் (எதிர்ச்சொல்) பொருளைச் சார்ந்தது; எழுத்து ஒப்பால் காண முடியாது."],
@@ -683,13 +700,15 @@
 
   /* the top of a section: the poem as read, and the answer in one line */
   function summary(r) {
-    const st = r.paa.status;
+    const st = statusOf(r);
     const errors = r.violations.filter(v => v.severity === "error");
     const totalClock = r.maathirai.reduce((s, m) => s + m.clock, 0);
     const box = h("section", { class: "card verdict v-" + st });
     box.append(h("div", { class: "verdict-top" }, h("div", { class: "v-badge", "aria-hidden": "true", text: STATUS_ICON[st] || "?" }),
       h("div", {}, h("h2", { class: "v-title", text: shortVerdict(r) }),
-        h("p", { class: "v-sub", text: `${r.paa.osai} · ${errors.length ? errors.length + " இடம் திருத்தம் வேண்டும் — படி 7 பார்க்க" : "எல்லா விதிகளும் பொருந்துகின்றன"}` }))));
+        h("p", { class: "v-sub", text: st === "inam"
+          ? `${r.paavinam[0].family_tamil} இனம் · ${r.paa.osai} · அடி வடிவம் ${r.paavinam[0].shape.join(" + ")} சீர் — படி 5 பார்க்க`
+          : `${r.paa.osai} · ${errors.length ? errors.length + " இடம் திருத்தம் வேண்டும் — படி 7 பார்க்க" : "எல்லா விதிகளும் பொருந்துகின்றன"}` }))));
     box.append(h("p", { class: "poem-text", text: r.poem }));
     box.append(h("div", { class: "stats" },
       stat(r.tokens.filter(t => t.kind !== "otru").length, "எழுத்து"), stat(r.asais.length, "அசை"), stat(r.seers.length, "சீர்"),
@@ -742,7 +761,29 @@
     return h("div", {}, tally(countBy(r.adis, a => a.name)), tbl,
       issues.length ? h("ul", { class: "issues", style: "margin-top:.6rem" }, issues.map(v => h("li", {}, h("button", { type: "button",
         onclick: () => focusSeers(verse, v.index, v.end ?? v.index) }, h("span", { class: "dot " + v.severity, text: v.severity === "error" ? "●" : "○" }), v.message))))
-        : h("p", { class: "v-sub", text: `அடி அமைப்பு ${r.paa.tamil} விதிக்குப் பொருந்துகிறது.` }));
+        : h("p", { class: "v-sub", text: r.paa.paavinam ? "சீர்கள் சொல் எல்லையைப் பின்பற்றி எண்ணப்பட்டன." : `அடி அமைப்பு ${r.paa.tamil} விதிக்குப் பொருந்துகிறது.` }),
+      paavinamPanel(r));
+  }
+  function paavinamPanel(r) {
+    const box = h("div", {}, h("h3", { class: "sec", style: "margin:1rem 0 .2rem", text: "பாவினம் · அடி வடிவத்தால்" }));
+    if (!r.line_hints) {
+      box.append(h("p", { class: "v-sub", text: "வரிகள் பிரிக்கப்படாததால் பாவினம் பார்க்கப்படவில்லை. அடிக்கு ஒரு வரி இட்டால் பார்க்கும்." }));
+      return box;
+    }
+    if (!r.paavinam.length) {
+      box.append(h("p", { class: "v-sub", text: r.paa.status === "fits"
+        ? `${r.paa.tamil} முழுதும் பொருந்துவதால் அதுவே இப்பாடலின் வகை; வேறு இனத்தின் அடி வடிவமும் இல்லை.`
+        : "அடி வடிவம் பன்னிரண்டு பாவினங்களில் எதனோடும் ஒத்து வரவில்லை." }));
+      return box;
+    }
+    box.append(h("p", { class: "v-sub", text: "சீர்கள் சொல் எல்லையைப் பின்பற்றி எண்ணப்பட்டன (பாவின் தளை விதி இன்றி). தளை ஒப்பு துணைச் சான்று மட்டும்." }));
+    r.paavinam.forEach((p, i) => box.append(h("div", { class: "inam" },
+      h("h4", {}, (i === 0 && r.paa.paavinam ? "◈ " : "") + p.tamil, h("small", { text: `${p.family_tamil} இனம் · ${p.kind}` })),
+      h("p", { text: p.rule }),
+      h("p", { text: `இப்பாடல்: ${p.shape.join(" + ")} சீர்` + (p.thalai_note ? ` · ${p.thalai_note}` : "") }),
+      p.note ? h("p", { text: p.note }) : null)));
+    if (r.paa.status === "fits") box.append(h("p", { class: "v-sub", text: `${r.paa.tamil} முழுதும் பொருந்துவதால் முதன்மை வகை அதுவே; மேலே உள்ளவை அடி வடிவ ஒப்பு மட்டும்.` }));
+    return box;
   }
 
   function clockOfToken(r, idx) { return r.maathirai[idx] ? r.maathirai[idx].clock : 0; }
@@ -762,15 +803,17 @@
     const st = r.paa.status;
     const errors = r.violations.filter(v => v.severity === "error");
     const notes = r.violations.filter(v => v.severity !== "error");
-    const icon = { fits: "✓", near: "≈", none: "✗", fragment: "…" }[st] || "?";
+    const icon = STATUS_ICON[st] || "?";
     const head = {
       fits: subtype(r),
+      inam: `${r.paa.paavinam} · ${r.paa.tamil} இனம்`,
       near: r.paa.tamil + " — நெருங்கி வருகிறது",
       none: "எந்தப் பாவுக்கும் முழுதாகப் பொருந்தவில்லை",
       fragment: "பாடல் துண்டு",
     }[st];
     const sub = {
       fits: `${r.paa.osai} · எல்லா விதிகளும் பொருந்துகின்றன`,
+      inam: "நான்கு பாவில் எதுவும் முழுதும் பொருந்தவில்லை; அடி வடிவம் இந்தப் பாவினத்தோடு ஒக்கிறது. பாவினம் தாய்ப் பாவின் தளையைக் கட்டாயப்படுத்தாது.",
       near: `${errors.length} இடம் திருத்தம் வேண்டும் · ${r.paa.osai}`,
       none: `மிக அருகில்: ${r.paa.tamil} (${errors.length} மீறல்)`,
       fragment: `முழுப் பாடல் இல்லை; தளை வகை மட்டும் பார்க்கப்பட்டது · அருகில்: ${r.paa.tamil}`,
@@ -1032,6 +1075,7 @@
   function verdictPill(r) {
     const err = r.violations.filter(v => v.severity === "error").length;
     const good = r.paa.status === "fits";
+    if (!good && r.paa.paavinam) return h("span", { class: "ok", text: `◈ ${r.paa.paavinam}` });
     return h("span", { class: good ? "ok" : err ? "no" : "nt", text: good ? `✓ ${subtype(r)}` : `${r.paa.tamil} · ${err} மீறல்` });
   }
   function issueList(r) {

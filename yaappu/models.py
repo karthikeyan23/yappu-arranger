@@ -236,6 +236,7 @@ class ParseResult:
     kutriyal: list[KutriyalDecision] = field(default_factory=list)
     maathirai: list[Maathirai] = field(default_factory=list)
     thodai: list[ThodaiHit] = field(default_factory=list)
+    paavinam: list[Any] = field(default_factory=list)  # paavinam.PaavinamHit
     paa: dict[str, Any] = field(default_factory=dict)
     reports: list[PaaReport] = field(default_factory=list)
     mode: str = "continuous"  # "spaced" when the input gave word gaps
@@ -266,6 +267,7 @@ class ParseResult:
             "kutriyal": [k.to_dict() for k in self.kutriyal],
             "maathirai": [m.to_dict() for m in self.maathirai],
             "thodai": [t.to_dict() for t in self.thodai],
+            "paavinam": [p.to_dict() for p in self.paavinam],
             "paa": self.paa,
             "reports": [r.to_dict() for r in self.reports],
             "mode": self.mode,

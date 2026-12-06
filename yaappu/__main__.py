@@ -54,6 +54,13 @@ def main(argv: list[str] | None = None) -> int:
         mark = {"fits": "✓", "near": "≈", "none": "✗", "fragment": "…"}.get(status, "·")
         osai = result.paa.get("osai") or ""
         print(f"{mark} {result.paa['tamil']}" + (f" · {osai}" if osai else ""))
+    if result.paavinam:
+        print()
+        print("பாவினம் (அடி வடிவம்):")
+        for hit in result.paavinam:
+            shape = "+".join(str(c) for c in hit.shape)
+            extra = f" · {hit.thalai_note}" if hit.thalai_note else ""
+            print(f"  {hit.tamil} — {hit.family_tamil} இனம் · {shape} சீர்{extra}")
     if result.violations:
         print()
         print("திருத்தங்கள்:")
