@@ -1,5 +1,7 @@
 # Yaappu Acoustic Parser
 
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 Turns a Tamil verse (spaced or continuous) into Yaappu scansion — Venpaa, Asiriyappa, Kalippa, Vanjippa — using only phonetic and metric rules. No dictionary.
 
 ```
@@ -56,3 +58,11 @@ pytest
 
 The API is `POST /parse {"text": "...", "ignore_gaps": false, "meter": null}`. `meter` (`venpaa`, `asiriyappaa`, `kalipaa`, `vanjipaa`) reads the text as that paa instead of the best fit.
 
+
+## Licence
+
+Copyright 2026 Karthikeyan Venkatesan. Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE).
+
+The app uses open-source libraries, fonts, icons and freely licensed images. They are listed with their licences in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and on the in-app page `/urimangal`.
+
+Source: https://github.com/karthikeyan23/yappu-arranger

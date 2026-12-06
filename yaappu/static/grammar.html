@@ -2,12 +2,15 @@
 <html lang="ta">
 <head>
   <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <title>யாப்பு இலக்கணம் — யாப்பு அளவி</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@300..700&family=Noto+Sans+Tamil:wght@100..900&family=Noto+Serif+Tamil:wght@400..700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/theme.css"/>
+  <script src="/icons.js"></script>
   <script>
+    try { document.documentElement.dataset.font = localStorage.getItem("yaappu-font") || "anek"; } catch (e) {}
     try {
       var t = localStorage.getItem("yaappu-theme");
       if (!t && matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
@@ -15,89 +18,120 @@
     } catch (e) { document.documentElement.dataset.theme = "light"; }
   </script>
   <style>
-    :root {
-      --bg: #f3efe8; --manuscript: #f7f3ec; --panel: #fffdfb; --ink: #1c1712; --muted: #6f675c; --line: #e4dcd0;
-      --accent: #c2410c; --good: #146c32; --warn: #8a5a00; --bad: #a61b12;
-      --ner: #1d4e89; --ner-bg: #e7f0f8; --nirai: #8a4b12; --nirai-bg: #f8ecda;
-      --maa: #2c5f8a; --vila: #1f7a6b; --kaai: #b86a12; --kani: #a33b55; --eetru: #6d4ea8;
-      --tamil: "Noto Sans Tamil", "Tamil Sangam MN", "Tamil MN", "Nirmala UI", sans-serif; color-scheme: light;
+    html { scroll-behavior: smooth; scroll-padding-top: 4.6rem; }
+    body { line-height: 1.75; }
+    .layout { display: grid; grid-template-columns: 14rem minmax(0, 48rem); gap: 2.5rem; justify-content: center; padding: 2rem clamp(1rem, 3vw, 2rem) 5rem; }
+    nav.toc { position: sticky; top: 4.8rem; align-self: start; display: grid; gap: .05rem; font-size: .9rem; max-height: calc(100vh - 6rem); overflow: auto; }
+    nav.toc .h { font-size: .72rem; font-weight: 700; color: var(--faint); letter-spacing: .04em; margin: .8rem 0 .3rem .7rem; }
+    nav.toc .h:first-child { margin-top: 0; }
+    nav.toc a { color: var(--muted); text-decoration: none; padding: .28rem .7rem; border-left: 2px solid var(--line); }
+    nav.toc a:hover { color: var(--ink); }
+    nav.toc a { display: flex; align-items: center; gap: .5rem; }
+    nav.toc a .ic { width: .95rem; height: .95rem; opacity: .7; }
+    nav.toc a.on .ic { opacity: 1; }
+    h2 > .ic:first-child { margin-right: 0; }
+    nav.toc a.on { color: var(--accent); border-left-color: var(--accent); font-weight: 600; background: linear-gradient(90deg, var(--accent-soft), transparent); }
+    /* Tablets and phones: the contents become a sticky row of chips. */
+    @media (max-width: 880px) {
+      /* Chrome drops a smooth page scroll when the chip row scrolls too. */
+      html { scroll-padding-top: 7.6rem; scroll-behavior: auto; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 clamp(.8rem, 3vw, 1.5rem) 3rem; }
+      nav.toc { position: sticky; top: 3.3rem; z-index: 6; display: flex; gap: .35rem; overflow-x: auto; max-height: none; scrollbar-width: none;
+        margin: 0 calc(-1 * clamp(.8rem, 3vw, 1.5rem)) 1rem; padding: .55rem clamp(.8rem, 3vw, 1.5rem); background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+      nav.toc::-webkit-scrollbar { display: none; }
+      nav.toc .h { display: none; }
+      nav.toc a { flex: none; border: 1px solid var(--line); border-radius: 999px; padding: .3rem .75rem; background: var(--panel); font-size: .84rem; white-space: nowrap; }
+      nav.toc a.on { background: var(--accent-soft); border-color: var(--accent); }
     }
-    html[data-theme="dark"] {
-      --bg: #100e0c; --manuscript: #181613; --panel: #221f1b; --ink: #f4efe8; --muted: #b3a89c; --line: #3a342c;
-      --accent: #e07a45; --good: #8ed7a8; --warn: #f0c46a; --bad: #ffb4ac;
-      --ner: #9ec4ea; --ner-bg: #1a3146; --nirai: #f0c48a; --nirai-bg: #3a2a16;
-      --maa: #7eb0d8; --vila: #7dcec2; --kaai: #e2b06a; --kani: #e7a0b2; --eetru: #c4b0e6; color-scheme: dark;
+    @media (max-width: 720px) {
+      html { scroll-padding-top: 7rem; }
+      nav.toc { top: 3.25rem; }
+      h1 { font-size: 1.75rem; }
+      .lede { font-size: .98rem; }
+      section.sec { padding: 1rem .95rem; border-radius: 14px; }
+      h2 { font-size: 1.22rem; }
+      .card { overflow-x: auto; padding: .3rem .5rem; }
+      table { font-size: .86rem; }
+      td, th { padding: .4rem .45rem; }
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-    body { margin: 0; font-family: var(--tamil); background: var(--bg); color: var(--ink); line-height: 1.65; }
-    a { color: var(--accent); }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    header.top { position: sticky; top: 0; z-index: 5; display: flex; gap: .8rem; align-items: center; justify-content: space-between;
-      padding: .6rem 1.2rem; background: color-mix(in srgb, var(--manuscript) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-    header.top b { font-size: 1.05rem; }
-    .nav { display: flex; gap: .4rem; }
-    .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: .28rem .8rem; font: inherit; font-size: .8rem; font-weight: 650; color: var(--ink); text-decoration: none; cursor: pointer; }
-    .btn:hover { border-color: var(--muted); }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff7f3; }
-    .layout { display: grid; grid-template-columns: 13rem minmax(0, 46rem); gap: 2rem; justify-content: center; padding: 1.5rem 1.2rem 4rem; }
-    nav.toc { position: sticky; top: 4.6rem; align-self: start; display: grid; gap: .1rem; font-size: .84rem; }
-    nav.toc a { color: var(--muted); text-decoration: none; padding: .22rem .6rem; border-left: 2px solid var(--line); }
-    nav.toc a:hover { color: var(--ink); border-left-color: var(--accent); }
-    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } nav.toc { display: none; } }
-    h1 { font-size: 1.9rem; margin: 0 0 .3rem; line-height: 1.25; }
-    .lede { color: var(--muted); margin: 0 0 1.6rem; }
-    section.sec { margin: 0 0 2.2rem; }
-    h2 { font-size: 1.3rem; margin: 0 0 .4rem; display: flex; gap: .6rem; align-items: baseline; }
-    h2 small { color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .02em; }
-    p { margin: .4rem 0; }
+    .eyebrow { font-size: .78rem; font-weight: 700; color: var(--accent); letter-spacing: .05em; margin: 0; }
+    h1 { font-size: 2.3rem; margin: .1rem 0 .4rem; line-height: 1.2; }
+    .lede { color: var(--muted); margin: 0 0 1.6rem; font-size: 1.05rem; }
+    section.sec { margin: 0 0 1.4rem; padding: 1.4rem 1.5rem; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    h2 { font-size: 1.45rem; margin: 0 0 .5rem; display: flex; gap: .7rem; align-items: baseline; flex-wrap: wrap; }
+    h2 small, h3 small { color: var(--muted); font-size: .78rem; font-weight: 600; }
+    h2 .no { color: var(--accent); }
+    h3 { font-size: 1.1rem; margin: 1.3rem 0 .3rem; }
+    p { margin: .45rem 0; }
     .muted { color: var(--muted); }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem; margin: .7rem 0; }
-    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-    th { text-align: left; font-size: .72rem; color: var(--muted); font-weight: 700; padding: .25rem .6rem; }
-    td { padding: .4rem .6rem; border-top: 1px solid var(--line); vertical-align: top; }
+    .card { padding: .5rem .8rem; margin: .8rem 0; box-shadow: none; background: var(--bg); }
+    table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+    th { text-align: left; font-size: .76rem; color: var(--muted); font-weight: 700; padding: .35rem .6rem; }
+    td { padding: .45rem .6rem; border-top: 1px solid var(--line); vertical-align: top; }
     td.num { font-weight: 700; white-space: nowrap; }
-    .chip { display: inline-block; border-radius: 8px; padding: 0 .45rem; font-weight: 700; font-size: .85rem; }
+    .chip { display: inline-block; border-radius: 8px; padding: 0 .45rem; font-weight: 700; font-size: .88rem; }
     .chip.ner { background: var(--ner-bg); color: var(--ner); }
     .chip.nirai { background: var(--nirai-bg); color: var(--nirai); }
     .c-maa { color: var(--maa); } .c-vila { color: var(--vila); } .c-kaai { color: var(--kaai); } .c-kani { color: var(--kani); }
-    .rule { border-left: 3px solid var(--accent); padding: .1rem 0 .1rem .8rem; margin: .6rem 0; }
+    .rule { border-left: 3px solid var(--accent); padding: .2rem 0 .2rem .9rem; margin: .8rem 0; }
     .rule.warn { border-left-color: var(--warn); }
     ul.plain { margin: .4rem 0; padding-left: 1.2rem; }
-    ul.plain li { margin: .15rem 0; }
-    .try { font-size: .78rem; margin-left: .4rem; }
-    .ex { font-size: 1.1rem; font-weight: 600; }
+    ul.plain li { margin: .25rem 0; }
+    .ex { font-family: var(--poem); font-size: 1.12rem; font-weight: 500; }
+    .flow { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; margin: .7rem 0; font-size: .9rem; }
+    .flow span { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: .15rem .7rem; }
+    .flow i { font-style: normal; color: var(--accent); font-weight: 700; }
+    .poemblock { font-family: var(--poem); font-size: 1.15rem; line-height: 1.9; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: .6rem .9rem; margin: .5rem 0; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
-  <header class="top">
-    <b>யாப்பு அளவி · இலக்கணம்</b>
-    <div class="nav">
-      <a class="btn primary" href="/">← அளவியைத் திற</a>
-      <button class="btn" id="theme" type="button">இருள்</button>
+  <div id="boot" aria-hidden="true">
+    <div class="zh-loader">
+      <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="54"/><circle class="arc" cx="60" cy="60" r="54"/><text class="ink" x="60" y="62">ழ்</text><text class="pen" x="60" y="62">ழ்</text></svg>
+      <span class="name">யாப்பு அளவி</span>
     </div>
+  </div>
+  <header class="appbar">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">யா</span><span><b>யாப்பு அளவி</b><small>தமிழ்ப் பாவின் ஒலிப்புப் பகுப்பாய்வு</small></span></a>
+    <nav class="nav" aria-label="முதன்மை">
+      <a href="/"><svg class="ic" aria-hidden="true"><use href="#i-scan-text"/></svg>அளவீடு</a>
+      <a href="/#tools"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>கருவிகள்</a>
+      <a href="/ilakkanam" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>இலக்கணம்</a>
+      <button class="theme" id="theme" type="button">இருள்</button>
+    </nav>
   </header>
 
   <div class="layout">
     <nav class="toc" aria-label="உள்ளடக்கம்">
-      <a href="#maathirai">1 · மாத்திரை</a>
-      <a href="#asai">2 · அசை</a>
-      <a href="#seer">3 · சீர்</a>
-      <a href="#thalai">4 · தளை</a>
-      <a href="#adi">5 · அடி</a>
-      <a href="#thodai">6 · தொடை</a>
-      <a href="#paa">பா வகைகள்</a>
-      <a href="#special">சிறப்பு விதிகள்</a>
-      <a href="#infer">இடைவெளி ஊகம்</a>
-      <a href="#marks">குறியீடுகள்</a>
+      <div class="h">தொடக்கம்</div>
+      <a href="#intro"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>இந்த ஆவணம்</a>
+      <div class="h">அடுக்குகள்</div>
+      <a href="#maathirai"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg>1 · மாத்திரை</a>
+      <a href="#asai"><svg class="ic" aria-hidden="true"><use href="#i-audio-lines"/></svg>2 · அசை</a>
+      <a href="#seer"><svg class="ic" aria-hidden="true"><use href="#i-blocks"/></svg>3 · சீர்</a>
+      <a href="#thalai"><svg class="ic" aria-hidden="true"><use href="#i-link-2"/></svg>4 · தளை</a>
+      <a href="#adi"><svg class="ic" aria-hidden="true"><use href="#i-align-left"/></svg>5 · அடி</a>
+      <a href="#thodai"><svg class="ic" aria-hidden="true"><use href="#i-repeat-2"/></svg>6 · தொடை</a>
+      <a href="#paa"><svg class="ic" aria-hidden="true"><use href="#i-scroll-text"/></svg>7 · பா வகைகள்</a>
+      <a href="#paavinam"><svg class="ic" aria-hidden="true"><use href="#i-git-branch"/></svg>பாவினம்</a>
+      <div class="h">மேலும்</div>
+      <a href="#special"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>சிறப்பு விதிகள்</a>
+      <a href="#twoway"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>முன்னும் பின்னும்</a>
+      <a href="#infer"><svg class="ic" aria-hidden="true"><use href="#i-space"/></svg>இடைவெளி ஊகம்</a>
+      <a href="#marks"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>குறியீடுகள்</a>
     </nav>
 
     <main>
-      <h1>யாப்பு இலக்கணம்</h1>
-      <p class="lede">இந்த அளவி பயன்படுத்தும் விதிகள், அடுக்கடுக்காக. ஒவ்வோர் அடுக்கும் முந்தையதன் வெளியீட்டை உள்ளீடாகக் கொள்ளும். அகராதி இல்லை; ஒலிப்பு மட்டும்.</p>
+      <div id="intro">
+        <p class="eyebrow">ஆவணம் · இலக்கணக் குறிப்பு</p>
+        <h1>யாப்பு இலக்கணம்</h1>
+        <p class="lede">அளவி பயன்படுத்தும் விதிகள், அடுக்கடுக்காக. ஒவ்வோர் அடுக்கும் முந்தைய அடுக்கின் முடிவை உள்ளீடாகக் கொள்ளும். அகராதி இல்லை; எழுத்தின் ஒலி மட்டுமே.</p>
+        <div class="flow"><span>எழுத்து</span><i>→</i><span>அசை</span><i>→</i><span>சீர்</span><i>→</i><span>தளை</span><i>→</i><span>அடி</span><i>→</i><span>தொடை</span><i>→</i><span>பா</span></div>
+      </div>
 
       <section class="sec" id="maathirai">
-        <h2>1 · மாத்திரை <small>எழுத்து</small></h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg><span class="no">1</span> மாத்திரை <small>எழுத்து</small></h2>
         <p>ஒவ்வோர் எழுத்தின் கால அளவு. மெய் எழுத்து தனியாக அசையை உருவாக்காது; முன் உள்ள உயிர் அலகோடு ஒட்டிக்கொள்ளும்.</p>
         <div class="card"><table>
           <tr><th>வகை</th><th>எழுத்துகள்</th><th>மாத்திரை</th></tr>
@@ -111,7 +145,7 @@
       </section>
 
       <section class="sec" id="asai">
-        <h2>2 · அசை <small>சொல்லுக்குள்ளே</small></h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-audio-lines"/></svg><span class="no">2</span> அசை <small>சொல்லுக்குள்ளே</small></h2>
         <p>எழுத்துகள் இடமிருந்து வலமாக ஓர் அசைச் சாளரத்தில் விழுகின்றன. ஒவ்வொரு சாளரமும் நேர் (1) அல்லது நிரை (0).</p>
         <div class="card"><table>
           <tr><th>அசை</th><th>வடிவம்</th><th>எடுத்துக்காட்டு</th></tr>
@@ -131,7 +165,7 @@
       </section>
 
       <section class="sec" id="seer">
-        <h2>3 · சீர் <small>அசைகளின் தொகுதி</small></h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-blocks"/></svg><span class="no">3</span> சீர் <small>அசைகளின் தொகுதி</small></h2>
         <p>அசைகள் தொகுந்து சீர் ஆகின்றன. வாய்பாடு இறுதி அசையால் மா, விளம், காய், கனி என்று வகைப்படும்.</p>
         <div class="card"><table>
           <tr><th>வாய்பாடு</th><th>அசை</th><th>வகை</th></tr>
@@ -155,7 +189,7 @@
       </section>
 
       <section class="sec" id="thalai">
-        <h2>4 · தளை <small>சீர்களின் இணைப்பு</small></h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-link-2"/></svg><span class="no">4</span> தளை <small>சீர்களின் இணைப்பு</small></h2>
         <p>நின்ற சீரின் இறுதி வகையும், வரும் சீரின் முதல் அசையும் சேரும் முறை. ஏழு தளைகள்.</p>
         <div class="card"><table>
           <tr><th>#</th><th>தளை</th><th>நிபந்தனை</th><th>பா</th></tr>
@@ -171,7 +205,7 @@
       </section>
 
       <section class="sec" id="adi">
-        <h2>5 · அடி <small>வரி</small></h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-align-left"/></svg><span class="no">5</span> அடி <small>வரி</small></h2>
         <p>அடி என்பது ஒரு வரியில் உள்ள சீர்களின் எண்ணிக்கையால் பெயர் பெறும். பாடலில் புதிய வரி இட்டால் அதுவே அடி எல்லையாகக் கொள்ளப்படும்.</p>
         <div class="card"><table>
           <tr><th>பெயர்</th><th>சீர்</th></tr>
@@ -184,7 +218,7 @@
       </section>
 
       <section class="sec" id="thodai">
-        <h2>6 · தொடை <small>ஒலி ஒப்புமை</small></h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-repeat-2"/></svg><span class="no">6</span> தொடை <small>ஒலி ஒப்புமை</small></h2>
         <p>எட்டுத் தொடைகளில் ஏழை எழுத்து ஒப்பால் அளவி காண்கிறது. முரண் சொற்பொருளை நம்பியது; அளவி அதைத் தீர்மானிக்காது.</p>
         <div class="card"><table>
           <tr><th>தொடை</th><th>விதி</th></tr>
@@ -207,7 +241,7 @@
       </section>
 
       <section class="sec" id="paa">
-        <h2>பா வகைகள் <small>நான்கு</small></h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-scroll-text"/></svg><span class="no">7</span> பா வகைகள் <small>நான்கு</small></h2>
         <p>அளவி நான்கு பாவுக்கும் தனித்தனியாகச் சீர் பிரித்து, எது குறைவான விதி மீறலுடன் பொருந்துகிறது என்பதைக் காட்டும்.</p>
         <div class="card"><table>
           <tr><th>பா</th><th>ஓசை</th><th>தளை</th><th>சீர்</th><th>அடி</th></tr>
@@ -230,7 +264,7 @@
       </section>
 
       <section class="sec" id="special">
-        <h2>சிறப்பு விதிகள்</h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>சிறப்பு விதிகள்</h2>
         <h3>குற்றியலுகரம்</h3>
         <p>சொல் இறுதியில் வல்லினத்தின் மேல் ஏறிய உகரம் (நாடு, வரகு, எஃகு, உலகு). தனிக்குறிலுக்குப் பின் வரும் இரண்டெழுத்துச் சொல் (அது, பசு, படு) முற்றியலுகரம்; அது முழு மாத்திரை.</p>
         <p>குற்றியலுகரத்துக்கு இரண்டு வாசிப்பு: முழு உகரம், அல்லது ½ மாத்திரை ஒற்றுபோல் முன் அசையை மூடுவது (உலகு → உலகு = நிரை, மலர்). இரண்டும் பொருந்தினால் ஒற்றுபோன்ற வாசிப்பே தேர்வு.</p>
@@ -240,8 +274,21 @@
         <p>ஒரு சீர் சொல்லுக்கு உட்பட்ட அசைகளால் மட்டுமில்லை. நீண்ட சொல் பல சீராகப் பிரியும்; குறுஞ்சொற்கள் சேர்ந்து ஒரு சீராகும் (வேண்டுதல்வேண் | டாமை). அளவி சொல்லுக்குள் சீரை முடிப்பதை இறுதித் தீர்வாகவே செய்யும்.</p>
       </section>
 
+      <section class="sec" id="twoway">
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>முன்னும் பின்னும் <small>இரு திசையில் இயங்கும் இலக்கணம்</small></h2>
+        <p><b>முன்னோக்கு.</b> இடைவெளியுடன் எழுதிய பாடலை எழுத்து → அசை → சீர் → தளை → அடி என அளப்பது. இதுவே பெரும்பாலான யாப்புப் பயிற்சி.</p>
+        <p><b>பின்னோக்கு.</b> இடைவெளியும் வரிப் பிரிவும் இல்லாத தொடர் எழுத்தை, அதே விதிகளைக் கொண்டு சீராகவும் அடியாகவும் மீண்டும் பிரிப்பது. ஓலைச்சுவடிகளில் பாடல்கள் இப்படியே எழுதப்பட்டன; படிப்பவர் யாப்பால் சீர் பிரித்துப் படித்தனர்.</p>
+        <div class="poemblock">கற்ககசடறக்கற்பவைகற்றபின்நிற்கஅதற்குத்தக</div>
+        <div class="flow"><i>↓ நேர்/நிரை · வெண்டளை · 4 + 3 சீர் · ஈறு மலர்</i></div>
+        <div class="poemblock">கற்க கசடறக் கற்பவை கற்றபின்<br/>நிற்க அதற்குத் தக</div>
+        <p>அசை எழுத்தின் ஒலியளவால் (குறில், நெடில், ஒற்று) தீர்மானிக்கப்படுகிறது; சீர் அசைகளின் வாய்பாடு; தளை சீருக்குச் சீர் உள்ள கட்டு; அடி சீரின் எண்ணிக்கை. இவை எல்லாம் பொருளைச் சாராமல் ஒலியையே சார்ந்தவை. அதனால் இலக்கணம் இரு திசையிலும் இயங்குகிறது: பிரித்த பாடலைச் சோதிக்கவும், பிரிக்காத எழுத்தைப் பிரிக்கவும்.</p>
+        <div class="rule"><b>ஒரு குறிப்பு.</b> இன்றும் பயிலப்படும் இலக்கணத்தைக் கொண்டு இப்படி இரு திசையிலும் இயங்கக்கூடிய மொழி தமிழ் ஒன்றாகவே இருக்கக்கூடும். பிற மொழிகளிலும் அளவைகள் உண்டு; ஆனால் எழுத்தின் ஒலியளவிலிருந்தே சீர் எல்லையையும் அடியையும் இவ்வளவு கண்டிப்பாகக் கணிக்கும் விதிகள் அரிது.</div>
+        <div class="rule warn"><b>எல்லை.</b> மீட்பது சீர் எல்லை; சொல் எல்லை அன்று. சீர் சொல்லைத் தாண்டலாம் (வேண்டுதல்வேண் | டாமை). சில இடங்களில் இரண்டு வாசிப்பும் இலக்கணப்படி சரியாக இருக்கலாம்.</div>
+        <p><a class="btn" href="/#tools"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>இடைவெளி நீக்கி, மீட்பு கருவிகளைத் திற</a></p>
+      </section>
+
       <section class="sec" id="infer">
-        <h2>இடைவெளி ஊகம் <small>தொடர் எழுத்தை மீட்டமைத்தல்</small></h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-space"/></svg>இடைவெளி ஊகம் <small>தொடர் எழுத்தை மீட்டமைத்தல்</small></h2>
         <p>இடைவெளி இல்லாத உரையில் சொல் எல்லையை அளவி ஒலிப்பு விதிகளால் மட்டும் ஊகிக்கும்:</p>
         <ul class="plain">
           <li><b>தனி உயிர்</b> (அ, ஆ, இ …) சொல்லின் நடுவில் வராது; அதற்கு முன் சொல் முடியும். (அளபெடையின் கூடுதல் உயிர் இதற்கு விலக்கு.)</li>
@@ -249,11 +296,11 @@
           <li><b>மொழி இறுதி:</b> சொல் உயிர், உயிர்மெய், அல்லது ஞ் ண் ந் ம் ன் ய் ர் ல் வ் ழ் ள்-இல் முடியும். க் ச் ட் த் ப் ற் முடிவது அடுத்த சொல் அதே வல்லினத்தில் தொடங்கும்போது மட்டும் (கசடறக் கற்பவை).</li>
           <li>மீதமுள்ள ஐயங்களை நேர்/நிரை, தளை, அடி விதிகள் தீர்மானிக்கும். ஒரு சொல்லுக்குள் ஊகிக்கப்பட்ட முடிவுக்கு சிறு தண்டம்; வாசிப்புகள் சமமாக இருந்தால் வேறு வாசிப்பும் சரியாக இருக்கலாம்.</li>
         </ul>
-        <p><a class="btn" href="/#p=%E0%AE%95%E0%AE%B1%E0%AF%8D%E0%AE%95%E0%AE%95%E0%AE%9A%E0%AE%9F%E0%AE%B1%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%B1%E0%AF%8D%E0%AE%AA%E0%AE%B5%E0%AF%88%E0%AE%95%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%AA%E0%AE%BF%E0%AE%A9%E0%AF%8D%E0%AE%A8%E0%AE%BF%E0%AE%B1%E0%AF%8D%E0%AE%95%E0%AE%85%E0%AE%A4%E0%AE%B1%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%95">தொடர் எழுத்தில் குறள் 391-ஐச் சோதி →</a></p>
+        <p><a class="btn" href="/#p=%E0%AE%95%E0%AE%B1%E0%AF%8D%E0%AE%95%E0%AE%95%E0%AE%9A%E0%AE%9F%E0%AE%B1%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%B1%E0%AF%8D%E0%AE%AA%E0%AE%B5%E0%AF%88%E0%AE%95%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%AA%E0%AE%BF%E0%AE%A9%E0%AF%8D%E0%AE%A8%E0%AE%BF%E0%AE%B1%E0%AF%8D%E0%AE%95%E0%AE%85%E0%AE%A4%E0%AE%B1%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%95"><svg class="ic" aria-hidden="true"><use href="#i-scan-search"/></svg>தொடர் எழுத்தில் குறள் 391-ஐச் சோதி</a></p>
       </section>
 
       <section class="sec" id="marks">
-        <h2>குறியீடுகள்</h2>
+        <h2><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>குறியீடுகள்</h2>
         <ul class="plain">
           <li><b>|</b> அசை எல்லை</li>
           <li><b>இடைவெளி</b> சொல் அல்லது சீர் எல்லை</li>
@@ -264,12 +311,29 @@
       </section>
     </main>
   </div>
+  <script src="/ui.js"></script>
   <script>
     const btn = document.getElementById("theme");
+    // Highlight the chapter in view.
+    const links = [...document.querySelectorAll("nav.toc a")];
+    const targets = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const spy = () => {
+      let cur = targets[0];
+      for (const el of targets) if (el.getBoundingClientRect().top < 140) cur = el;
+      links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur.id));
+      // On narrow screens the contents scroll sideways; keep the current chapter visible.
+      const on = document.querySelector("nav.toc a.on");
+      if (on && innerWidth <= 880 && on !== spy.last) { spy.last = on; const toc = on.parentElement; // Instant: a smooth scroll here would cancel the page's own smooth scroll.
+        toc.scrollLeft = on.offsetLeft - toc.clientWidth / 2 + on.offsetWidth / 2; }
+    };
+    addEventListener("scroll", spy, { passive: true }); spy();
+    // Fonts change the layout after the browser has jumped to #chapter; jump again once they are in.
+    const jump = () => document.querySelector(location.hash)?.scrollIntoView({ behavior: "instant" });
+    if (location.hash && document.fonts) document.fonts.ready.then(() => { jump(); setTimeout(jump, 400); });
     function setTheme(t) {
       document.documentElement.dataset.theme = t;
       try { localStorage.setItem("yaappu-theme", t); } catch (e) {}
-      btn.textContent = t === "dark" ? "ஒளி" : "இருள்";
+      btn.replaceChildren(icon(t === "dark" ? "sun" : "moon"), t === "dark" ? "ஒளி" : "இருள்");
     }
     btn.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
     setTheme(document.documentElement.dataset.theme);

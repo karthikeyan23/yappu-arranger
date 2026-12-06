@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>திறந்த மூல உரிமங்கள் — யாப்பு அளவி</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@300..700&family=Noto+Sans+Tamil:wght@100..900&family=Noto+Serif+Tamil:wght@400..700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/theme.css"/>
+  <script src="/icons.js"></script>
+  <script>
+    try { document.documentElement.dataset.font = localStorage.getItem("yaappu-font") || "anek"; } catch (e) {}
+    try {
+      var t = localStorage.getItem("yaappu-theme");
+      if (!t && matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+      document.documentElement.dataset.theme = t || "light";
+    } catch (e) { document.documentElement.dataset.theme = "light"; }
+  </script>
+  <style>
+    body { line-height: 1.7; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 2rem) 3rem; display: grid; gap: 1.2rem; }
+    h1 { font-size: 1.7rem; margin: 0; }
+    h2 { font-size: 1.15rem; margin: 0 0 .5rem; display: flex; align-items: center; gap: .5rem; }
+    .lead { color: var(--muted); margin: .3rem 0 0; }
+    .tbl { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: .78rem; color: var(--muted); font-weight: 600; }
+    td a { color: var(--accent); overflow-wrap: anywhere; }
+    code { font-size: .85em; }
+    .lic { white-space: nowrap; font-weight: 600; }
+    @media (max-width: 560px) { th:nth-child(3), td:nth-child(3) { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="appbar">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">யா</span><span><b>யாப்பு அளவி</b><small>தமிழ்ப் பாவின் ஒலிப்புப் பகுப்பாய்வு</small></span></a>
+    <nav class="nav" aria-label="முதன்மை">
+      <a href="/"><svg class="ic" aria-hidden="true"><use href="#i-scan-text"/></svg>அளவீடு</a>
+      <a href="/#tools"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>கருவிகள்</a>
+      <a href="/ilakkanam"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>இலக்கணம்</a>
+      <button class="theme" id="theme" type="button">இருள்</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <header>
+      <h1>உரிமமும் திறந்த மூல நன்றியும்</h1>
+      <p class="lead">யாப்பு அளவி ஒரு திறந்த மூல மென்பொருள். அது தங்கியிருக்கும் பிற திறந்த மூலத் திட்டங்களும் அவற்றின் உரிமங்களும் கீழே.</p>
+    </header>
+
+    <section class="card">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg>இந்த மென்பொருளின் உரிமம்</h2>
+      <p>© 2026 Karthikeyan Venkatesan. <b>Apache License 2.0</b> உரிமத்தின் கீழ் வெளியிடப்படுகிறது. உரிமத்தின் விதிகளுக்கு உட்பட்டு யாரும் பயன்படுத்தலாம், மாற்றலாம், பகிரலாம்; உத்தரவாதம் எதுவும் இல்லை.</p>
+      <p>மூல நிரல்: <a href="https://github.com/karthikeyan23/yappu-arranger" target="_blank" rel="noopener">github.com/karthikeyan23/yappu-arranger</a> ·
+        <a href="https://github.com/karthikeyan23/yappu-arranger/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a> ·
+        <a href="https://github.com/karthikeyan23/yappu-arranger/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">THIRD_PARTY_NOTICES.md</a></p>
+    </section>
+
+    <section class="card">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-code-xml"/></svg>சேவையகம் (Python)</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>நூலகம்</th><th>உரிமம்</th><th>பயன்</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/fastapi/fastapi" target="_blank" rel="noopener">FastAPI</a></td><td class="lic">MIT</td><td>வலை API, பக்கங்களை வழங்குதல்</td></tr>
+          <tr><td><a href="https://github.com/Kludex/starlette" target="_blank" rel="noopener">Starlette</a></td><td class="lic">BSD-3-Clause</td><td>FastAPI-இன் அடித்தளம்</td></tr>
+          <tr><td><a href="https://github.com/pydantic/pydantic" target="_blank" rel="noopener">Pydantic</a> · pydantic-core</td><td class="lic">MIT</td><td>கோரிக்கைச் சரிபார்ப்பு</td></tr>
+          <tr><td><a href="https://uvicorn.dev" target="_blank" rel="noopener">Uvicorn</a></td><td class="lic">BSD-3-Clause</td><td>ASGI சேவையகம்</td></tr>
+          <tr><td>uvloop · httptools</td><td class="lic">MIT / Apache-2.0 · MIT</td><td>uvicorn[standard] வேகக் கூறுகள்</td></tr>
+          <tr><td>websockets · watchfiles · python-dotenv · PyYAML · click</td><td class="lic">BSD-3 · MIT · BSD-3 · MIT · BSD-3</td><td>uvicorn[standard] சார்புகள்</td></tr>
+          <tr><td>AnyIO · h11 · idna · annotated-types · typing-extensions · typing-inspection</td><td class="lic">MIT · MIT · BSD-3 · MIT · PSF-2.0 · MIT</td><td>மறைமுகச் சார்புகள்</td></tr>
+          <tr><td>pytest · HTTPX (சோதனைக்கு மட்டும்)</td><td class="lic">MIT · BSD-3-Clause</td><td>சோதனைகள்; பயன்பாட்டில் சேர்க்கப்படுவதில்லை</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-type"/></svg>எழுத்துருவும் படவுருக்களும் (உலாவி)</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>திட்டம்</th><th>உரிமம்</th><th>பயன்</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://fonts.google.com/specimen/Anek+Tamil" target="_blank" rel="noopener">Anek Tamil</a> (Ek Type)</td><td class="lic">SIL OFL 1.1</td><td>இயல்பு எழுத்துரு; Google Fonts வழியே ஏற்றப்படுகிறது</td></tr>
+          <tr><td><a href="https://fonts.google.com/noto/specimen/Noto+Sans+Tamil" target="_blank" rel="noopener">Noto Sans Tamil</a> · <a href="https://fonts.google.com/noto/specimen/Noto+Serif+Tamil" target="_blank" rel="noopener">Noto Serif Tamil</a> (Google)</td><td class="lic">SIL OFL 1.1</td><td>மாற்று எழுத்துரு, பாடல் எழுத்துரு</td></tr>
+          <tr><td><a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> v1.88.0</td><td class="lic">ISC</td><td>படவுருக்கள் (சில Feather-இலிருந்து, MIT · © Cole Bemis)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card">
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-scroll-text"/></svg>படங்களும் பாடல்களும்</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>படம்</th><th>உரிமம்</th><th>ஆக்கியவர்</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://commons.wikimedia.org/wiki/File:Tamil_palm-leaf_manuscript_of_Tolk%C4%81ppiyam.jpg" target="_blank" rel="noopener">தொல்காப்பிய ஓலைச்சுவடி</a></td><td class="lic">Public domain</td><td>த*உழவன் / tamilvu.org</td></tr>
+          <tr><td><a href="https://commons.wikimedia.org/wiki/File:11th_century_Tevaram,_18th_century_palm_leaf_manuscript.jpg" target="_blank" rel="noopener">தேவார ஓலைச்சுவடி</a></td><td class="lic">CC0 1.0</td><td>Ms Sarah Welch</td></tr>
+          <tr><td><a href="https://commons.wikimedia.org/wiki/File:1010_CE_Brihadishwara_Shiva_Temple,_inscription,_built_by_Rajaraja_I,_Thanjavur_Tamil_Nadu_India.jpg" target="_blank" rel="noopener">தஞ்சைப் பெரிய கோயில் கல்வெட்டு</a></td><td class="lic">CC BY 2.0</td><td>Richard Mortel</td></tr>
+        </tbody>
+      </table></div>
+      <p class="lead">படங்கள் விக்கிமீடியா காமன்சிலிருந்து நேரடியாக ஏற்றப்படுகின்றன; இந்தக் களஞ்சியத்தில் சேமிக்கப்படவில்லை. எடுத்துக்காட்டுப் பாடல்கள் (திருக்குறள், சங்க இலக்கியம், காப்பியங்கள், திருப்புகழ், மூதுரை) பொதுக் களத்தில் உள்ள பழந்தமிழ் நூல்கள்.</p>
+    </section>
+  </main>
+  <script src="/ui.js"></script>
+  <script>
+    const btn = document.getElementById("theme");
+    function setTheme(t) {
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem("yaappu-theme", t); } catch (e) {}
+      btn.replaceChildren(icon(t === "dark" ? "sun" : "moon"), t === "dark" ? "ஒளி" : "இருள்");
+    }
+    btn.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+    setTheme(document.documentElement.dataset.theme);
+  </script>
+</body>
+</html>

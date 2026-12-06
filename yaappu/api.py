@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
 
 from yaappu.venpaa import parse_venpaa
@@ -42,6 +42,27 @@ def health() -> dict[str, str]:
 @app.post("/parse")
 def parse(req: ParseRequest) -> dict:
     return parse_venpaa(req.text, ignore_gaps=req.ignore_gaps, meter=req.meter).to_dict()
+
+
+@app.get("/theme.css")
+def theme() -> Response:
+    return Response((STATIC / "theme.css").read_text(encoding="utf-8"), media_type="text/css")
+
+
+@app.get("/ui.js")
+def ui_js() -> Response:
+    return Response((STATIC / "ui.js").read_text(encoding="utf-8"), media_type="text/javascript")
+
+
+@app.get("/icons.js")
+def icons_js() -> Response:
+    return Response((STATIC / "icons.js").read_text(encoding="utf-8"), media_type="text/javascript")
+
+
+@app.get("/urimangal", response_class=HTMLResponse)
+def licences() -> str:
+    """Licence of this app and the open-source projects it uses."""
+    return (STATIC / "licences.html").read_text(encoding="utf-8")
 
 
 @app.get("/ilakkanam", response_class=HTMLResponse)

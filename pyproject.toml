@@ -3,8 +3,13 @@ name = "yaappu"
 version = "0.1.0"
 description = "Tamil Yaappu acoustic parser: unspaced Tamil to Venpaa scansion, no dictionary."
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
 requires-python = ">=3.12"
 authors = [{ name = "Karthikeyan Venkatesan" }]
+
+[project.urls]
+Repository = "https://github.com/karthikeyan23/yappu-arranger"
 dependencies = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.32",
@@ -20,7 +25,7 @@ dev = [
 yaappu = "yaappu.__main__:main"
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]

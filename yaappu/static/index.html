@@ -2,12 +2,15 @@
 <html lang="ta">
 <head>
   <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>யாப்பு அளவி — ஒலிப்புப் பாகுபாடு</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>யாப்பு அளவி — தமிழ்ப் பாவின் ஒலிப்புப் பகுப்பாய்வு</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@300..700&family=Noto+Sans+Tamil:wght@100..900&family=Noto+Serif+Tamil:wght@400..700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/theme.css"/>
+  <script src="/icons.js"></script>
   <script>
+    try { document.documentElement.dataset.font = localStorage.getItem("yaappu-font") || "anek"; } catch (e) {}
     try {
       var storedTheme = localStorage.getItem("yaappu-theme");
       if (!storedTheme && matchMedia("(prefers-color-scheme: dark)").matches) storedTheme = "dark";
@@ -17,139 +20,169 @@
     }
   </script>
   <style>
-    :root {
-      --bg: #f3efe8;
-      --manuscript: #f7f3ec;
-      --panel: #fffdfb;
-      --ink: #1c1712;
-      --muted: #6f675c;
-      --line: #e4dcd0;
-      --accent: #c2410c;
-      --accent-ink: #fff7f3;
-      --good: #146c32;
-      --good-bg: #e7f6ec;
-      --warn: #8a5a00;
-      --warn-bg: #fdf3da;
-      --bad: #a61b12;
-      --bad-bg: #fdeceb;
-      --ner: #1d4e89;
-      --ner-bg: #e7f0f8;
-      --nirai: #8a4b12;
-      --nirai-bg: #f8ecda;
-      --maa: #2c5f8a;
-      --vila: #1f7a6b;
-      --kaai: #b86a12;
-      --kani: #a33b55;
-      --eetru: #6d4ea8;
-      --hl: #fff1b8;
-      --tamil: "Noto Sans Tamil", "Tamil Sangam MN", "Tamil MN", "Nirmala UI", sans-serif;
-      color-scheme: light;
-    }
-    html[data-theme="dark"] {
-      --bg: #100e0c;
-      --manuscript: #181613;
-      --panel: #221f1b;
-      --ink: #f4efe8;
-      --muted: #b3a89c;
-      --line: #3a342c;
-      --accent: #e07a45;
-      --accent-ink: #1c100b;
-      --good: #8ed7a8;
-      --good-bg: #173224;
-      --warn: #f0c46a;
-      --warn-bg: #3a2c10;
-      --bad: #ffb4ac;
-      --bad-bg: #3d1d1a;
-      --ner: #9ec4ea;
-      --ner-bg: #1a3146;
-      --nirai: #f0c48a;
-      --nirai-bg: #3a2a16;
-      --maa: #7eb0d8;
-      --vila: #7dcec2;
-      --kaai: #e2b06a;
-      --kani: #e7a0b2;
-      --eetru: #c4b0e6;
-      --hl: #5a4a12;
-      color-scheme: dark;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
-    body { font-family: var(--tamil); background: var(--bg); color: var(--ink); line-height: 1.5; }
-    button, textarea, select { font: inherit; color: inherit; }
-    button { cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    [hidden] { display: none !important; }
+    :root { --bar: 3.4rem; }
+    .shell { max-width: 76rem; margin: 0 auto; padding: 1.4rem clamp(1rem, 3vw, 2rem) 4rem; }
 
-    /* ───────── layout ───────── */
-    .app { display: grid; grid-template-columns: minmax(330px, 440px) minmax(0, 1fr); min-height: 100vh; }
-    .composer {
-      position: sticky; top: 0; height: 100vh; overflow: auto;
-      background: var(--manuscript); border-right: 1px solid var(--line);
-      padding: 1.1rem 1.1rem 1rem; display: flex; flex-direction: column; gap: .8rem;
-    }
-    .canvas { padding: 1.2rem 1.4rem 3rem; min-width: 0; }
-    @media (max-width: 900px) {
-      .app { grid-template-columns: 1fr; }
-      .composer { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
-      .canvas { padding: 1rem 1rem 3rem; }
-    }
+    /* ── stepper ── */
+    .stepper { list-style: none; display: flex; gap: .4rem; margin: 0 0 1.3rem; padding: 0; align-items: center; flex-wrap: wrap; }
+    .stepper li { display: flex; align-items: center; gap: .5rem; }
+    .stepper li + li::before { content: ""; width: clamp(1rem, 5vw, 3.5rem); height: 2px; background: var(--line); border-radius: 2px; margin-right: .1rem; }
+    .stepper li.done + li::before { background: var(--accent); }
+    .stepper button { display: flex; align-items: center; gap: .5rem; border: 0; background: transparent; padding: .25rem .4rem; border-radius: 999px; color: var(--muted); font-weight: 600; }
+    .stepper button:disabled { cursor: default; }
+    .stepper .n { width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; font-size: .85rem; font-weight: 700;
+      border: 2px solid var(--line); background: var(--panel); color: var(--muted); }
+    .stepper li.active button { color: var(--ink); }
+    .stepper li.active .n { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .stepper li.done .n { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+    .stepper li.busy .n { border-color: var(--accent); border-top-color: transparent; animation: spin .8s linear infinite; color: transparent; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ───────── composer ───────── */
-    .brand { display: flex; gap: .7rem; align-items: flex-start; }
-    .mark { width: 2.3rem; height: 2.3rem; border-radius: 10px; display: grid; place-items: center;
-      background: var(--ink); color: var(--manuscript); font-weight: 700; flex: none; }
-    .brand-text { flex: 1; min-width: 0; }
-    h1 { font-size: 1.45rem; margin: 0; line-height: 1.25; }
-    .lede { margin: .2rem 0 0; color: var(--muted); font-size: .84rem; }
-    .icon-btn { border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
-      padding: .25rem .65rem; font-size: .76rem; font-weight: 600; color: var(--muted); flex: none; }
-    a.icon-btn { text-decoration: none; display: inline-block; }
-    .head-btns { display: flex; flex-direction: column; gap: .3rem; align-items: stretch; text-align: center; }
-    .side-h { margin: .1rem 0 0; font-size: .72rem; font-weight: 700; color: var(--muted); }
-    .icon-btn:hover { color: var(--ink); border-color: var(--muted); }
-    label.field-label { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; font-weight: 650; font-size: .9rem; }
-    label.field-label span { color: var(--muted); font-weight: 500; font-size: .72rem; text-align: right; }
-    textarea#source {
-      width: 100%; min-height: 9.5rem; max-height: 22rem; resize: vertical; margin-top: .35rem;
-      border: 1px solid var(--line); background: var(--panel); border-radius: 12px;
-      padding: .75rem .85rem; font-family: var(--tamil); font-size: 1.15rem; line-height: 1.85;
-    }
-    textarea#source:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
-    .editor-foot { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; align-items: center; margin-top: .35rem; font-size: .74rem; color: var(--muted); }
-    .switch { display: inline-flex; gap: .4rem; align-items: center; cursor: pointer; user-select: none; }
+    /* ── input stage ── */
+    .in-grid { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1.2rem; align-items: start; }
+    @media (max-width: 960px) { .in-grid { grid-template-columns: minmax(0, 1fr); } }
+    .in-card { padding: 1.3rem 1.4rem 1.2rem; }
+    .in-head h1 { margin: 0; font-size: 1.6rem; line-height: 1.25; font-weight: 700; }
+    .in-head p { margin: .2rem 0 1rem; color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: .25rem; padding: .25rem; border-radius: 14px; background: var(--manuscript); border: 1px solid var(--line); margin-bottom: 1rem; overflow-x: auto; }
+    .tabs button { flex: 1 1 auto; border: 0; background: transparent; border-radius: 10px; padding: .5rem .8rem; font-weight: 600; font-size: .92rem; color: var(--muted); white-space: nowrap;
+      display: inline-flex; gap: .45rem; justify-content: center; align-items: center; }
+    .tabs button:hover { color: var(--ink); }
+    .tabs button[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .tabs .ic { font-size: 1rem; opacity: .8; }
+    .tabs .count { background: var(--accent); color: var(--accent-ink); border-radius: 999px; font-size: .7rem; padding: 0 .45rem; min-width: 1.2rem; line-height: 1.35rem; }
+    .tabs .count:empty { display: none; }
+    .field { width: 100%; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: .6rem .85rem; }
+    .field:focus, textarea.poem-in:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
+    input.field { margin-bottom: .6rem; font-weight: 600; }
+    textarea.poem-in { width: 100%; min-height: 15rem; resize: vertical; border: 1px solid var(--line); background: var(--panel); border-radius: 14px;
+      padding: .9rem 1rem; font-family: var(--poem); font-size: 1.2rem; line-height: 1.95; }
+    textarea.poem-in.drop, .dropzone.drop { border-color: var(--accent); background: var(--accent-soft); }
+    .editor-foot { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; align-items: center; margin-top: .45rem; font-size: .82rem; color: var(--muted); }
+    .switch { display: inline-flex; gap: .45rem; align-items: center; cursor: pointer; user-select: none; }
     .switch input { accent-color: var(--accent); width: 1rem; height: 1rem; }
-    .actions { display: flex; gap: .5rem; flex-wrap: wrap; }
-    .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: .5rem .9rem; font-weight: 650; font-size: .88rem; }
-    .btn:hover { border-color: var(--muted); }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); flex: 1; }
-    .btn.primary:hover { filter: brightness(1.06); }
-    .status { min-height: 1.1rem; font-size: .76rem; color: var(--muted); }
+    .in-actions { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+    .btn.lg { padding: .7rem 1.5rem; font-size: 1.02rem; border-radius: 13px; }
+    kbd { font: inherit; font-size: .72rem; border: 1px solid currentColor; border-radius: 5px; padding: 0 .3rem; opacity: .7; }
+    .status { font-size: .84rem; color: var(--muted); }
     .status.err { color: var(--bad); }
-    .btn.primary kbd { background: transparent; border-color: color-mix(in srgb, var(--accent-ink) 55%, transparent); color: var(--accent-ink); }
-    kbd { font: inherit; font-size: .7rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 .3rem; background: var(--panel); }
+    .dropzone { display: grid; place-items: center; text-align: center; gap: .3rem; min-height: 15rem; border: 2px dashed var(--line); border-radius: 16px;
+      background: var(--manuscript); padding: 1.5rem; cursor: pointer; transition: border-color .15s, background .15s; }
+    .dropzone:hover { border-color: var(--faint); }
+    .dropzone .big { font-size: 2.2rem; line-height: 1; color: var(--accent); }
+    .dropzone b { font-size: 1.05rem; }
+    .dropzone span { color: var(--muted); font-size: .86rem; max-width: 30rem; }
+    .samples { display: grid; gap: 1rem; }
+    .sample-group h2 { margin: 0 0 .45rem; font-size: .8rem; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+    .sample-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .55rem; }
+    .sample { text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 13px; padding: .65rem .8rem .7rem; display: grid; gap: .15rem;
+      transition: border-color .15s, box-shadow .15s, transform .1s; }
+    .sample:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-1px); }
+    .sample b { font-size: .78rem; color: var(--accent); }
+    .sample .pv { font-family: var(--poem); font-size: 1.02rem; line-height: 1.55; white-space: pre-line; }
+    .sample small { color: var(--muted); font-size: .78rem; line-height: 1.45; }
+    .sample .go { font-size: .76rem; font-weight: 700; color: var(--accent); margin-top: .15rem; }
+    .lib-note { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; font-size: .84rem; color: var(--muted);
+      background: var(--manuscript); border-radius: 12px; padding: .55rem .8rem; margin: 0 0 .8rem; }
+    .lib-list { display: grid; gap: .55rem; }
+    .lib-item { border: 1px solid var(--line); border-radius: 14px; padding: .7rem .9rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; align-items: start; background: var(--panel); }
+    .lib-item.current { border-color: var(--accent); }
+    .lib-item h3 { margin: 0; font-size: 1rem; }
+    .lib-meta { font-size: .76rem; color: var(--muted); display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+    .lib-meta .tag { border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; }
+    .lib-meta .sum { color: var(--good); font-weight: 600; }
+    .lib-pv { grid-column: 1 / -1; font-family: var(--poem); font-size: .98rem; color: color-mix(in srgb, var(--ink) 80%, var(--muted)); white-space: pre-line; line-height: 1.6; }
+    .lib-actions { display: flex; gap: .3rem; flex-wrap: wrap; justify-content: flex-end; }
+    .empty-note { text-align: center; color: var(--muted); padding: 2.5rem 1rem; }
+    .empty-note b { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: .2rem; }
+    .in-side { display: grid; gap: 1rem; }
+    .in-side h2 { margin: 0 0 .5rem; font-size: 1rem; }
+    .pipeline { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; counter-reset: p; }
+    .pipeline li { counter-increment: p; display: grid; grid-template-columns: 1.6rem 1fr; gap: .5rem; align-items: baseline; font-size: .88rem; padding: .25rem 0; }
+    .pipeline li::before { content: counter(p); width: 1.4rem; height: 1.4rem; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent); }
+    .pipeline b { font-weight: 700; }
+    .pipeline span { color: var(--muted); }
+    .side-links { display: grid; gap: .4rem; margin-top: .8rem; }
+    .fmt { font-size: .86rem; color: var(--muted); margin: 0; padding-left: 1.1rem; display: grid; gap: .2rem; }
 
-    .tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .25rem; background: color-mix(in srgb, var(--line) 55%, transparent); padding: .2rem; border-radius: 999px; }
-    .tabs button { border: 0; background: transparent; border-radius: 999px; padding: .32rem .4rem; font-size: .78rem; font-weight: 700; color: var(--muted); }
-    .tabs button[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 0 rgba(0,0,0,.05); }
-    .side-panel { flex: 1; min-height: 0; overflow: auto; }
-    .sample-group h2, .grammar h2 { margin: .1rem 0 .35rem; font-size: .72rem; font-weight: 700; color: var(--muted); }
-    .sample-group { margin-bottom: .7rem; }
-    .sample { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--panel);
-      border-radius: 12px; padding: .45rem .65rem .5rem; margin-bottom: .35rem; }
-    .sample:hover { border-color: var(--muted); }
-    .sample[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
-    .sample b { display: block; font-size: .7rem; color: var(--accent); }
-    .sample .pv { font-size: .95rem; line-height: 1.4; white-space: pre-line; }
-    .sample small { display: block; color: var(--muted); font-size: .72rem; line-height: 1.4; margin-top: .1rem; }
-    .grammar { display: flex; flex-direction: column; gap: .65rem; }
-    .grammar article { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: .55rem .65rem .65rem; }
-    .grammar h3 { margin: 0 0 .25rem; font-size: .9rem; }
-    .grammar p, .grammar li { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.55; }
-    .grammar ul { list-style: none; padding: 0; margin: .35rem 0 0; display: grid; gap: .2rem; }
-    .grammar li b { color: var(--ink); }
-    .gtable { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: .16rem .5rem; margin-top: .4rem; font-size: .74rem; }
-    .gtable span { color: var(--muted); }
-    footer.foot { font-size: .7rem; color: var(--muted); }
+    /* ── result stage ── */
+    .result-bar { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .rb-title { flex: 1; min-width: 12rem; }
+    .rb-title b { display: block; font-size: 1.35rem; line-height: 1.25; }
+    .rb-title small { color: var(--muted); font-size: .84rem; }
+    .doclink { display: inline-block; margin-top: .4rem; font-weight: 600; font-size: .82rem; text-decoration: none; }
+    .doclink:hover { text-decoration: underline; }
+
+    /* ── tools ── */
+    .page-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-end; flex-wrap: wrap; margin-bottom: 1.1rem; }
+    .page-head h1 { margin: 0; font-size: 1.7rem; }
+    .page-head p { margin: .15rem 0 0; color: var(--muted); }
+    .callout.big { display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; padding: 1.1rem 1.3rem; margin-bottom: 1.2rem; }
+    .callout.big .glyph { grid-row: span 3; font-family: var(--poem); font-size: 2.6rem; line-height: 1; color: var(--info); }
+    .callout.big b.t { font-size: 1.08rem; }
+    .flow { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; margin-top: .5rem; font-size: .84rem; }
+    .flow span { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .65rem; }
+    .flow i { font-style: normal; color: var(--info); font-weight: 700; }
+    .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+    .tool-grid .wide { grid-column: 1 / -1; }
+    /* ஓலைச்சுவடி / கல்வெட்டு: pictures of continuous writing */
+    .relics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: .9rem 0 0; }
+    .relic { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface-2, var(--bg)); min-width: 0; }
+    .relic .ph { aspect-ratio: 4 / 3; background: var(--line); overflow: hidden; }
+    .relic.leafy .ph { aspect-ratio: 4 / 3; }
+    .relic.strip { grid-column: 1 / -1; }
+    .relic.strip .ph { aspect-ratio: auto; overflow-x: auto; overflow-y: hidden; background: #1d1408; }
+    .relic.strip img { width: 100%; min-width: 760px; height: auto; object-fit: contain; }
+    .relic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .relic figcaption { padding: .6rem .75rem .7rem; font-size: .86rem; line-height: 1.55; display: grid; gap: .3rem; }
+    .relic figcaption b { font-size: .95rem; }
+    .relic .credit { font-size: .74rem; color: var(--muted); overflow-wrap: anywhere; }
+    .relic .credit a { color: inherit; }
+    .leaf-demo { margin: 1rem 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .9rem; align-items: stretch; }
+    .leaf { position: relative; border-radius: 999px / 46%; padding: 1.1rem 2.6rem; min-height: 5.5rem; display: flex; align-items: center;
+      background: linear-gradient(180deg, #e9cf93, #d8b56c 55%, #c99f55); color: #3b2a12; box-shadow: inset 0 0 0 1px rgba(90,60,20,.25), 0 2px 10px rgba(0,0,0,.08); }
+    .leaf::before, .leaf::after { content: ""; position: absolute; top: 50%; width: .55rem; height: .55rem; border-radius: 50%; background: #6b4d22; transform: translateY(-50%); }
+    .leaf::before { left: 1.1rem; } .leaf::after { right: 1.1rem; }
+    .leaf p { margin: 0; font-family: var(--poem); font-size: 1.05rem; letter-spacing: .02em; line-height: 1.7; overflow-wrap: anywhere; }
+    .leaf-read { border: 1px dashed var(--line); border-radius: 12px; padding: .8rem 1rem; display: grid; gap: .45rem; align-content: start; }
+    .leaf-read .poem-text { font-family: var(--poem); font-size: 1.05rem; line-height: 1.7; white-space: pre-line; }
+    @media (max-width: 900px) { .leaf-demo { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 560px) { .relics { grid-template-columns: minmax(0, 1fr); } .leaf { padding: 1rem 2.2rem; } }
+    @media (max-width: 900px) { .tool-grid { grid-template-columns: 1fr; } }
+    .tool-head { display: flex; gap: .7rem; align-items: flex-start; margin-bottom: .6rem; }
+    .tool-head .ti { width: 2.3rem; height: 2.3rem; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; flex: none; }
+    .tool-head h2 { margin: 0; font-size: 1.12rem; }
+    .tool-head p { margin: .1rem 0 0; color: var(--muted); font-size: .86rem; }
+    .tool textarea.poem-in { min-height: 8.5rem; font-size: 1.08rem; }
+    .tool .out { margin-top: .6rem; background: var(--manuscript); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .9rem; font-family: var(--poem);
+      font-size: 1.05rem; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 3.2rem; max-height: 16rem; overflow: auto; }
+    .tool .out:empty::before { content: attr(data-empty); color: var(--faint); font-family: var(--ui); font-size: .86rem; }
+    .tool .meta { font-size: .8rem; color: var(--muted); margin-top: .35rem; }
+
+
+    /* ── toast ── */
+    .sk-loader { display: grid; place-items: center; padding: .4rem 0 .2rem; }
+    .sk-seers { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem; }
+    .stepper .n .ic { width: .95rem; height: .95rem; }
+    .in-side h2 { display: flex; align-items: center; gap: .45rem; }
+    .in-side h2 .ic { color: var(--accent); margin: 0; }
+    .side-links .btn { justify-content: flex-start; }
+    .lib-meta span { display: inline-flex; align-items: center; gap: .25rem; }
+    .lib-meta .ic { width: .85rem; height: .85rem; }
+    .empty-note .ic.xl { color: var(--faint); margin-bottom: .4rem; }
+    .sample .go { display: inline-flex; align-items: center; gap: .3rem; }
+    .seg button { display: inline-flex; align-items: center; gap: .3rem; }
+    .seg .ic { width: .9rem; height: .9rem; }
+    .tool-head .ti .ic { width: 1.25rem; height: 1.25rem; }
+    .callout.big .glyph .ic { width: 2.4rem; height: 2.4rem; stroke-width: 1.8; }
+    .switch .ic { color: var(--muted); }
+    .dropzone .big .ic { color: var(--accent); }
+    .stepnav button { display: inline-flex; align-items: center; }
+    #toast { position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%) translateY(1rem); opacity: 0; pointer-events: none; z-index: 50;
+      background: var(--ink); color: var(--bg); border-radius: 12px; padding: .55rem 1rem; font-size: .88rem; font-weight: 600; transition: opacity .2s, transform .2s; box-shadow: var(--shadow); }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #toast.err { background: var(--bad); color: #fff; }
 
     /* ───────── results ───────── */
     .empty { margin: 12vh auto 0; max-width: 28rem; text-align: center; color: var(--muted); }
@@ -231,7 +264,7 @@
     .c-maa .s-name { color: var(--maa); } .c-vila .s-name { color: var(--vila); } .c-kaai .s-name { color: var(--kaai); }
     .c-kani .s-name { color: var(--kani); } .c-eetru .s-name { color: var(--eetru); }
     .s-clock { font-size: .72rem; color: var(--muted); }
-    .s-text { font-size: 1.45rem; font-weight: 600; line-height: 1.3; margin: .05rem 0 .3rem; overflow-wrap: break-word; }
+    .s-text { font-size: 1.45rem; font-weight: 600; line-height: 1.3; margin: .05rem 0 .3rem; overflow-wrap: normal; word-break: keep-all; }
     .asais { display: flex; gap: .25rem; flex-wrap: wrap; }
     .asai { border-radius: 8px; padding: .1rem .4rem .15rem; font-size: .9rem; line-height: 1.25; text-align: center; }
     .asai i { display: block; font-style: normal; font-size: .62rem; font-weight: 700; opacity: .9; white-space: nowrap; }
@@ -354,58 +387,219 @@
     .check-sec { border-top: 1px solid var(--line); padding-top: .8rem; margin-top: .8rem; }
     .check-sec:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
     .check-sec > h4 { margin: 0 0 .4rem; font-size: .85rem; color: var(--muted); }
+    /* poem text everywhere in the results */
+    .s-text, .poem-text, .recon-line, .recon-src, .notation, .mcell b, .asai, .sec-btn span, .chip-btn, table.t td:nth-child(2) { font-family: var(--poem); }
+    .stepnav { top: var(--bar); }
+    .step { scroll-margin-top: calc(var(--bar) + 3.2rem); }
+    .verdict, .card.step { box-shadow: var(--shadow); }
+    .step-head h3 { font-size: 1.15rem; }
+    .learn { background: var(--manuscript); }
+    .learn ul { line-height: 1.6; }
+    /* Grids and flex stacks never grow past the screen. */
+    .verdict, .recon, .compare { grid-template-columns: minmax(0, 1fr); }
+    .stack > *, .verdict > *, .check-grid > * { min-width: 0; }
+    .s-text { overflow-wrap: normal; word-break: keep-all; }
+    /* A seer card is at least as wide as its word; long seers never spill out. */
+    .seer { min-width: min-content; max-width: none; }
+    /* Continuous text has no spaces to break at: let it break between letters. */
+    .sample .pv, .lib-pv, .recon-src, .poem-text, .check-col .poem-text { overflow-wrap: anywhere; }
+    .sample, .lib-item, .sample-grid > *, .samples, .sample-group { min-width: 0; }
+    /* ── tablet ── */
+    @media (max-width: 960px) and (min-width: 641px) {
+      .in-side { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 1024px) {
+      .shell { padding-top: 1.1rem; }
+    }
+    /* ── phone ── */
+    @media (max-width: 720px) {
+      :root { --bar: 3.3rem; }
+      .shell { padding: .9rem .8rem 2rem; }
+      .card { padding: .85rem .9rem; border-radius: 14px; }
+      .stepper { flex-wrap: nowrap; gap: .2rem; margin-bottom: .9rem; justify-content: space-between; }
+      .stepper li { flex: 1 1 auto; min-width: 0; }
+      .stepper li:first-child { flex: 0 0 auto; }
+      .stepper li + li::before { flex: 1; width: auto; min-width: .6rem; }
+      .stepper button { font-size: .85rem; gap: .35rem; padding: .2rem; }
+      .stepper .n { width: 1.6rem; height: 1.6rem; }
+      .in-card { padding: 1rem .95rem; }
+      .in-head h1 { font-size: 1.35rem; }
+      .in-head p { font-size: .92rem; margin-bottom: .8rem; }
+      .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+      .tabs { overflow: visible; }
+      .tabs button { font-size: .84rem; padding: .5rem .3rem; gap: .3rem; min-width: 0; }
+      .tabs button .ic { width: 1rem; height: 1rem; }
+      textarea.poem-in { min-height: 12rem; font-size: 1.1rem; padding: .75rem .8rem; }
+      .in-actions { position: sticky; bottom: calc(var(--tabbar) + .4rem); background: var(--panel); margin: 1rem -.95rem -1rem; padding: .75rem .95rem;
+        border-radius: 0 0 14px 14px; z-index: 5; }
+      .in-actions .btn.lg { flex: 1; justify-content: center; }
+      .in-actions kbd { display: none; }
+      .editor-foot { font-size: .78rem; }
+      .sample-grid { grid-template-columns: 1fr; }
+      .lib-item { grid-template-columns: 1fr; }
+      .lib-actions { justify-content: flex-start; order: 3; }
+      .lib-pv { order: 2; }
+      .dropzone { min-height: 11rem; }
+      .result-bar { gap: .5rem; position: sticky; top: var(--bar); z-index: 4; background: var(--bg); margin: -.9rem -.8rem .8rem; padding: .55rem .8rem;
+        border-bottom: 1px solid var(--line); flex-wrap: nowrap; }
+      .result-bar .bl { display: none; }
+      .result-bar .btn { padding: .5rem .6rem; }
+      .rb-title { min-width: 0; }
+      .rb-title b { font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .rb-title small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .74rem; }
+      .stepnav { top: calc(var(--bar) + 3.75rem); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -.8rem; padding: .45rem .8rem; }
+      .stepnav::-webkit-scrollbar { display: none; }
+      .stepnav button { flex: none; }
+      .step { scroll-margin-top: calc(var(--bar) + 7.2rem); }
+      .v-title { font-size: 1.25rem; }
+      .stat { min-width: 3.6rem; padding: .25rem .5rem; }
+      .stat b { font-size: 1rem; }
+      .seers { gap: .4rem; }
+      .seer { flex: 1 1 calc(50% - .4rem); min-width: min-content; max-width: none; padding: .3rem .5rem .45rem; }
+      .s-text { font-size: 1.15rem; }
+      .asai { font-size: .82rem; padding: .1rem .3rem; }
+      .compact .seer { flex: 0 1 auto; }
+      .notation, .recon-line { font-size: 1.05rem; }
+      .recon-line { font-size: 1.2rem; }
+      table.t { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .cmp summary { grid-template-columns: 6rem 1fr auto; gap: .4rem; font-size: .8rem; }
+      .sec-grid { grid-template-columns: 1fr 1fr; max-height: 14rem; }
+      .outline-head { flex-direction: column; align-items: stretch; }
+      .pager { justify-content: space-between; }
+      .copyrow .btn { flex: 1 1 auto; justify-content: center; }
+      .mcells { gap: .4rem .6rem; }
+      .page-head h1 { font-size: 1.4rem; }
+      .page-head .btn { width: 100%; justify-content: center; }
+      .callout.big { grid-template-columns: 1fr; padding: .9rem 1rem; }
+      .callout.big .glyph { grid-row: auto; }
+      .tool-row { gap: .4rem; }
+      .tool textarea.poem-in { min-height: 7rem; }
+      .check-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 380px) {
+      .sec-grid { grid-template-columns: 1fr; }
+      .stepper button { font-size: .78rem; }
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <aside class="composer">
-      <div class="brand">
-        <div class="mark" aria-hidden="true">யா</div>
-        <div class="brand-text">
-          <h1>யாப்பு அளவி</h1>
-          <p class="lede">பாடலை எழுதுங்கள். அசை, சீர், தளை, அடி, தொடை தானே அமையும். அகராதி இல்லை; ஒலிப்பு விதிகள் மட்டும்.</p>
-        </div>
-        <div class="head-btns">
-          <a class="icon-btn" href="/ilakkanam">இலக்கணம்</a>
-          <button class="icon-btn" id="theme" type="button" aria-pressed="false">இருள்</button>
-        </div>
-      </div>
-
-      <section>
-        <label class="field-label" for="source">பாடல் <span>சொற்களுக்கு இடைவெளி · அடிக்கு ஒரு வரி · பகுதிக்குப் பகுதி வெற்று வரி</span></label>
-        <textarea id="source" spellcheck="false" autocomplete="off" placeholder="கற்க கசடறக் கற்பவை கற்றபின்&#10;நிற்க அதற்குத் தக&#10;&#10;நீண்ட பாடலை இங்கே ஒட்டலாம் அல்லது .txt கோப்பை இழுத்து விடலாம்."></textarea>
-        <div class="editor-foot">
-          <label class="switch"><input type="checkbox" id="gaps" checked/> இடைவெளி, புது வரியைப் பயன்படுத்து</label>
-          <span id="count"></span>
-        </div>
-      </section>
-
-      <div class="actions">
-        <button class="btn primary" id="parse" type="button">அளவிடு <kbd>⌘↵</kbd></button>
-        <button class="btn" id="upload" type="button" title="நீண்ட பாடலை .txt கோப்பிலிருந்து ஏற்று">கோப்பு</button>
-        <input type="file" id="file" accept=".txt,text/plain" hidden/>
-        <button class="btn" id="clear" type="button">அழி</button>
-        <button class="btn" id="share" type="button" title="இந்தப் பாடலுக்கான இணைப்பை நகலெடு">இணைப்பு</button>
-      </div>
-      <div id="status" class="status" role="status"></div>
-
-      <h2 class="side-h">எடுத்துக்காட்டுகள்</h2>
-      <div class="side-panel">
-        <div id="samples"></div>
-      </div>
-      <footer class="foot">சொல் எல்லை = இடைவெளி · அசை சொல்லைத் தாண்டாது · <a href="/ilakkanam" style="color:inherit">இலக்கண விளக்கம்</a></footer>
-    </aside>
-
-    <main class="canvas">
-      <section id="result" aria-live="polite">
-        <div class="empty">
-          <div class="wm" aria-hidden="true">அ</div>
-          <strong>இன்னும் அளவீடு இல்லை</strong>
-          <div>இடப்பக்கம் பாடலை எழுதுங்கள் அல்லது ஓர் எடுத்துக்காட்டைத் தொடுங்கள்.</div>
-        </div>
-      </section>
-    </main>
+  <div id="boot" aria-hidden="true">
+    <div class="zh-loader">
+      <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="54"/><circle class="arc" cx="60" cy="60" r="54"/><text class="ink" x="60" y="62">ழ்</text><text class="pen" x="60" y="62">ழ்</text></svg>
+      <span class="name">யாப்பு அளவி</span>
+    </div>
   </div>
+  <header class="appbar">
+    <a class="brand" href="#" data-home><span class="mark" aria-hidden="true">யா</span><span><b>யாப்பு அளவி</b><small>தமிழ்ப் பாவின் ஒலிப்புப் பகுப்பாய்வு</small></span></a>
+    <nav class="nav" aria-label="முதன்மை">
+      <a href="#" data-route="analyse"><svg class="ic" aria-hidden="true"><use href="#i-scan-text"/></svg>அளவீடு</a>
+      <a href="#tools" data-route="tools"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>கருவிகள்</a>
+      <a href="/ilakkanam"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>இலக்கணம்</a>
+      <button class="theme" id="theme" type="button" aria-pressed="false">இருள்</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <!-- ───────── analyse: பாடல் → அளவிடு → முடிவு ───────── -->
+    <section id="view-analyse">
+      <ol class="stepper" id="stepper" aria-label="படிநிலை">
+        <li data-stage="input"><button type="button" data-go="input"><span class="n"><svg class="ic" aria-hidden="true"><use href="#i-pen-line"/></svg></span>பாடல்</button></li>
+        <li data-stage="run"><button type="button" disabled><span class="n"><svg class="ic" aria-hidden="true"><use href="#i-scan-search"/></svg></span>அளவிடு</button></li>
+        <li data-stage="result"><button type="button" data-go="result"><span class="n"><svg class="ic" aria-hidden="true"><use href="#i-circle-check"/></svg></span>முடிவு</button></li>
+      </ol>
+
+      <div id="stage-input" class="in-grid">
+        <section class="card in-card" id="in-card">
+          <div class="in-head">
+            <h1>பாடலைத் தாருங்கள்</h1>
+            <p>ஒட்டுங்கள் அல்லது எழுதுங்கள், .txt கோப்பாக ஏற்றுங்கள், அல்லது ஓர் எடுத்துக்காட்டைத் தேர்ந்தெடுங்கள்.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="உள்ளீடு">
+            <button role="tab" type="button" data-tab="paste"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-paste"/></svg>ஒட்டு / எழுது</button>
+            <button role="tab" type="button" data-tab="file"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>கோப்பு</button>
+            <button role="tab" type="button" data-tab="examples"><svg class="ic" aria-hidden="true"><use href="#i-library"/></svg>எடுத்துக்காட்டுகள்</button>
+            <button role="tab" type="button" data-tab="saved"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>சேமித்தவை <span class="count" id="saved-count"></span></button>
+          </div>
+
+          <div role="tabpanel" data-panel="paste">
+            <input class="field" id="title" type="text" maxlength="80" placeholder="தலைப்பு (விருப்பம்) — எ.கா. திருக்குறள் 391" autocomplete="off"/>
+            <textarea id="source" class="poem-in" spellcheck="false" autocomplete="off" aria-label="பாடல்"
+              placeholder="கற்க கசடறக் கற்பவை கற்றபின்&#10;நிற்க அதற்குத் தக&#10;&#10;சொற்களுக்கு இடையே இடைவெளி, ஓர் அடிக்கு ஒரு வரி, பாடலுக்குப் பாடல் ஒரு வெற்று வரி."></textarea>
+            <div class="editor-foot">
+              <label class="switch" title="அணைத்தால், இடைவெளியையும் வரியையும் புறக்கணித்து இலக்கணமே சீரைப் பிரிக்கும்"><input type="checkbox" id="gaps" checked/> <svg class="ic" aria-hidden="true"><use href="#i-space"/></svg>என் இடைவெளியையும் வரிப் பிரிவையும் பின்பற்று</label>
+              <span id="count"></span>
+            </div>
+          </div>
+
+          <div role="tabpanel" data-panel="file" hidden>
+            <label class="dropzone" id="dropzone">
+              <input type="file" id="file" accept=".txt,text/plain" multiple hidden/>
+              <span class="big"><svg class="ic xl" aria-hidden="true"><use href="#i-file-up"/></svg></span>
+              <b>.txt கோப்புகளை இங்கே இழுத்து விடுங்கள்</b>
+              <span>அல்லது இங்கே தொட்டுத் தேர்ந்தெடுங்கள். ஒவ்வொரு கோப்பும் சேமித்தவையில் சேரும்; முதல் கோப்பு அளவிடத் திறக்கும். நீண்ட நூலில் பாடலுக்குப் பாடல் ஒரு வெற்று வரி இருந்தால், ஒவ்வொன்றும் தனிப் பகுதியாக அளக்கப்படும்.</span>
+            </label>
+          </div>
+
+          <div role="tabpanel" data-panel="examples" hidden>
+            <div class="samples" id="samples"></div>
+          </div>
+
+          <div role="tabpanel" data-panel="saved" hidden>
+            <div id="library"></div>
+          </div>
+
+          <div class="in-actions" id="in-actions">
+            <button class="btn primary lg" id="analyse" type="button"><svg class="ic" aria-hidden="true"><use href="#i-scan-search"/></svg>அளவிடு <kbd>⌘↵</kbd></button>
+            <button class="btn ghost" id="clear" type="button"><svg class="ic" aria-hidden="true"><use href="#i-eraser"/></svg>அழி</button>
+            <span id="status" class="status" role="status"></span>
+          </div>
+        </section>
+
+        <aside class="in-side">
+          <section class="card">
+            <h2><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>அளவி என்ன செய்கிறது?</h2>
+            <ol class="pipeline">
+              <li><div><b>எழுத்து</b> <span>— குறில், நெடில், ஒற்று; மாத்திரை</span></div></li>
+              <li><div><b>அசை</b> <span>— நேர், நிரை</span></div></li>
+              <li><div><b>சீர்</b> <span>— மா, விளம், காய், கனி</span></div></li>
+              <li><div><b>தளை</b> <span>— சீருக்குச் சீர் இணைப்பு</span></div></li>
+              <li><div><b>அடி</b> <span>— வரிக்குச் சீர் எண்ணிக்கை</span></div></li>
+              <li><div><b>தொடை</b> <span>— மோனை, எதுகை, இயைபு</span></div></li>
+              <li><div><b>பா</b> <span>— வெண்பா, ஆசிரியப்பா, கலிப்பா, வஞ்சிப்பா, பாவினம்</span></div></li>
+            </ol>
+            <div class="side-links">
+              <a class="btn sm" href="/ilakkanam"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>இலக்கண விளக்கம்</a>
+              <a class="btn sm" href="#tools"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>இடைவெளி நீக்கல் / மீட்பு</a>
+            </div>
+          </section>
+          <section class="card">
+            <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>எழுதும் முறை</h2>
+            <ul class="fmt">
+              <li>சொற்களுக்கு இடையே ஓர் இடைவெளி.</li>
+              <li>ஓர் அடிக்கு ஒரு வரி.</li>
+              <li>பாடலுக்குப் பாடல் ஒரு வெற்று வரி; நீண்ட நூல் பகுதி பகுதியாக அளக்கப்படும்.</li>
+              <li>அகராதி இல்லை: ஒலிப்பு விதிகள் மட்டுமே.</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <div id="stage-result" hidden>
+        <div class="result-bar">
+          <button class="btn" id="back" type="button"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="bl">திருத்து</span></button>
+          <div class="rb-title"><b id="r-title"></b><small id="r-meta"></small></div>
+          <button class="btn sm" id="share" type="button" title="இந்தப் பாடலைத் திறக்கும் இணைப்பை நகலெடு"><svg class="ic" aria-hidden="true"><use href="#i-share-2"/></svg><span class="bl">இணைப்பை நகலெடு</span></button>
+          <button class="btn sm" id="new" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="bl">புதிய பாடல்</span></button>
+        </div>
+        <section id="result" aria-live="polite"></section>
+      </div>
+    </section>
+
+    <!-- ───────── tools ───────── -->
+    <section id="view-tools" hidden></section>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/ui.js"></script>
 
   <script>
   "use strict";
@@ -414,7 +608,7 @@
   function h(tag, props, ...kids) {
     const node = document.createElement(tag);
     for (const [k, v] of Object.entries(props || {})) {
-      if (v == null || v === false) continue;
+      if (v == null || v === false || k === "ic" || k === "icAfter") continue;
       if (k === "class") node.className = v;
       else if (k === "text") node.textContent = v;
       else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
@@ -425,6 +619,8 @@
       if (kid == null || kid === false) continue;
       node.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
     }
+    if (props?.ic) node.prepend(icon(props.ic));
+    if (props?.icAfter) node.append(icon(props.icAfter));
     return node;
   }
   function fmtClock(x) {
@@ -457,6 +653,21 @@
     { title: "ஆசிரியப்பா", items: [
       { label: "குறுந்தொகை 40", text: KURUNTOKAI, note: "செம்புலப் பெயல்நீரார். நேரொன்றாசிரியத்தளை, நிரையொன்றாசிரியத்தளை; அடிக்கு 3–4 சீர்." },
     ]},
+    { title: "சங்க இலக்கியம்", items: [
+      { label: "புறநானூறு 192 · யாதும் ஊரே", text: "யாதும் ஊரே யாவரும் கேளிர்\nதீதும் நன்றும் பிறர்தர வாரா\nநோதலும் தணிதலும் அவற்றோ ரன்ன\nசாதலும் புதுவது அன்றே வாழ்தல்\nஇனிதென மகிழ்ந்தன்றும் இலமே முனிவின்\nஇன்னா தென்றலும் இலமே மின்னொடு\nவானம் தண்துளி தலைஇ யானாது\nகல்பொருது இரங்கும் மல்லல் பேர்யாற்று\nநீர்வழிப் படூஉம் புணைபோல் ஆருயிர்\nமுறைவழிப் படூஉம் என்பது திறவோர்\nகாட்சியின் தெளிந்தனம் ஆகலின் மாட்சியின்\nபெரியோரை வியத்தலும் இலமே\nசிறியோரை இகழ்தல் அதனினும் இலமே", note: "கணியன் பூங்குன்றனார். 13 அடி ஆசிரியப்பா; ஈற்றயலடி மூன்று சீர் (நேரிசை ஆசிரியப்பா). காய்ச்சீரும் கலித்தளையும் பிற தளையாகக் கலந்து வருகின்றன." },
+      { label: "குறுந்தொகை 2 · கொங்குதேர் வாழ்க்கை", text: "கொங்குதேர் வாழ்க்கை அஞ்சிறைத் தும்பி\nகாமம் செப்பாது கண்டது மொழிமோ\nபயிலியது கெழீஇய நட்பின் மயிலியல்\nசெறியெயிற்று அரிவை கூந்தலின்\nநறியவும் உளவோ நீயறியும் பூவே", note: "இறையனார். ஐந்தடி ஆசிரியப்பா; நான்காம் அடி மூன்று சீர் — ஈற்றயலடி முச்சீராக வரும் நேரிசை அமைப்பு." },
+    ]},
+    { title: "காப்பியங்கள்", items: [
+      { label: "சிலப்பதிகாரம் · மங்கல வாழ்த்து", text: "திங்களைப் போற்றுதும் திங்களைப் போற்றுதும்\nகொங்கலர்தார்ச் சென்னி குளிர்வெண் குடைபோன்றிவ்\nஅங்கண் உலகளித்த லான்\n\nஞாயிறு போற்றுதும் ஞாயிறு போற்றுதும்\nகாவிரி நாடன் திகிரிபோல் பொற்கோட்டு\nமேரு வலந்திரித லான்\n\nமாமழை போற்றுதும் மாமழை போற்றுதும்\nநாமநீர் வேலி உலகிற்கு அவனளிபோல்\nமேனின்று தான்சுரத்த லான்", note: "இளங்கோவடிகள். திங்கள், ஞாயிறு, மாமழை — மூன்று பகுதியும் தனித்தனியே மூன்றடி வெண்பா அமைப்பில் (சிந்தியல் வெண்பா) அளவிடப்படுகின்றன; வெற்று வரியால் பிரிந்த பகுதிகளாக ஏற்றப்படும்." },
+      { label: "கம்பராமாயணம் · கடவுள் வாழ்த்து", text: "உலகம் யாவையும் தாமுள வாக்கலும்\nநிலைபெ றுத்தலும் நீக்கலும் நீங்கலா\nஅலகி லாவிளை யாட்டுடை யாரவர்\nதலைவர் அன்னவர்க் கேசரண் நாங்களே", note: "கம்பர். மரபில் இது கலிவிருத்தம் (நான்கு அடி, அடிக்கு நான்கு சீர்). இந்த அளவி நான்கு பாவுக்குள் அளப்பதால் அகவல் சாயலில் ஆசிரியப்பாவாகக் காட்டும். சீர் பிரிப்பு மரபுப் பதிப்பின்படி." },
+      { label: "பெரியபுராணம் · உலகெலாம்", text: "உலகெ லாமுணர்ந் தோதற் கரியவன்\nநிலவு லாவிய நீர்மலி வேணியன்\nஅலகில் சோதியன் அம்பலத் தாடுவான்\nமலர்சி லம்படி வாழ்த்தி வணங்குவாம்", note: "சேக்கிழார். இதுவும் நான்கு சீர் நான்கடி விருத்தம்; அளவி ஆசிரியப்பாவாகக் காட்டும். ‘உலகெ லாமுணர்ந் தோதற் கரியவன்’ — சொல் பிரிப்பு அன்று, சீர் பிரிப்பு." },
+    ]},
+    { title: "பக்தி இலக்கியம்", items: [
+      { label: "திருப்புகழ் · முத்தைத்தரு", text: "முத்தைத்தரு பத்தித் திருநகை\nஅத்திக்கிறை சத்திச் சரவண\nமுத்திக்கொரு வித்துக் குருபர எனவோதும்\nமுக்கட்பர மற்குச் சுருதியின்\nமுற்பட்டது கற்பித் திருவரும்\nமுப்பத்துமு வர்க்கத் தமரரும் அடிபேண", note: "அருணகிரிநாதர். இது சந்தப் பாடல் — ‘தத்தத்தன’ என்ற சந்தக் குழிப்பே இதன் யாப்பு; நான்கு பாவின் தளை விதிக்கு அப்பாற்பட்டது. அளவி காட்டும் பா ஓர் அண்மை மட்டுமே; அசை, சீர் பிரிவைப் பார்க்கப் பயன்படும்." },
+    ]},
+    { title: "நீதி நூல்கள்", items: [
+      { label: "மூதுரை 1 · நன்றி ஒருவற்கு", text: "நன்றி ஒருவற்குச் செய்தக்கால் அந்நன்றி\nஎன்று தருங்கொல் எனவேண்டா நின்று\nதளரா வளர்தெங்கு தாளுண்ட நீரைத்\nதலையாலே தான்தருத லால்", note: "ஔவையார். நான்கடி நேரிசை வெண்பா; இரண்டாம் அடியின் தனிச்சீர் ‘நின்று’. ஈறு ‘லால்’ — நாள்." },
+    ]},
     { title: "பாவினம்", items: [
       { label: "கம்பராமாயணம் · அறுசீர் விருத்தம்", text: "தோள்கண்டார் தோளே கண்டார் தொடுகழல் கமலம் அன்ன\nதாள்கண்டார் தாளே கண்டார் தடக்கை கண்டாரும் அஃதே\nவாள்கண்ட கண்ணார் யாரே வடிவினை முடியக் கண்டார்\nஊழ்கண்ட சமயத் தன்னான் உருவுகண் டாரை ஒத்தார்",
         note: "நான்கு அடி, ஒவ்வொன்றும் ஆறு சீர்: அறுசீர்க் கழிநெடிலடி ஆசிரிய விருத்தம்." },
@@ -473,32 +684,154 @@
     ]},
   ];
 
-  /* ───────── state ───────── */
+  /* ───────── storage ───────── */
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
+  // The library and the draft live only as long as this browser tab.
+  const sess = {
+    get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { sessionStorage.setItem(k, v); return true; } catch { return false; } },
+  };
   const MAX_SECTIONS = 120;
   const state = {
-    view: store.get("yaappu-view") || "cards", mode: store.get("yaappu-mode") || "analysis",
-    seq: 0, last: [], verses: [], sec: 0, checkMeter: "auto", checkAll: false, check: null,
+    view: store.get("yaappu-view") || "cards",
+    route: "analyse", stage: "input", tab: sess.get("yaappu-tab") || "paste",
+    seq: 0, last: [], verses: [], sec: 0,
+    current: null,   // { id, title, text, source } of the poem on screen
+    editing: null,   // library id the editor was opened from
   };
   const src = $("#source");
+  const titleIn = $("#title");
 
+  let toastTimer = null;
+  function toast(msg, err) {
+    const t = $("#toast");
+    t.textContent = msg; t.classList.toggle("err", !!err); t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+  function setStatus(msg, err) {
+    const s = $("#status"); s.textContent = msg || ""; s.classList.toggle("err", !!err);
+    if (msg && state.stage !== "input") toast(msg, err);
+  }
+
+  /* ───────── session library ───────── */
+  const LIB = "yaappu-library";
+  const SOURCE = { paste: "ஒட்டியது", file: "கோப்பு", link: "இணைப்பு", tool: "கருவி" };
+  const SOURCE_IC = { paste: "clipboard", file: "file-text", link: "link", tool: "wrench" };
+  function libAll() { try { return JSON.parse(sess.get(LIB) || "[]"); } catch { return []; } }
+  function libPut(list) { if (!sess.set(LIB, JSON.stringify(list))) toast("சேமிக்க இடமில்லை: சில பாடல்களை நீக்குங்கள்", true); renderLibrary(); }
+  function deriveTitle(text) {
+    const words = text.trim().split("\n")[0].trim().split(/\s+/);
+    const t = words.slice(0, 3).join(" ");
+    return (t.length > 40 ? t.slice(0, 40) + "…" : t) || "தலைப்பில்லை";
+  }
+  function libSave({ id, title, text, source }) {
+    text = text.trim();
+    if (!text) return null;
+    const list = libAll();
+    let e = (id && list.find(x => x.id === id)) || list.find(x => x.text === text);
+    if (e) {
+      list.splice(list.indexOf(e), 1);
+      Object.assign(e, { text, title: title || e.title, savedAt: Date.now() });
+    } else {
+      e = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: title || deriveTitle(text), text, source, savedAt: Date.now(), summary: "" };
+    }
+    list.unshift(e);
+    libPut(list.slice(0, 60));
+    return e.id;
+  }
+  function libPatch(id, patch) {
+    const list = libAll(); const e = list.find(x => x.id === id);
+    if (e) { Object.assign(e, patch); libPut(list); }
+  }
+  function libRemove(id) {
+    libPut(libAll().filter(x => x.id !== id));
+    if (state.editing === id) state.editing = null;
+  }
+  function libSummary(out) {
+    if (out.length === 1) return shortVerdict(out[0]);
+    const ok = out.filter(r => ["fits", "inam"].includes(statusOf(r))).length;
+    return `${out.length} பகுதி · ${ok} பொருந்துவன`;
+  }
+  function clockText(ms) { const d = new Date(ms); return d.toLocaleTimeString("ta-IN", { hour: "2-digit", minute: "2-digit" }); }
+  function renderLibrary() {
+    const list = libAll();
+    $("#saved-count").textContent = list.length || "";
+    const root = $("#library");
+    if (!list.length) {
+      root.replaceChildren(h("div", { class: "empty-note" }, icon("history", "xl"), h("b", { text: "இன்னும் எதுவும் சேமிக்கப்படவில்லை" }),
+        "நீங்கள் ஒட்டி அளவிடும் பாடல்களும் ஏற்றும் கோப்புகளும் தாமாக இங்கே சேரும்."));
+      return;
+    }
+    root.replaceChildren(
+      h("p", { class: "lib-note" }, h("span", { text: "இந்தத் தாவல் திறந்திருக்கும் வரை மட்டுமே நினைவில் இருக்கும். தாவலை மூடினால் அழிந்துவிடும்; எதுவும் சேவையகத்தில் சேமிக்கப்படுவதில்லை." }),
+        h("button", { class: "btn sm ghost", type: "button", ic: "trash-2", text: "எல்லாம் நீக்கு", onclick: () => { if (confirm("சேமித்த எல்லாப் பாடல்களையும் நீக்கவா?")) { libPut([]); state.editing = null; } } })),
+      h("div", { class: "lib-list" }, list.map(e => {
+        const lines = e.text.split("\n").filter(Boolean);
+        const parts = verses(e.text).length;
+        return h("article", { class: "lib-item" + (state.current?.id === e.id ? " current" : "") },
+          h("div", {}, h("h3", { text: e.title }),
+            h("div", { class: "lib-meta" }, h("span", { class: "tag", ic: SOURCE_IC[e.source] || "file-text", text: SOURCE[e.source] || e.source }), h("span", { ic: "clock", text: clockText(e.savedAt) }),
+              h("span", { text: (parts > 1 ? parts + " பகுதி · " : "") + lines.length + " வரி" }), e.summary ? h("span", { class: "sum", text: e.summary }) : null)),
+          h("div", { class: "lib-actions" },
+            h("button", { class: "btn sm primary", type: "button", ic: "play", text: "அளவிடு", onclick: () => { openInEditor(e); analyse(e.text, { id: e.id, title: e.title, source: e.source }); } }),
+            h("button", { class: "btn sm", type: "button", ic: "pencil", text: "திருத்து", onclick: () => { openInEditor(e); setTab("paste"); src.focus(); } }),
+            h("button", { class: "btn sm ghost", type: "button", ic: "trash-2", text: "நீக்கு", "aria-label": e.title + " — நீக்கு", onclick: () => libRemove(e.id) })),
+          h("div", { class: "lib-pv", text: lines.slice(0, 2).join("\n") + (lines.length > 2 ? " …" : "") }));
+      })));
+  }
+  function openInEditor(e) {
+    src.value = e.text; titleIn.value = e.title; state.editing = e.id;
+    saveDraft(); updateCount();
+  }
+
+  /* ───────── input stage ───────── */
+  function setTab(t) {
+    state.tab = t; sess.set("yaappu-tab", t);
+    document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+    document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== t);
+    $("#in-actions").hidden = t !== "paste";
+  }
   function buildSamples() {
     const root = $("#samples");
     for (const group of SAMPLES) {
-      const box = h("div", { class: "sample-group" }, h("h2", { text: group.title }));
-      for (const item of group.items) {
-        box.append(h("button", { class: "sample", type: "button", "aria-pressed": "false", dataset: { text: item.text },
-          onclick: () => { src.value = item.text; state.sec = 0; src.focus(); run(true); } },
-          h("b", { text: item.label }), h("span", { class: "pv", text: item.text.split("\n")[0] }), h("small", { text: item.note })));
-      }
-      root.append(box);
+      root.append(h("div", { class: "sample-group" }, h("h2", { text: group.title }),
+        h("div", { class: "sample-grid" }, group.items.map(item =>
+          h("button", { class: "sample", type: "button", onclick: () => {
+              src.value = item.text; titleIn.value = item.label; state.editing = null; saveDraft(); updateCount();
+              analyse(item.text, { title: item.label, source: "example" });
+            } },
+            h("b", { text: item.label }), h("span", { class: "pv", text: item.text.split("\n").slice(0, 2).join("\n") }), h("small", { text: item.note }),
+            h("span", { class: "go", icAfter: "arrow-right", text: "அளவிடு" }))))));
     }
   }
-  function markSamples() {
-    document.querySelectorAll(".sample").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.text === src.value.trim())));
+  function updateCount() {
+    const text = src.value;
+    const n = (text.match(/[஀-௿]/g) || []).length;
+    const parts = verses(text).length;
+    const lines = text.split("\n").filter(l => l.trim()).length;
+    $("#count").textContent = n ? (parts > 1 ? parts + " பகுதி · " : "") + lines + " வரி · " + n + " எழுத்துக்குறி" : "";
+  }
+  function saveDraft() { sess.set("yaappu-draft", JSON.stringify({ text: src.value, title: titleIn.value, editing: state.editing })); }
+  async function loadFiles(files) {
+    files = [...files].filter(Boolean);
+    if (!files.length) return;
+    let first = null, n = 0;
+    for (const f of files) {
+      if (f.size > 2_000_000) { toast(`${f.name}: கோப்பு மிகப் பெரியது (2 MB வரை)`, true); continue; }
+      const text = (await f.text()).replace(/\r\n?/g, "\n").trim();
+      if (!text) continue;
+      const title = f.name.replace(/\.txt$/i, "");
+      const id = libSave({ title, text, source: "file" });
+      n++;
+      if (!first) first = { id, title, text };
+    }
+    if (!first) { toast("கோப்பில் உரை இல்லை", true); return; }
+    openInEditor(first);
+    if (n > 1) { setTab("saved"); toast(`${n} கோப்புகள் சேமித்தவையில் சேர்ந்தன`); }
+    else { setTab("paste"); setStatus(`“${first.title}” ஏற்றப்பட்டது. அளவிடு அழுத்துங்கள்.`); }
   }
 
   /* ───────── api ───────── */
@@ -520,72 +853,90 @@
     }));
     return out;
   }
-  let ctl = null, timer = null;
-  async function run(immediate) {
-    clearTimeout(timer);
-    const go = async () => {
-      const text = src.value;
-      updateCount(text);
-      persist(text);
-      markSamples();
-      const vs = verses(text);
-      if (!vs.length) { renderEmpty(); setStatus(""); return; }
-      if (ctl) ctl.abort();
-      ctl = new AbortController();
-      const my = ++state.seq;
-      setStatus(vs.length > 1 ? `${vs.length} பகுதிகளை அளவிடுகிறது…` : "அளவிடுகிறது…");
-      try {
-        const ignore = !$("#gaps").checked;
-        const signal = ctl.signal;
-        const out = await pool(vs, 6, v => parseOne(v, ignore, signal));
-        if (my !== state.seq) return;
-        state.verses = vs;
-        state.last = out;
-        state.sec = Math.min(state.sec, out.length - 1);
-        state.check = null;
-        renderAll();
-        setStatus("");
-      } catch (e) {
-        if (e.name === "AbortError") return;
-        setStatus("அளவிட முடியவில்லை: " + e.message, true);
-      }
-    };
-    if (immediate) go(); else timer = setTimeout(go, 280);
-  }
-  function setStatus(msg, err) { const s = $("#status"); s.textContent = msg; s.classList.toggle("err", !!err); }
-  function updateCount(text) {
-    const n = (text.match(/[஀-௿]/g) || []).length;
-    const parts = verses(text).length;
-    $("#count").textContent = n ? (parts > 1 ? parts + " பகுதி · " : "") + n + " எழுத்துக்குறி" : "";
-  }
-  function persist(text) {
-    store.set("yaappu-text", text);
-    store.set("yaappu-gaps", $("#gaps").checked ? "1" : "0");
-    try { history.replaceState(null, "", text.trim() ? "#p=" + encodeURIComponent(text) : location.pathname); } catch {}
-  }
 
-  /* ───────── rendering ───────── */
-  function renderEmpty() {
-    $("#result").replaceChildren(h("div", { class: "empty" }, h("div", { class: "wm", "aria-hidden": "true", text: "அ" }),
-      h("strong", { text: "இன்னும் அளவீடு இல்லை" }), h("div", { text: "இடப்பக்கம் பாடலை எழுதுங்கள் அல்லது ஓர் எடுத்துக்காட்டைத் தொடுங்கள்." })));
+  /* ───────── flow: பாடல் → அளவிடு → முடிவு ───────── */
+  function setStage(s) {
+    state.stage = s;
+    $("#stage-input").hidden = s !== "input";
+    $("#stage-result").hidden = s === "input";
+    $("#stage-result").querySelectorAll(".result-bar .btn").forEach(b => (b.disabled = s === "run" && b.id !== "back"));
+    const order = ["input", "run", "result"];
+    const at = order.indexOf(s);
+    document.querySelectorAll("#stepper li").forEach(li => {
+      const k = order.indexOf(li.dataset.stage);
+      li.classList.toggle("active", k === at);
+      li.classList.toggle("done", k < at);
+      li.classList.toggle("busy", s === "run" && k === 1);
+    });
+    $("#stepper [data-go=result]").disabled = !state.last.length;
+    $("#analyse").disabled = s === "run";
+  }
+  let ctl = null;
+  async function analyse(text, { id = null, title = "", source = "paste" } = {}) {
+    const vs = verses(text);
+    if (!vs.length) { setStatus("முதலில் ஒரு பாடலைத் தாருங்கள்.", true); src.focus(); return; }
+    if (source !== "example") id = libSave({ id, title, text, source });
+    state.current = { id, title: title || deriveTitle(text), text, source };
+    if (ctl) ctl.abort();
+    ctl = new AbortController();
+    const my = ++state.seq;
+    setStage("run");
+    let done = 0;
+    const sk = skeleton(vs.length > 1 ? `${vs.length} பகுதிகளை அளவிடுகிறது…` : "அளவிடுகிறது…");
+    $("#r-title").textContent = state.current.title;
+    $("#r-meta").textContent = vs.length > 1 ? `${vs.length} பகுதி` : "";
+    $("#result").replaceChildren(sk.el);
+    window.scrollTo({ top: 0 });
+    try {
+      const ignore = !$("#gaps").checked;
+      const signal = ctl.signal;
+      const out = await pool(vs, 6, async v => {
+        const r = await parseOne(v, ignore, signal);
+        if (vs.length > 1) sk.label.textContent = `அளவிடுகிறது… ${++done} / ${vs.length}`;
+        return r;
+      });
+      if (my !== state.seq) return;
+      state.verses = vs; state.last = out; state.sec = 0;
+      if (id) libPatch(id, { summary: libSummary(out) });
+      setStatus("");
+      setStage("result");
+      renderAll();
+      window.scrollTo({ top: 0 });
+    } catch (e) {
+      if (e.name === "AbortError") return;
+      setStage("input");
+      setStatus("அளவிட முடியவில்லை: " + e.message, true);
+    }
   }
   function renderAll() {
-    const root = $("#result");
-    if (!state.last.length) return renderEmpty();
-    root.replaceChildren(viewBar(), state.mode === "tools" ? renderTools() : renderAnalysis());
+    if (!state.last.length) return;
+    const adis = state.last.reduce((s, r) => s + r.adis.length, 0);
+    const seers = state.last.reduce((s, r) => s + r.seers.length, 0);
+    $("#r-title").textContent = state.current?.title || "பாடல்";
+    $("#r-meta").textContent = (state.last.length > 1 ? `${state.last.length} பகுதி · ` : "") + `${adis} அடி · ${seers} சீர்` +
+      (state.current?.id ? " · சேமித்தவையில் உள்ளது" : "");
+    $("#result").replaceChildren(renderAnalysis());
+    YaappuUI.attach($("#result"));
   }
-  function setMode(m) { state.mode = m; store.set("yaappu-mode", m); renderAll(); window.scrollTo({ top: 0 }); }
-  function viewBar() {
-    const seg = h("div", { class: "seg", role: "group", "aria-label": "பார்வை" },
-      [["analysis", "பகுப்பாய்வு"], ["tools", "கருவிகள் · கட்டமைப்புச் சோதனை"]].map(([k, t]) =>
-        h("button", { type: "button", "aria-pressed": String(state.mode === k), text: t, onclick: () => setMode(k) })));
-    const hint = state.mode === "tools"
-      ? "இடைவெளி நீக்கல், பகுதி பிரித்தல், ஒரு பாவின் கட்டமைப்போடு ஒப்பிடுதல்."
-      : "எழுத்திலிருந்து பா வரை, ஒவ்வொரு பகுதியும் படிப்படியாக.";
-    return h("div", { class: "viewbar" }, seg, h("span", { class: "hint", text: hint }));
+  // What the result will look like, while it is being worked out.
+  function skeleton(label) {
+    const sk = (cls, style) => h("div", { class: "sk " + (cls || ""), style });
+    const loader = YaappuUI.loader(label, "3.6rem");
+    const stepCard = n => h("section", { class: "card" },
+      h("div", { class: "sk-row" }, sk("sk-circle", "width:1.9rem;height:1.9rem"), h("div", { style: "flex:1" }, sk("sk-line", "width:22%;height:1.05rem"), sk("sk-line", "width:38%"))),
+      sk("", "height:2.2rem;border-radius:10px;margin:.6rem 0"),
+      h("div", { class: "sk-seers" }, Array.from({ length: n }, () => sk("", "flex:1 1 8.5rem;max-width:15rem;height:6.2rem;border-radius:12px"))));
+    const el = h("div", { class: "stack", "aria-busy": "true" },
+      h("div", { class: "sk-loader" }, loader),
+      h("section", { class: "card" },
+        h("div", { class: "sk-row" }, sk("sk-circle", "width:2.6rem;height:2.6rem"), h("div", { style: "flex:1" }, sk("sk-line lg", "width:42%"), sk("sk-line", "width:64%"))),
+        sk("sk-line poem", "width:74%"), sk("sk-line poem", "width:52%"),
+        h("div", { class: "sk-row", style: "margin-top:.8rem" }, Array.from({ length: 6 }, () => sk("", "width:4.6rem;height:3.1rem;border-radius:10px")))),
+      h("div", { class: "sk-row" }, Array.from({ length: 7 }, (_, i) => sk("sk-pill", `width:${4 + (i % 3)}rem`))),
+      stepCard(4), stepCard(3));
+    return { el, label: loader.querySelector(".lbl") };
   }
 
-  /* analysis: an outline of the sections, then one section at a time */
   const STATUS_ICON = { fits: "✓", inam: "◈", near: "≈", none: "✗", fragment: "…" };
   // A பாவினம் names the verse when no paa fits it outright.
   const statusOf = r => (r.paa.paavinam ? "inam" : r.paa.status);
@@ -603,9 +954,9 @@
   function pager() {
     const n = state.last.length;
     return h("div", { class: "pager" },
-      h("button", { class: "btn", type: "button", text: "← முந்தைய", disabled: state.sec === 0, onclick: () => goSection(state.sec - 1, true) }),
+      h("button", { class: "btn", type: "button", ic: "chevron-left", text: "முந்தைய", disabled: state.sec === 0, onclick: () => goSection(state.sec - 1, true) }),
       h("span", { class: "v-sub", text: `${state.sec + 1} / ${n}` }),
-      h("button", { class: "btn", type: "button", text: "அடுத்த →", disabled: state.sec === n - 1, onclick: () => goSection(state.sec + 1, true) }));
+      h("button", { class: "btn", type: "button", icAfter: "chevron-right", text: "அடுத்த", disabled: state.sec === n - 1, onclick: () => goSection(state.sec + 1, true) }));
   }
   function outline() {
     const all = state.last;
@@ -672,16 +1023,17 @@
       "ஆசிரியப்பா — அகவலோசை, ஆசிரியத்தளை · கலிப்பா — துள்ளலோசை, கலித்தளை · வஞ்சிப்பா — தூங்கலோசை, வஞ்சித்தளை, கனிச்சீர்.",
       "ஒவ்வொரு பாவுக்கும் தனியாகச் சீர் பிரித்து, குறைவான மீறல் உள்ள பா தேர்ந்தெடுக்கப்படுகிறது."],
   };
+  const DOC = { ezhuthu: "maathirai", asai: "asai", seer: "seer", thalai: "thalai", adi: "adi", thodai: "thodai", paa: "paa" };
   function step(n, key, title, sub, body) {
     return h("section", { class: "card step", id: `step-${key}` },
       h("div", { class: "step-head" }, h("div", { class: "step-no", text: n }), h("div", {}, h("h3", { text: title }), h("p", { text: sub }))),
-      h("details", { class: "learn" }, h("summary", { text: "இலக்கணம் · இந்தப் படியின் விதி" }), h("ul", {}, LEARN[key].map(t => h("li", { text: t })))),
+      h("details", { class: "learn" }, h("summary", { ic: "graduation-cap", text: "இலக்கணம் · இந்தப் படியின் விதி" }), h("ul", {}, LEARN[key].map(t => h("li", { text: t }))),
+        h("a", { class: "doclink", href: "/ilakkanam#" + DOC[key], target: "_blank", rel: "noopener", icAfter: "external-link", text: "முழு விளக்கம் இலக்கணப் பகுதியில்" })),
       body);
   }
   function renderSection(r, vi, total) {
     const wrap = h("article", { class: "verse" });
-    wrap.append(h("div", { class: "sec-title" },
-      h("h2", { text: total > 1 ? `பகுதி ${vi + 1}` : "பாடல்" }), total > 1 ? pager() : null));
+    if (total > 1) wrap.append(h("div", { class: "sec-title" }, h("h2", { text: `பகுதி ${vi + 1}` }), pager()));
     if (!r.seers.length) { wrap.append(h("div", { class: "card", text: "தமிழ் எழுத்துகள் கிடைக்கவில்லை." })); return wrap; }
     const stack = h("div", { class: "stack" });
     stack.append(summary(r));
@@ -691,7 +1043,7 @@
     const bodies = {
       ezhuthu: () => stepEzhuthu(r), asai: () => stepAsai(r), seer: () => stepSeer(r), thalai: () => tabThalai(r, wrap),
       adi: () => stepAdi(r, wrap), thodai: () => tabThodai(r, wrap),
-      paa: () => h("div", { class: "stack" }, verdict(r), h("details", { class: "learn" }, h("summary", { text: "விவரம் · உள்ளீடு, குற்றியலுகரம், JSON" }), tabDetail(r))),
+      paa: () => h("div", { class: "stack" }, verdict(r), h("details", { class: "learn" }, h("summary", { ic: "file-json", text: "விவரம் · உள்ளீடு, குற்றியலுகரம், JSON" }), tabDetail(r))),
     };
     STEPS.forEach(([k, t, sub], i) => stack.append(step(i + 1, k, t, sub, bodies[k]())));
     wrap.append(stack);
@@ -760,7 +1112,7 @@
     const issues = r.violations.filter(v => ADI_CODES.includes(v.code));
     return h("div", {}, tally(countBy(r.adis, a => a.name)), tbl,
       issues.length ? h("ul", { class: "issues", style: "margin-top:.6rem" }, issues.map(v => h("li", {}, h("button", { type: "button",
-        onclick: () => focusSeers(verse, v.index, v.end ?? v.index) }, h("span", { class: "dot " + v.severity, text: v.severity === "error" ? "●" : "○" }), v.message))))
+        onclick: () => focusSeers(verse, v.index, v.end ?? v.index) }, h("span", { class: "dot " + v.severity, text: v.severity === "error" ? "●" : "○" }), h("span", { class: "msg" }, v.message)))))
         : h("p", { class: "v-sub", text: r.paa.paavinam ? "சீர்கள் சொல் எல்லையைப் பின்பற்றி எண்ணப்பட்டன." : `அடி அமைப்பு ${r.paa.tamil} விதிக்குப் பொருந்துகிறது.` }),
       paavinamPanel(r));
   }
@@ -834,7 +1186,7 @@
       box.append(h("div", {}, h("h3", { class: "sec", text: errors.length ? "திருத்த வேண்டியவை · தொட்டால் சீரைக் காட்டும்" : "குறிப்புகள்" }),
         h("ul", { class: "issues" }, [...errors, ...notes].map(v =>
           h("li", {}, h("button", { type: "button", onclick: () => focusSeers(box.closest(".verse"), v.index, v.end ?? v.index) },
-            h("span", { class: "dot " + v.severity, text: v.severity === "error" ? "●" : "○" }), v.message))))));
+            h("span", { class: "dot " + v.severity, text: v.severity === "error" ? "●" : "○" }), h("span", { class: "msg" }, v.message)))))));
     }
     box.append(compare(r));
     return box;
@@ -860,7 +1212,7 @@
   /* reconstruction: the poem re-spaced from grammar alone */
   function lastTokenOfSeer(s) { const a = s.asais[s.asais.length - 1]; return a.token_indices[a.token_indices.length - 1]; }
   // r: the poem as the user spaced it; rc: the same letters re-spaced by grammar alone.
-  function reconstruction(r, rc, vi) {
+  function reconstruction(r, rc, adopt) {
     const card = h("div", { class: "recon" });
     card.append(h("div", { class: "recon-src", text: rc.tokens.map(t => t.glyph).join("") }));
     card.append(h("div", { class: "recon-arrow", text: "▼ எழுத்து → அசை → சீர் → தளை → அடி" }));
@@ -906,9 +1258,8 @@
     card.append(meta);
     card.append(h("div", { class: "copyrow", style: "margin-top:0" },
       copyBtn("மறுகட்டமைத்த பாடலை நகலெடு", () => rc.poem),
-      h("button", { class: "btn", type: "button", text: "இதை உள்ளீடாக ஏற்று", onclick: () => {
-        const vs = [...state.verses]; vs[vi] = rc.poem; src.value = vs.join("\n\n"); run(true); } })));
-    card.append(h("details", {}, h("summary", { text: "இடைவெளி எப்படி ஊகிக்கப்படுகிறது?" }),
+      adopt ? h("button", { class: "btn", type: "button", ic: "scan-search", text: "இதை அளவிடு", onclick: adopt }) : null));
+    card.append(h("details", {}, h("summary", { ic: "lightbulb", text: "இடைவெளி எப்படி ஊகிக்கப்படுகிறது?" }),
       h("p", { text: "1) தனி உயிர் எழுத்து (அ, ஆ, இ …) சொல்லின் நடுவில் வராது; அது புதிய சொல்லைத் தொடங்கும் (அளபெடை தவிர). 2) சொல் ட, ர, ல, ள, ழ, ற, ன, ண-வில் தொடங்காது; க ச த ந ப ம வ ய ஞ ங அல்லது உயிரில் மட்டும். 3) சொல் ஞ் ண் ந் ம் ன் ய் ர் ல் வ் ழ் ள் என்னும் மெய்யிலோ உயிர்/உயிர்மெய்யிலோ முடியும்; க் ச் ட் த் ப் ற் முடிவது அடுத்த எழுத்து அதையே இரட்டிக்கும்போது மட்டும். 4) நேர்/நிரை, தளை, அடி விதிகள் எஞ்சியவற்றைத் தீர்மானிக்கும்." })));
     return card;
   }
@@ -932,8 +1283,8 @@
   function board(r) {
     const box = h("section", { class: "card" + (state.view === "compact" ? " compact" : "") });
     const seg = h("div", { class: "seg", role: "group", "aria-label": "காட்சி" },
-      ["cards:விரிவு", "compact:சுருக்கம்"].map(x => { const [k, t] = x.split(":");
-        return h("button", { type: "button", "aria-pressed": String(state.view === k), text: t, onclick: () => { state.view = k; store.set("yaappu-view", k); renderAll(); } }); }));
+      ["cards:விரிவு:layout-grid", "compact:சுருக்கம்:rows-3"].map(x => { const [k, t, ic] = x.split(":");
+        return h("button", { type: "button", ic, "aria-pressed": String(state.view === k), text: t, onclick: () => { state.view = k; store.set("yaappu-view", k); renderAll(); } }); }));
     box.append(h("div", { class: "board-head" }, h("h3", { class: "sec", style: "margin:0", text: "அளவீடு · அசை, சீர், தளை" }), seg));
     const warn = seerWarn(r);
     let gi = 0;
@@ -966,7 +1317,7 @@
       copyBtn("பாடலை நகலெடு", () => r.poem, "சீர்கள் இடைவெளியுடன், அடி வரிசையுடன் — அச்சிடத் தயாரான பாடல்"),
       copyBtn("அசைக் குறியீடு நகலெடு", () => r.notation, "கற்|க கச|டறக் … என அசை எல்லை | குறித்த வடிவம்"),
       copyBtn("நேர்/நிரை எண்கள் நகலெடு", () => r.adis.map(a => a.seers.map(s => s.asais.map(x => x.bit).join("")).join(" ")).join("\n"), "நேர் = 1, நிரை = 0: எ.கா. 11 00 10 10"),
-      h("button", { class: "btn", type: "button", text: "⬇ முழு முடிவு (கோப்பு)", title: "அசை, சீர், தளை, மாத்திரை, தொடை அனைத்தையும் .json கோப்பாகப் பதிவிறக்கும் — நிரல்கள், விரிதாள்களில் பயன்படுத்த. கவிதை எழுத இது தேவையில்லை.",
+      h("button", { class: "btn", type: "button", ic: "download", text: "முழு முடிவு (JSON கோப்பு)", title: "அசை, சீர், தளை, மாத்திரை, தொடை அனைத்தையும் .json கோப்பாகப் பதிவிறக்கும் — நிரல்கள், விரிதாள்களில் பயன்படுத்த. கவிதை எழுத இது தேவையில்லை.",
         onclick: () => downloadJson(r) })));
     return box;
   }
@@ -980,9 +1331,14 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   function copyBtn(label, get, tip) {
-    return h("button", { class: "btn", type: "button", text: label, title: tip || "", onclick: async (e) => {
-      try { await navigator.clipboard.writeText(get()); const t = e.target.textContent; e.target.textContent = "நகலெடுக்கப்பட்டது ✓"; setTimeout(() => e.target.textContent = t, 1200); }
-      catch { setStatus("நகலெடுக்க முடியவில்லை", true); } } });
+    const lbl = h("span", { text: label }), ic = icon("copy");
+    return h("button", { class: "btn", type: "button", title: tip || "", onclick: async () => {
+      try {
+        await navigator.clipboard.writeText(get());
+        lbl.textContent = "நகலெடுக்கப்பட்டது"; ic.firstChild.setAttribute("href", "#i-check");
+        setTimeout(() => { lbl.textContent = label; ic.firstChild.setAttribute("href", "#i-copy"); }, 1200);
+      }
+      catch { setStatus("நகலெடுக்க முடியவில்லை", true); } } }, ic, lbl);
   }
   function focusSeers(verse, from, to) {
     if (from == null) return;
@@ -994,83 +1350,147 @@
     verse.querySelectorAll(".seer").forEach(c => c.classList.toggle("hl", on && idxs.includes(+c.dataset.i)));
   }
 
-  /* tools: spacing and structure, kept apart from the analysis */
+  /* ───────── tools: forward and reverse ───────── */
   const METERS = [["auto", "தானாக (மிகப் பொருந்துவது)"], ["venpaa", "வெண்பா"], ["asiriyappaa", "ஆசிரியப்பா"], ["kalipaa", "கலிப்பா"], ["vanjipaa", "வஞ்சிப்பா"]];
   const squash = v => v.replace(/[\s​-‍﻿]+/g, "");
-  function applyInput(text, toAnalysis) {
-    src.value = text;
-    if (toAnalysis) state.mode = "analysis", store.set("yaappu-mode", "analysis");
-    run(true);
+  let toolsBuilt = false;
+  function sendToAnalyse(text, title) {
+    src.value = text; titleIn.value = title || ""; state.editing = null; saveDraft(); updateCount();
+    location.hash = "";
+    analyse(text, { title, source: "tool" });
+  }
+  function toolCard(ic, title, sub, wide, ...body) {
+    return h("section", { class: "card tool" + (wide ? " wide" : "") },
+      h("div", { class: "tool-head" }, h("div", { class: "ti" }, icon(ic)), h("div", {}, h("h2", { text: title }), h("p", { text: sub }))), body);
+  }
+  // Pictures of Tamil written without gaps, from Wikimedia Commons (free licences; credit shown).
+  const RELICS = [
+    { file: "Tamil palm-leaf manuscript of Tolkāppiyam.jpg", strip: true,
+      title: "ஓலைச்சுவடி · தொல்காப்பியம்",
+      text: "தொல்காப்பிய ஓலை ஒன்று முழுமையாக. இலக்கண நூலே ஓலையின் நீளத்துக்குத் தொடர்ந்து எழுதப்பட்டுள்ளது; நூற்பா எங்கே முடிகிறது என்பதை வாசிப்பவரே அறிய வேண்டும். (படத்தை இடம்-வலமாக நகர்த்திப் பாருங்கள்.)",
+      by: "த*உழவன் / tamilvu.org", lic: "Public domain" },
+    { file: "11th century Tevaram, 18th century palm leaf manuscript.jpg", leafy: true,
+      title: "ஓலைச்சுவடி · தேவாரம்",
+      text: "11-ஆம் நூற்றாண்டுத் தேவாரப் பாடல்களின் 18-ஆம் நூற்றாண்டு ஓலைப் படி. எழுத்துகள் ஓலை முழுவதும் தொடர்ந்து ஓடுகின்றன; பாடலின் அடியும் சீரும் வாசிப்பவரின் யாப்பறிவால் பிரிகின்றன.",
+      by: "Ms Sarah Welch", lic: "CC0" },
+    { file: "1010 CE Brihadishwara Shiva Temple, inscription, built by Rajaraja I, Thanjavur Tamil Nadu India.jpg",
+      title: "கல்வெட்டு · தஞ்சைப் பெரிய கோயில்",
+      text: "முதலாம் இராசராசன் காலக் (கி.பி. 1010) கல்வெட்டு. அடிப்பீடத்தின் கல்லில் வரிவரியாகத் தொடர்ந்து வெட்டப்பட்ட எழுத்துகள்; பெரும்பாலும் சொல் இடைவெளி இல்லை.",
+      by: "Richard Mortel", lic: "CC BY 2.0" },
+  ];
+  const commons = (f, w) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f.replace(/ /g, "_")) + (w ? "?width=" + w : "");
+  const commonsPage = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
+  function relicFigure(r) {
+    return h("figure", { class: "relic" + (r.leafy ? " leafy" : "") + (r.strip ? " strip" : "") },
+      h("a", { class: "ph", href: commonsPage(r.file), target: "_blank", rel: "noopener", "aria-label": r.title + " — விக்கிமீடியா காமன்சில் பெரிதாகப் பார்" },
+        h("img", r.strip ? { src: commons(r.file, 1600) } : { src: commons(r.file, 640), srcset: `${commons(r.file, 480)} 480w, ${commons(r.file, 960)} 960w`, sizes: "(max-width: 560px) 100vw, 50vw",
+          alt: r.title, loading: "lazy", decoding: "async" })),
+      h("figcaption", {}, h("b", { text: r.title }), h("span", { text: r.text }),
+        h("span", { class: "credit" }, `படம்: ${r.by} · ${r.lic} · `, h("a", { href: commonsPage(r.file), target: "_blank", rel: "noopener", text: "Wikimedia Commons" }))));
+  }
+  const LEAF_TEXT = "அகரமுதலஎழுத்தெல்லாம்ஆதிபகவன்முதற்றேஉலகு";
+  const LEAF_READ = "அகர முதல எழுத்தெல்லாம் ஆதி\nபகவன் முதற்றே உலகு";
+  function relicsCard(tryIt) {
+    return toolCard("scroll-text", "ஓலைச்சுவடியும் கல்வெட்டும் · இடைவெளி இல்லா எழுத்து",
+      "பழந்தமிழ்ப் பாடல்கள் ஓலையிலும் கல்லிலும் பெரும்பாலும் சொல் இடைவெளியும் வரிப் பிரிவும் இன்றித் தொடர்ந்து எழுதப்பட்டன. பல சுவடிகளில் புள்ளியும் (மெய்யெழுத்தின் மேல்) எ/ஏ, ஒ/ஓ வேறுபாடும் கூட எழுதப்படவில்லை. இருந்தும் பின்வந்த வாசகர் பாடலைப் பிழையின்றிப் படித்தனர் — பாவின் ஓசையும் அசை, சீர், தளை விதிகளும் எங்கே சீர் முடிகிறது, எங்கே அடி முடிகிறது என்று காட்டின. இந்தக் கருவியின் ‘மீட்பு’ அதே வேலையைச் செய்கிறது.", true,
+      h("div", { class: "relics" }, RELICS.map(relicFigure)),
+      h("div", { class: "leaf-demo" },
+        h("div", { class: "leaf", role: "img", "aria-label": "ஓலையில் தொடர் எழுத்தாகக் குறள் 1" }, h("p", { text: LEAF_TEXT })),
+        h("div", { class: "leaf-read" },
+          h("span", { class: "meta", text: "யாப்பால் பிரித்துப் படித்தால் · குறள் 1 (வெண்பா)" }),
+          h("div", { class: "poem-text", text: LEAF_READ }),
+          h("div", { class: "copyrow", style: "margin:0" },
+            h("button", { class: "btn primary", type: "button", ic: "wand-sparkles", text: "சுவடியை மீட்டுப் பார்", onclick: () => tryIt(LEAF_TEXT) })))),
+      h("p", { class: "meta", style: "margin:.8rem 0 0" }, "குறிப்பு: ஓலையில் எழுதும் முறை இடத்துக்கும் காலத்துக்கும் ஏற்ப மாறியது; மேலே உள்ள ஓலை விளக்கத்துக்காக வரைந்தது, உண்மைச் சுவடியின் படி அன்று. படங்கள் விக்கிமீடியா காமன்சிலிருந்து நேரடியாக ஏற்றப்படுகின்றன."));
   }
   function renderTools() {
-    const n = state.verses.length;
-    const tools = h("div", { class: "tools" });
+    if (toolsBuilt) return;
+    toolsBuilt = true;
+    const root = $("#view-tools");
+    const fromEditor = () => src.value.trim() || K391;
 
-    // 1. space remover
-    const flat = state.verses.map(squash);
-    tools.append(h("section", { class: "card tool" },
-      h("h3", { text: "இடைவெளி நீக்கு" }),
-      h("p", { text: "ஒவ்வொரு பகுதியையும் இடைவெளி, புது வரி இல்லாத தொடர் எழுத்தாக்கும். ஓலைச்சுவடி போல எழுதப்பட்ட பாடலை இலக்கணம் மட்டும் கொண்டு மீண்டும் பிரிக்க முடிகிறதா என்று பார்க்க இது உதவும்." }),
-      h("div", { class: "recon-src", style: "max-height:7rem;overflow:auto", text: flat.slice(0, 3).join(" ¶ ") + (n > 3 ? ` … (+${n - 3} பகுதி)` : "") }),
-      h("div", { class: "copyrow" },
-        h("button", { class: "btn", type: "button", text: "உள்ளீட்டில் இடைவெளிகளை நீக்கு", onclick: () => applyInput(flat.join("\n\n")) }),
-        copyBtn("தொடர் எழுத்தை நகலெடு", () => flat.join("\n\n")))));
+    // 1. forward: remove the spaces
+    const fIn = h("textarea", { class: "poem-in", spellcheck: "false", "aria-label": "இடைவெளியுடன் பாடல்", placeholder: "இடைவெளியுடன் உள்ள பாடல்…" });
+    const fOut = h("div", { class: "out", "data-empty": "இடைவெளி நீக்கிய தொடர் எழுத்து இங்கே வரும்." });
+    const fMeta = h("div", { class: "meta" });
+    const doSquash = () => {
+      const vs = verses(fIn.value);
+      const out = vs.map(squash);
+      fOut.textContent = out.join("\n\n");
+      const spaces = (fIn.value.match(/[ \t]+/g) || []).length, lines = fIn.value.split("\n").filter(l => l.trim()).length;
+      fMeta.textContent = vs.length ? `${spaces} இடைவெளி, ${Math.max(0, lines - vs.length)} வரி முறிவு நீக்கப்பட்டன` + (vs.length > 1 ? ` · ${vs.length} பகுதிகள் வெற்று வரியால் பிரிந்தே உள்ளன` : "") : "";
+    };
+    fIn.addEventListener("input", doSquash);
 
-    // 2. sections
-    const per = h("input", { type: "number", min: "1", max: "40", value: store.get("yaappu-split") || "4", "aria-label": "ஒரு பகுதிக்கு அடி" });
-    const lines = state.verses.join("\n").split("\n").map(l => l.trim()).filter(Boolean);
-    tools.append(h("section", { class: "card tool" },
-      h("h3", { text: "பகுதிகளாகப் பிரி" }),
-      h("p", { text: `நீண்ட பாடலை வெற்று வரியால் பகுதிகளாகப் பிரித்தால் ஒவ்வொன்றும் தனிப் பாடலாக அளக்கப்படும். இப்போது ${n} பகுதி, ${lines.length} வரி.` }),
-      h("div", { class: "tool-row" }, "ஒரு பகுதிக்கு", per, "அடி",
-        h("button", { class: "btn", type: "button", text: "பிரி", onclick: () => {
-          const k = Math.max(1, Math.min(40, parseInt(per.value, 10) || 4));
-          store.set("yaappu-split", String(k));
-          const chunks = [];
-          for (let i = 0; i < lines.length; i += k) chunks.push(lines.slice(i, i + k).join("\n"));
-          applyInput(chunks.join("\n\n"));
-        } }),
-        h("button", { class: "btn", type: "button", text: "ஒரே பாடலாக இணை", onclick: () => applyInput(lines.join("\n")) })),
-      h("p", { class: "v-sub", style: "margin:0", text: "வெண்பா பொதுவாக 4 அடி (குறள் 2); ஆசிரியப்பா நீளும். பிரித்த பின் அளவீடு தானே மீண்டும் ஓடும்." })));
-
-    // 3. structure check
-    const meterSel = h("select", { "aria-label": "பா", onchange: e => { state.checkMeter = e.target.value; state.check = null; renderAll(); } },
-      METERS.map(([k, t]) => h("option", { value: k, selected: k === state.checkMeter, text: t })));
-    const scope = n > 1 ? h("label", { class: "switch" }, h("input", { type: "checkbox", checked: state.checkAll,
-      onchange: e => { state.checkAll = e.target.checked; state.check = null; renderAll(); } }), `எல்லா ${n} பகுதிகளும்`) : null;
-    const secSel = n > 1 && !state.checkAll ? h("select", { "aria-label": "பகுதி", onchange: e => { state.sec = +e.target.value; state.check = null; renderAll(); } },
-      state.verses.map((v, k) => h("option", { value: k, selected: k === state.sec, text: `பகுதி ${k + 1} · ${v.split("\n")[0].slice(0, 30)}` }))) : null;
-    const results = h("div");
-    tools.append(h("section", { class: "card tool" },
-      h("h3", { text: "பா கட்டமைப்புச் சோதனை · இலக்கணப்படி இடைவெளி மீட்பு" }),
-      h("p", { text: "தேர்ந்த பாவின் விதிகளால் பாடலைப் படிக்கிறது. இடப்புறம்: நீங்கள் இட்ட இடைவெளியும் வரியும் அந்தப் பாவுக்குச் சரியா. வலப்புறம்: இடைவெளியை முழுதும் நீக்கி, அந்தப் பாவின் சீர், தளை, அடி விதிகளால் மட்டும் மீட்ட அமைப்பு." }),
-      h("div", { class: "tool-row" }, "பா:", meterSel, secSel, scope),
-      results));
-    runCheck(results);
-    return tools;
-  }
-  async function runCheck(results) {
-    const meter = state.checkMeter === "auto" ? null : state.checkMeter;
-    const idxs = state.checkAll ? state.verses.map((_, k) => k) : [state.sec];
-    const key = `${meter}|${idxs.join(",")}`;
-    if (!state.check || state.check.key !== key) {
-      results.replaceChildren(h("p", { class: "v-sub", text: "சோதிக்கிறது…" }));
-      const my = state.seq;
+    // 2. reverse: rebuild the spacing from grammar, and check it against a paa
+    const rIn = h("textarea", { class: "poem-in", spellcheck: "false", "aria-label": "தொடர் எழுத்து அல்லது பாடல்", placeholder: "தொடர் எழுத்து (இடைவெளி இல்லாமல்) அல்லது உங்கள் இடைவெளியுடன் பாடல்…" });
+    const meterSel = h("select", { class: "field", style: "width:auto;padding:.4rem .6rem", "aria-label": "பா" }, METERS.map(([k, t]) => h("option", { value: k, text: t })));
+    const rOut = h("div");
+    const doRebuild = async () => {
+      const vs = verses(rIn.value);
+      if (!vs.length) { rOut.replaceChildren(h("p", { class: "meta", text: "முதலில் உரையைத் தாருங்கள்." })); return; }
+      const meter = meterSel.value === "auto" ? null : meterSel.value;
+      rOut.replaceChildren(h("div", { class: "check-grid", "aria-busy": "true" }, h("div", { class: "check-col" },
+        h("div", { class: "sk-loader" }, YaappuUI.loader("இலக்கணத்தால் மீட்கிறது…", "3rem")),
+        h("div", { class: "sk sk-line poem", style: "width:80%" }), h("div", { class: "sk sk-line poem", style: "width:55%" }),
+        h("div", { class: "sk sk-line", style: "width:40%" }))));
       try {
-        const ignore = !$("#gaps").checked;
-        const rows = await pool(idxs, 4, async k => {
-          const v = state.verses[k];
-          const [mine, rc] = await Promise.all([parseOne(v, ignore, undefined, meter), parseOne(v, true, undefined, meter)]);
-          return { k, mine, rc };
+        const rows = await pool(vs, 4, async (v, k) => {
+          const spaced = /\s/.test(v);
+          const rc = await parseOne(v, true, undefined, meter);
+          const mine = spaced ? await parseOne(v, false, undefined, meter) : rc;
+          return { k, mine, rc, spaced };
         });
-        if (my !== state.seq) return;
-        state.check = { key, rows };
+        const adopt = k => () => sendToAnalyse(rows.map(r => r.rc.poem).join("\n\n"), "இலக்கணம் மீட்ட பாடல்");
+        rOut.replaceChildren(...rows.map(row => checkRow(row, rows.length, adopt(row.k))));
+        YaappuUI.attach(rOut);
       } catch (e) {
-        results.replaceChildren(h("p", { class: "v-sub", text: "சோதிக்க முடியவில்லை: " + e.message }));
-        return;
+        rOut.replaceChildren(h("p", { class: "meta", text: "மீட்க முடியவில்லை: " + e.message }));
       }
-    }
-    results.replaceChildren(...state.check.rows.map(row => checkRow(row)));
+    };
+
+    // 3. sections
+    const sIn = h("textarea", { class: "poem-in", spellcheck: "false", "aria-label": "நீண்ட பாடல்", placeholder: "நீண்ட பாடல்…" });
+    const per = h("input", { class: "field", type: "number", min: "1", max: "40", value: store.get("yaappu-split") || "4", style: "width:5rem;margin:0", "aria-label": "ஒரு பகுதிக்கு அடி" });
+    const sOut = h("div", { class: "out", "data-empty": "பிரித்த அல்லது இணைத்த பாடல் இங்கே வரும்." });
+    const lineList = () => sIn.value.split("\n").map(l => l.trim()).filter(Boolean);
+
+    root.replaceChildren(
+      h("header", { class: "page-head" },
+        h("div", {}, h("h1", { text: "கருவிகள்" }), h("p", { text: "இடைவெளியை நீக்கவும், இலக்கணத்தால் மீட்கவும், பாவின் கட்டமைப்பைச் சோதிக்கவும்." })),
+        h("button", { class: "btn", type: "button", ic: "import", text: "அளவீட்டில் உள்ள பாடலை எல்லாக் கருவியிலும் இடு", onclick: () => {
+          const t = fromEditor(); fIn.value = t; rIn.value = t; sIn.value = t; doSquash(); toast("பாடல் கருவிகளில் இடப்பட்டது"); } })),
+      h("section", { class: "callout big" },
+        h("span", { class: "glyph" }, icon("arrow-left-right")),
+        h("b", { class: "t", text: "இரு திசையிலும் இயங்கும் இலக்கணம்" }),
+        h("p", {}, "முன்னோக்கு: இடைவெளியுடன் எழுதிய பாடலை எழுத்து → அசை → சீர் → தளை → அடி என அளக்கலாம். பின்னோக்கு: இடைவெளியும் வரிப் பிரிவும் இல்லாத தொடர் எழுத்திலிருந்து, அதே விதிகளைக் கொண்டு சீர் எல்லைகளையும் அடிகளையும் மீட்டெடுக்கலாம். ஓலைச்சுவடிகள் இடைவெளி இன்றியே எழுதப்பட்டன; படிப்பவர் யாப்பால் சீர் பிரித்துப் படித்தனர்."),
+        h("p", {}, "அசையும் சீரும் தளையும் எழுத்தின் ஒலியளவிலிருந்தே கணிக்கப்படுவதால் இது முடிகிறது. இன்றும் பயிலப்படும் இலக்கணத்தைக் கொண்டு இப்படி இரு திசையிலும் — பிரிக்கவும் மீட்கவும் — இயங்கக்கூடிய மொழி தமிழ் ஒன்றாகவே இருக்கக்கூடும். குறிப்பு: மீட்பது சீர் எல்லை; சொல் எல்லை அன்று. சீர் சொல்லைத் தாண்டலாம்.",
+          h("div", { class: "flow" }, h("span", { text: "இடைவெளியுடன் பாடல்" }), h("i", { text: "→ நீக்கி →" }), h("span", { text: "தொடர் எழுத்து" }), h("i", { text: "→ மீட்பு →" }), h("span", { text: "சீர், அடி மீண்டும்" })))),
+      h("div", { class: "tool-grid" },
+        toolCard("fold-horizontal", "இடைவெளி நீக்கி · முன்னோக்கு", "இடைவெளியையும் வரி முறிவையும் நீக்கி, சுவடி போன்ற தொடர் எழுத்தாக்கும். வெற்று வரியால் பிரிந்த பகுதிகள் தனித்தனியே இருக்கும்.", false,
+          fIn, fOut, fMeta,
+          h("div", { class: "copyrow" },
+            copyBtn("நகலெடு", () => fOut.textContent),
+            h("button", { class: "btn primary", type: "button", ic: "send", text: "மீட்புக்கு அனுப்பு", onclick: () => { if (!fOut.textContent) return toast("முதலில் பாடலைத் தாருங்கள்", true); rIn.value = fOut.textContent; doRebuild(); rIn.scrollIntoView({ behavior: "smooth", block: "center" }); } }))),
+        toolCard("scissors", "பகுதிகளாகப் பிரி", "நீண்ட பாடலை N அடிக்கு ஒரு பகுதியாகப் பிரிக்கும்; அல்லது பகுதிகளை ஒரே பாடலாக இணைக்கும். ஒவ்வொரு பகுதியும் தனிப் பாடலாக அளக்கப்படும்.", false,
+          sIn,
+          h("div", { class: "tool-row", style: "margin:.6rem 0 0" }, "ஒரு பகுதிக்கு", per, "அடி",
+            h("button", { class: "btn", type: "button", ic: "scissors", text: "பிரி", onclick: () => {
+              const k = Math.max(1, Math.min(40, parseInt(per.value, 10) || 4)); store.set("yaappu-split", String(k));
+              const ls = lineList(), chunks = [];
+              for (let i = 0; i < ls.length; i += k) chunks.push(ls.slice(i, i + k).join("\n"));
+              sOut.textContent = chunks.join("\n\n"); } }),
+            h("button", { class: "btn", type: "button", ic: "merge", text: "ஒரே பாடலாக இணை", onclick: () => { sOut.textContent = lineList().join("\n"); } })),
+          sOut,
+          h("div", { class: "copyrow" }, copyBtn("நகலெடு", () => sOut.textContent),
+            h("button", { class: "btn primary", type: "button", ic: "scan-search", text: "அளவிடு", onclick: () => sOut.textContent ? sendToAnalyse(sOut.textContent, "பிரித்த பாடல்") : toast("முதலில் பிரியுங்கள்", true) }))),
+        toolCard("unfold-horizontal", "இடைவெளி மீட்பு · பின்னோக்கு · பா கட்டமைப்புச் சோதனை", "தொடர் எழுத்தைத் தந்தால், தேர்ந்த பாவின் சீர், தளை, அடி விதிகளால் மட்டும் சீர் எல்லையையும் அடியையும் மீட்கும். இடைவெளியுடன் தந்தால், உங்கள் அமைப்பையும் இலக்கணம் மீட்டதையும் அருகருகே ஒப்பிடும்.", true,
+          rIn,
+          h("div", { class: "tool-row", style: "margin:.6rem 0" }, "பா:", meterSel,
+            h("button", { class: "btn primary", type: "button", ic: "wand-sparkles", text: "மீட்டுச் சோதி", onclick: doRebuild }),
+            h("span", { class: "meta", text: "● உங்கள் சொல் எல்லையோடு ஒத்தது · ◆ சொல்லின் நடுவே சீர் முடிந்தது" })),
+          rOut),
+        relicsCard(text => { rIn.value = text; meterSel.value = "venpaa"; doRebuild(); rIn.scrollIntoView({ behavior: "smooth", block: "center" }); })));
   }
   function verdictPill(r) {
     const err = r.violations.filter(v => v.severity === "error").length;
@@ -1083,15 +1503,17 @@
     if (!errs.length) return h("ul", {}, h("li", { text: "இந்தப் பாவின் விதிகள் அனைத்தும் பொருந்துகின்றன." }));
     return h("ul", {}, errs.slice(0, 6).map(v => h("li", { text: v.message })), errs.length > 6 ? h("li", { text: `… மேலும் ${errs.length - 6}` }) : null);
   }
-  function checkRow({ k, mine, rc }) {
+  function checkRow({ k, mine, rc, spaced }, total, adopt) {
     const sec = h("div", { class: "check-sec" });
-    if (state.verses.length > 1) sec.append(h("h4", { text: `பகுதி ${k + 1}` }));
-    if (!mine.seers.length) { sec.append(h("p", { class: "v-sub", text: "தமிழ் எழுத்துகள் கிடைக்கவில்லை." })); return sec; }
+    if (total > 1) sec.append(h("h4", { text: `பகுதி ${k + 1}` }));
+    if (!rc.seers.length) { sec.append(h("p", { class: "v-sub", text: "தமிழ் எழுத்துகள் கிடைக்கவில்லை." })); return sec; }
+    const rcCol = h("div", { class: "check-col" }, h("h4", {}, h("span", { text: "இலக்கணம் மீட்டது" }), verdictPill(rc)),
+      reconstruction(mine, rc, adopt), issueList(rc));
+    if (!spaced) { sec.append(h("div", { class: "check-grid" }, rcCol)); return sec; }
     sec.append(h("div", { class: "check-grid" },
       h("div", { class: "check-col" }, h("h4", {}, h("span", { text: "உங்கள் அமைப்பு" }), verdictPill(mine)),
         h("p", { class: "poem-text", text: mine.poem }), issueList(mine)),
-      h("div", { class: "check-col" }, h("h4", {}, h("span", { text: "இலக்கணம் மீட்டது" }), verdictPill(rc)),
-        reconstruction(mine, rc, k), issueList(rc))));
+      rcCol));
     return sec;
   }
 
@@ -1172,51 +1594,70 @@
     return h("div", {}, kv, h("details", { style: "margin-top:.7rem" }, h("summary", { text: "முழு முடிவு (JSON) — நிரல்களுக்கான தரவு வடிவம்" }), h("pre", { class: "json", text: toJson(r) })));
   }
 
-  /* ───────── wiring ───────── */
+  /* ───────── routing and wiring ───────── */
+  function route() {
+    const m = location.hash.match(/^#p=(.*)$/);
+    if (m) {
+      let text = "";
+      try { text = decodeURIComponent(m[1]); } catch {}
+      history.replaceState(null, "", location.pathname);
+      if (text.trim()) { src.value = text; titleIn.value = ""; state.editing = null; saveDraft(); updateCount(); analyse(text, { source: "link" }); }
+    }
+    state.route = location.hash === "#tools" ? "tools" : "analyse";
+    $("#view-analyse").hidden = state.route !== "analyse";
+    $("#view-tools").hidden = state.route !== "tools";
+    document.querySelectorAll("[data-route]").forEach(a => a.dataset.route === state.route ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    if (state.route === "tools") renderTools();
+  }
   function setTheme(t) {
     document.documentElement.dataset.theme = t;
     store.set("yaappu-theme", t);
-    $("#theme").textContent = t === "dark" ? "ஒளி" : "இருள்";
+    $("#theme").replaceChildren(icon(t === "dark" ? "sun" : "moon"), t === "dark" ? "ஒளி" : "இருள்");
     $("#theme").setAttribute("aria-pressed", String(t === "dark"));
   }
   $("#theme").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
-  src.addEventListener("input", () => run(false));
-  $("#gaps").addEventListener("change", () => run(true));
-  $("#parse").addEventListener("click", () => run(true));
-  $("#clear").addEventListener("click", () => { src.value = ""; src.focus(); run(true); });
-  async function loadFile(file) {
-    if (!file) return;
-    if (file.size > 2_000_000) { setStatus("\u0b95\u0bcb\u0baa\u0bcd\u0baa\u0bc1 \u0bae\u0bbf\u0b95\u0baa\u0bcd \u0baa\u0bc6\u0bb0\u0bbf\u0baf\u0ba4\u0bc1 (2 MB \u0bb5\u0bb0\u0bc8)", true); return; }
-    const text = await file.text();
-    state.sec = 0;
-    state.mode = "analysis"; store.set("yaappu-mode", "analysis");
-    src.value = text.replace(/\r\n?/g, "\n").trim();
-    setStatus(`${file.name} \u0b8f\u0bb1\u0bcd\u0bb1\u0baa\u0bcd\u0baa\u0b9f\u0bcd\u0b9f\u0ba4\u0bc1`);
-    run(true);
-  }
-  $("#upload").addEventListener("click", () => $("#file").click());
-  $("#file").addEventListener("change", e => { loadFile(e.target.files[0]); e.target.value = ""; });
-  src.addEventListener("dragover", e => { if (e.dataTransfer?.types?.includes("Files")) { e.preventDefault(); src.classList.add("drop"); } });
-  src.addEventListener("dragleave", () => src.classList.remove("drop"));
-  src.addEventListener("drop", e => {
-    const f = e.dataTransfer?.files?.[0];
-    src.classList.remove("drop");
-    if (f) { e.preventDefault(); loadFile(f); }
+  document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  $("#stepper").addEventListener("click", e => {
+    const go = e.target.closest("[data-go]")?.dataset.go;
+    if (go === "input") setStage("input");
+    if (go === "result" && state.last.length) { setStage("result"); renderAll(); }
   });
+  const editorAnalyse = () => analyse(src.value, { id: state.editing, title: titleIn.value.trim(), source: "paste" });
+  $("#analyse").addEventListener("click", editorAnalyse);
+  src.addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); editorAnalyse(); } });
+  src.addEventListener("input", () => { updateCount(); saveDraft(); setStatus(""); });
+  titleIn.addEventListener("input", saveDraft);
+  $("#clear").addEventListener("click", () => { src.value = ""; titleIn.value = ""; state.editing = null; saveDraft(); updateCount(); src.focus(); });
+  $("#back").addEventListener("click", () => { if (state.stage === "run") { ctl?.abort(); state.seq++; } setStage("input"); setTab("paste"); window.scrollTo({ top: 0 }); });
+  $("#new").addEventListener("click", () => { src.value = ""; titleIn.value = ""; state.editing = null; saveDraft(); updateCount(); setStage("input"); setTab("paste"); src.focus(); });
   $("#share").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(location.href); setStatus("இணைப்பு நகலெடுக்கப்பட்டது"); } catch { setStatus("இந்த முகவரிப் பட்டியே இணைப்பு", false); }
+    const url = location.origin + location.pathname + "#p=" + encodeURIComponent(state.current?.text || src.value);
+    try { await navigator.clipboard.writeText(url); toast("இணைப்பு நகலெடுக்கப்பட்டது"); } catch { toast("நகலெடுக்க முடியவில்லை", true); }
   });
-  src.addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); run(true); } });
-  buildSamples();
-  setTheme(document.documentElement.dataset.theme || "light");
+  $("[data-home]").addEventListener("click", e => { e.preventDefault(); location.hash = ""; setStage(state.last.length && state.stage === "result" ? "result" : "input"); });
+  $("#file").addEventListener("change", e => { loadFiles(e.target.files); e.target.value = ""; });
+  for (const el of [$("#dropzone"), src]) {
+    el.addEventListener("dragover", e => { if (e.dataTransfer?.types?.includes("Files")) { e.preventDefault(); el.classList.add("drop"); } });
+    el.addEventListener("dragleave", () => el.classList.remove("drop"));
+    el.addEventListener("drop", e => { el.classList.remove("drop"); if (e.dataTransfer?.files?.length) { e.preventDefault(); loadFiles(e.dataTransfer.files); } });
+  }
+  window.addEventListener("hashchange", route);
+
   (function boot() {
-    let initial = "";
-    const m = location.hash.match(/^#p=(.*)$/);
-    if (m) { try { initial = decodeURIComponent(m[1]); } catch {} }
-    if (!initial) initial = store.get("yaappu-text") || K391;
+    setTheme(document.documentElement.dataset.theme || "light");
+    buildSamples();
+    renderLibrary();
+    YaappuUI.attach($(".in-side"));
     $("#gaps").checked = store.get("yaappu-gaps") !== "0";
-    src.value = initial;
-    run(true);
+    $("#gaps").addEventListener("change", () => store.set("yaappu-gaps", $("#gaps").checked ? "1" : "0"));
+    try {
+      const d = JSON.parse(sess.get("yaappu-draft") || "null");
+      if (d) { src.value = d.text || ""; titleIn.value = d.title || ""; state.editing = d.editing || null; }
+    } catch {}
+    updateCount();
+    setTab(state.tab);
+    setStage("input");
+    route();
   })();
   </script>
 </body>

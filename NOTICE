@@ -1,0 +1,16 @@
+Yaappu Alavi (யாப்பு அளவி) — Tamil Yaappu acoustic parser
+Copyright 2026 Karthikeyan Venkatesan
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software developed by third parties:
+
+- Lucide icons (https://lucide.dev), ISC License,
+  Copyright (c) 2026 Lucide Icons and Contributors.
+  Some icons are derived from Feather (https://feathericons.com), MIT License,
+  Copyright (c) 2013-present Cole Bemis.
+  A subset of the icons is embedded in yaappu/static/icons.js.
+
+The full list of open-source components, fonts and images used by the
+application, with their licences, is in THIRD_PARTY_NOTICES.md and on the
+in-app page /urimangal.

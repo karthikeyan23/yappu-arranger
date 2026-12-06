@@ -61,7 +61,8 @@ ASIRIYAPPAA = Profile(
     "asiriyappaa", "ஆசிரியப்பா", "அகவலோசை",
     frozenset({"maa", "vila"}),
     frozenset({("maa", NER), ("vila", NIRAI)}),
-    frozenset({("maa", NIRAI), ("vila", NER), ("kaai", NER)}),
+    # Other தளை may mix into an ஆசிரியப்பா (பிற தளை விரவி வரும்), கலித்தளை included.
+    frozenset({("maa", NIRAI), ("vila", NER), ("kaai", NER), ("kaai", NIRAI)}),
     seer_note=frozenset({"kaai"}),
     min_seers=9, min_adi=3,
 )
@@ -103,6 +104,13 @@ def dat(prof: "Profile") -> str:
 
 KIND_TAMIL = {NER: "நேர்", NIRAI: "நிரை"}
 CLASS_TAMIL = {"maa": "மா", "vila": "விளம்", "kaai": "காய்", "kani": "கனி", "eetru": "ஈறு"}
+# The class as a kind of சீர், with the sandhi each name takes: விளம் → விளச்சீர்.
+SEER_KIND = {"maa": "மாச்சீர்", "vila": "விளச்சீர்", "kaai": "காய்ச்சீர்", "kani": "கனிச்சீர்", "eetru": "ஈற்றுச்சீர்"}
+
+
+def _are(n: int) -> str:
+    """உள்ளது / உள்ளன by number."""
+    return "உள்ளது" if n == 1 else "உள்ளன"
 
 
 @dataclass
@@ -384,7 +392,8 @@ def _materialise(prof: Profile, ctx: _Ctx, chain: list[_Opt], cost: int) -> PaaS
             if gap >= KANI_GAP:
                 violations.append(Violation(
                     "signature",
-                    f"சீர் {i - KANI_GAP + 2}–{i + 1}: கனிச்சீர் இல்லாமல் நீண்டு செல்கிறது; வஞ்சிப்பாவில் அடிக்கு ஒன்று வரும்.",
+                    f"சீர் {i - KANI_GAP + 2} முதல் {i + 1} வரை கனிச்சீர் ஒன்றும் இல்லை; "
+                    "வஞ்சிப்பாவில் அடிதோறும் கனிச்சீர் வர வேண்டும்.",
                     i - KANI_GAP + 1, i,
                 ))
                 gap = 0
@@ -406,14 +415,15 @@ def _materialise(prof: Profile, ctx: _Ctx, chain: list[_Opt], cost: int) -> PaaS
         if ctx.line_mode and ctx.n_lines < prof.min_adi:
             violations.append(Violation(
                 "adi-few",
-                f"{dat(prof)} குறைந்தது {prof.min_adi} அடி வேண்டும்; {ctx.n_lines} மட்டும்.",
+                f"{dat(prof)}க் குறைந்தது {prof.min_adi} அடி வேண்டும்; "
+                f"இங்கே {ctx.n_lines} அடி மட்டுமே {_are(ctx.n_lines)}.",
                 None,
             ))
         if prof.signature and not sig:
             msg = (
-                "கலித்தளை (காய் முன் நிரை) எங்கும் இல்லை."
+                "கலிப்பாவுக்கு உரிய கலித்தளை (காய் முன் நிரை) ஓரிடத்திலும் இல்லை."
                 if prof.signature == "kaai-nirai"
-                else "வஞ்சிப்பாவுக்கு உரிய கனிச்சீர் இல்லை."
+                else "வஞ்சிப்பாவுக்கு உரிய கனிச்சீர் ஒன்றும் இல்லை."
             )
             violations.append(Violation("signature", msg, None))
         if prof.signature == "kani" and sig:
@@ -421,7 +431,8 @@ def _materialise(prof: Profile, ctx: _Ctx, chain: list[_Opt], cost: int) -> PaaS
             if kanis * 4 < n_seers:
                 violations.append(Violation(
                     "signature",
-                    f"{n_seers} சீரில் கனிச்சீர் {kanis} மட்டும்; வஞ்சிப்பாவில் அடிக்கடி வரும்.",
+                    f"{n_seers} சீர்களில் கனிச்சீர் {kanis} மட்டுமே; "
+                    "வஞ்சிப்பாவில் கனிச்சீர் மிகுதியாக வர வேண்டும்.",
                     None,
                 ))
                 cost += HARD
@@ -440,43 +451,54 @@ def _violation(
         link = classify_link(prev, seer)
         return Violation(
             "thalai",
-            f"தளை தட்டுகிறது: {prev.name} → {seer.name} ({link.rule}) "
-            f"{link.label}; {loc(prof)} இது வராது.",
+            f"தளை தட்டுகிறது: {prev.name} → {seer.name} ({link.rule}) {link.label} ஆகிறது; "
+            f"{loc(prof)} இத்தளை வராது.",
             i - 1, i, sev,
         )
     if code == "thalai-note" and prev is not None:
         link = classify_link(prev, seer)
         return Violation(
             "thalai-note",
-            f"{prev.name} → {seer.name}: {link.label}; {loc(prof)} கலந்து வருவது, முதன்மைத் தளை அன்று.",
+            f"{prev.name} → {seer.name}: {link.label}. {loc(prof)} இது பிற தளையாகக் கலந்து வரலாம்; "
+            "முதன்மைத் தளை அன்று.",
             i - 1, i, sev,
         )
     if code == "seer-class":
         return Violation(
-            "seer-class", f"{seer.name} ({CLASS_TAMIL.get(seer.seer_class, '')}ச்சீர்) {loc(prof)} வராது.", i, None, sev
+            "seer-class",
+            f"“{seer.glyphs}” {seer.name}, ஒரு {SEER_KIND.get(seer.seer_class, 'சீர்')}; "
+            f"{loc(prof)} {SEER_KIND.get(seer.seer_class, 'இச்சீர்')} வராது.",
+            i, None, sev
         )
     if code == "seer-note":
         return Violation(
-            "seer-note", f"{seer.name} ({CLASS_TAMIL.get(seer.seer_class, '')}ச்சீர்) {loc(prof)} அரிது.", i, None, sev
+            "seer-note",
+            f"“{seer.glyphs}” {seer.name}, ஒரு {SEER_KIND.get(seer.seer_class, 'சீர்')}; "
+            f"{loc(prof)} இது அரிதாகவே வரும்.",
+            i, None, sev
         )
     if code == "seer-short":
         return Violation(
-            "seer-short", f"“{seer.glyphs}” ஒரே அசை; இடையில் தனிச் சீராக வராது.", i, None, sev
+            "seer-short",
+            f"“{seer.glyphs}” ஓரசை மட்டுமே; அடியின் இடையில் ஓரசை தனிச்சீராக வராது.",
+            i, None, sev
         )
     if code == "eetru":
         return Violation(
             "eetru",
-            f"ஈற்றுச் சீர் “{seer.glyphs}” நாள், மலர், காசு, பிறப்பு என்பதில் ஒன்றாக வேண்டும்.",
+            f"ஈற்றுச்சீர் “{seer.glyphs}” வெண்பாவுக்கு ஏற்றதன்று; "
+            "நாள், மலர், காசு, பிறப்பு ஆகிய வாய்பாடுகளில் ஒன்றாக வேண்டும்.",
             i, None, sev,
         )
     if code == "eetru-ukaram":
         return Violation(
             "eetru-ukaram",
-            f"ஈற்றுச் சீர் “{seer.glyphs}”: காசு, பிறப்பு உகரத்தில் முடிவது மரபு.",
+            f"ஈற்றுச்சீர் “{seer.glyphs}”: காசு, பிறப்பு வாய்பாட்டுச் சீர்கள் "
+            "குற்றியலுகரத்தில் முடிவதே மரபு.",
             i, None, sev,
         )
     if code == "short-final":
-        return Violation("short-final", f"ஈற்றுச் சீர் “{seer.glyphs}” ஒரே அசை.", i, None, sev)
+        return Violation("short-final", f"ஈற்றுச்சீர் “{seer.glyphs}” ஓரசைச் சீர்.", i, None, sev)
     return Violation(code, code, i, None, sev)
 
 
@@ -490,21 +512,24 @@ def _line_violation(prof: Profile, ctx: _Ctx, rank: int, count: int, i: int) -> 
         want = "3 அல்லது 4" if (prof.key == "asiriyappaa" or last) else "4"
     return Violation(
         "adi-count",
-        f"அடி {rank + 1}: {count} சீர்; {loc(prof)} {want} வேண்டும்.",
+        f"அடி {rank + 1}-இல் {count} சீர் {_are(count)}; {loc(prof)} இந்த அடிக்கு {want} சீர் வேண்டும்.",
         i, None, "error",
     )
 
 
 def _count_violation(prof: Profile, n: int) -> Violation:
     if prof.key == "venpaa":
-        msg = f"{n} சீர்: வெண்பாவில் அடிகள் நான்கு சீர், ஈற்றடி மூன்று (7, 11, 15…)."
+        msg = (
+            f"மொத்தம் {n} சீர். வெண்பாவில் அடிக்கு நான்கு சீர், ஈற்றடிக்கு மூன்று; "
+            "ஆகவே மொத்தம் 7, 11, 15 … என்று வர வேண்டும்."
+        )
     elif prof.key == "vanjipaa":
-        msg = f"{n} சீர்: வஞ்சிப்பா அடிகள் இரண்டு அல்லது மூன்று சீர்."
+        msg = f"மொத்தம் {n} சீர். வஞ்சிப்பாவின் அடிகள் இரண்டு அல்லது மூன்று சீர் கொண்டவை."
     else:
         msg = (
-            f"{n} சீர்: ஆசிரியப்பா குறைந்தது மூன்று அடி (அடிக்கு 3–4 சீர்)."
+            f"மொத்தம் {n} சீர். ஆசிரியப்பாவுக்குக் குறைந்தது மூன்று அடி (அடிக்கு 3–4 சீர்) வேண்டும்."
             if prof.key == "asiriyappaa"
-            else f"{n} சீர்: {prof.tamil} அடிகள் நான்கு சீர்; குறைந்தது மூன்று அடி."
+            else f"மொத்தம் {n} சீர். {prof.tamil}வின் அடிகள் நான்கு சீர் கொண்டவை; குறைந்தது மூன்று அடி வேண்டும்."
         )
     return Violation("adi-count", msg, None)
 

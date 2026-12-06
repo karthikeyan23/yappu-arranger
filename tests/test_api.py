@@ -21,13 +21,34 @@ def test_playground_page():
         "யாப்பு அளவி",
         "அளவிடு",
         'id="source"',
-        "இன்னும் அளவீடு இல்லை",
+        "பாடலைத் தாருங்கள்",
+        "yaappu-library",
+        "#tools",
         "குறள் 391",
         "இலக்கணம்",
-        "Noto Sans Tamil",
+        "Anek+Tamil",
+        "/theme.css",
         "/parse",
     ):
         assert needle in res.text, needle
+
+
+def test_theme_and_grammar_pages():
+    css = client.get("/theme.css")
+    assert css.status_code == 200
+    assert css.headers["content-type"].startswith("text/css")
+    assert "--poem" in css.text
+    js = client.get("/ui.js")
+    assert js.status_code == 200
+    assert "javascript" in js.headers["content-type"]
+    assert "ழ்" in js.text and "YaappuUI" in js.text
+    icons = client.get("/icons.js")
+    assert icons.status_code == 200
+    assert 'id="i-scan-search"' in icons.text and "Lucide" in icons.text
+    page = client.get("/ilakkanam")
+    assert 'id="twoway"' in page.text
+    assert "/theme.css" in page.text
+    assert 'id="boot"' in page.text and "/ui.js" in page.text
 
 
 def test_strip_whitespace_includes_zwsp():
@@ -93,3 +114,12 @@ def test_meter_forces_the_reading():
     assert forced["paa"]["meter"] == "asiriyappaa"
     assert forced["paa"]["status"] != "fits"
     assert client.post("/parse", json={"text": kural, "meter": "sonnet"}).status_code == 422
+
+
+def test_licences_page_and_footer() -> None:
+    page = client.get("/urimangal")
+    assert page.status_code == 200
+    assert "Apache License 2.0" in page.text and "Lucide" in page.text and "SIL OFL 1.1" in page.text
+    assert "github.com/karthikeyan23/yappu-arranger" in page.text
+    ui = client.get("/ui.js").text
+    assert "site-foot" in ui and "/urimangal" in ui

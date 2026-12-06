@@ -92,3 +92,17 @@ def test_veliviruttham_needs_one_closing_word_on_every_line():
 
 def test_kural_shape_is_no_paavinam():
     assert _names(["கற்க கசடறக் கற்பவை கற்றபின்", "நிற்க அதற்குத் தக"]) == set()
+
+
+PURAM_192_END = (
+    "காட்சியின் தெளிந்தனம் ஆகலின் மாட்சியின்\n"
+    "பெரியோரை வியத்தலும் இலமே\n"
+    "சிறியோரை இகழ்தல் அதனினும் இலமே"
+)
+
+
+def test_asiriyappa_keeps_the_poets_lines_through_kalithalai():
+    """பெரியோரை (காய்) → வியத்தலும் (நிரை) is கலித்தளை: a note in ஆசிரியப்பா, not a reason to cut lines."""
+    result = parse_venpaa(PURAM_192_END, meter="asiriyappaa")
+    assert [len(a.seers) for a in result.adis] == [4, 3, 4]
+    assert not [v for v in result.violations if v.severity == "error"]
