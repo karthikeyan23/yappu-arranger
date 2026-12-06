@@ -116,17 +116,32 @@ def _classify_cluster(cluster: str) -> tuple[Kind, str | None, str | None] | Non
 
 
 def tokenize(text: str) -> list[Token]:
-    """Tokenize Tamil text, skipping whitespace and punctuation."""
+    """Tokenize Tamil text.
+
+    Whitespace and punctuation are not tokens, but they are remembered: each
+    token carries `word` (bumped at any gap) and `line` (bumped at a newline).
+    """
     tokens: list[Token] = []
+    word = 0
+    line = 0
+    gap = False
     for cluster in grapheme_clusters(text):
         if cluster.isspace():
+            gap = True
+            if "\n" in cluster:
+                line += 1
             continue
         if len(cluster) == 1 and not cluster.isalpha() and cluster not in {AYTHAM, ANUSVARA}:
             if cluster not in MEI and cluster not in UYIR:
+                gap = True
                 continue
         classified = _classify_cluster(cluster)
         if classified is None:
+            gap = True
             continue
+        if gap and tokens:
+            word += 1
+        gap = False
         kind, vowel, consonant = classified
         tokens.append(
             Token(
@@ -135,6 +150,8 @@ def tokenize(text: str) -> list[Token]:
                 index=len(tokens),
                 vowel=vowel,
                 consonant=consonant,
+                word=word,
+                line=line,
             )
         )
     return tokens

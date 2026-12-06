@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
@@ -11,7 +12,7 @@ from pydantic import BaseModel, Field
 
 from yaappu.venpaa import parse_venpaa
 
-app = FastAPI(title="Yaappu Acoustic Parser", version="0.1.0")
+app = FastAPI(title="Yaappu Acoustic Parser", version="0.2.0")
 
 STATIC = Path(__file__).parent / "static"
 SEED_SPACED = "கற்க கசடறக் கற்பவை கற்றபின் நிற்க அதற்குத் தக"
@@ -20,7 +21,13 @@ _WS = re.compile(r"[\s\u200b\u200c\u200d\ufeff]+")
 
 
 class ParseRequest(BaseModel):
-    text: str = Field(..., min_length=1)
+    text: str = Field(..., min_length=1, max_length=20000)
+    ignore_gaps: bool = Field(
+        False, description="Treat the text as continuous: ignore spaces and newlines."
+    )
+    meter: Literal["venpaa", "asiriyappaa", "kalipaa", "vanjipaa"] | None = Field(
+        None, description="Read the text as this paa instead of the best fit."
+    )
 
 
 def strip_whitespace(text: str) -> str:
@@ -34,7 +41,12 @@ def health() -> dict[str, str]:
 
 @app.post("/parse")
 def parse(req: ParseRequest) -> dict:
-    return parse_venpaa(strip_whitespace(req.text)).to_dict()
+    return parse_venpaa(req.text, ignore_gaps=req.ignore_gaps, meter=req.meter).to_dict()
+
+
+@app.get("/ilakkanam", response_class=HTMLResponse)
+def grammar() -> str:
+    return (STATIC / "grammar.html").read_text(encoding="utf-8")
 
 
 @app.get("/", response_class=HTMLResponse)

@@ -81,12 +81,7 @@ def _class_of(token: Token, tokens: list[Token], kutriyal: set[int]) -> str:
             return "makara-kurukkam"
         return "mei"
 
-    if token.index in kutriyal or (
-        token.kind == "kural"
-        and token.vowel == "உ"
-        and token.consonant in VALLINAM
-        and nxt is None
-    ):
+    if token.index in kutriyal:
         return "kutriyalukaram"
 
     if (
@@ -94,7 +89,7 @@ def _class_of(token: Token, tokens: list[Token], kutriyal: set[int]) -> str:
         and token.vowel == "இ"
         and token.consonant in VALLINAM
         and nxt is not None
-        and nxt.vocalized
+        and nxt.consonant == "ய"
     ):
         return "kutriyaligaram"
 
@@ -113,6 +108,13 @@ def classify_maathirai(
     out: list[Maathirai] = []
     for token in tokens:
         cls = _class_of(token, tokens, marked)
+        prev = tokens[token.index - 1] if token.index > 0 else None
+        elongation = (
+            prev is not None
+            and prev.word == token.word
+            and prev.kind == "nedil"
+            and is_alabedhai_pair(prev, token)
+        )
         out.append(
             Maathirai(
                 token_index=token.index,
@@ -120,6 +122,7 @@ def classify_maathirai(
                 cls=cls,
                 tamil=TAMIL[cls],
                 clock=CLOCK[cls],
+                alabedhai=elongation,
             )
         )
     return out

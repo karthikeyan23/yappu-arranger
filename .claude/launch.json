@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "yaappu",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["-m", "yaappu", "--serve"],
+      "port": 43173
+    }
+  ]
+}

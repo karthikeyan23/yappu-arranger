@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>யாப்பு இலக்கணம் — யாப்பு அளவி</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <script>
+    try {
+      var t = localStorage.getItem("yaappu-theme");
+      if (!t && matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+      document.documentElement.dataset.theme = t || "light";
+    } catch (e) { document.documentElement.dataset.theme = "light"; }
+  </script>
+  <style>
+    :root {
+      --bg: #f3efe8; --manuscript: #f7f3ec; --panel: #fffdfb; --ink: #1c1712; --muted: #6f675c; --line: #e4dcd0;
+      --accent: #c2410c; --good: #146c32; --warn: #8a5a00; --bad: #a61b12;
+      --ner: #1d4e89; --ner-bg: #e7f0f8; --nirai: #8a4b12; --nirai-bg: #f8ecda;
+      --maa: #2c5f8a; --vila: #1f7a6b; --kaai: #b86a12; --kani: #a33b55; --eetru: #6d4ea8;
+      --tamil: "Noto Sans Tamil", "Tamil Sangam MN", "Tamil MN", "Nirmala UI", sans-serif; color-scheme: light;
+    }
+    html[data-theme="dark"] {
+      --bg: #100e0c; --manuscript: #181613; --panel: #221f1b; --ink: #f4efe8; --muted: #b3a89c; --line: #3a342c;
+      --accent: #e07a45; --good: #8ed7a8; --warn: #f0c46a; --bad: #ffb4ac;
+      --ner: #9ec4ea; --ner-bg: #1a3146; --nirai: #f0c48a; --nirai-bg: #3a2a16;
+      --maa: #7eb0d8; --vila: #7dcec2; --kaai: #e2b06a; --kani: #e7a0b2; --eetru: #c4b0e6; color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    body { margin: 0; font-family: var(--tamil); background: var(--bg); color: var(--ink); line-height: 1.65; }
+    a { color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    header.top { position: sticky; top: 0; z-index: 5; display: flex; gap: .8rem; align-items: center; justify-content: space-between;
+      padding: .6rem 1.2rem; background: color-mix(in srgb, var(--manuscript) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    header.top b { font-size: 1.05rem; }
+    .nav { display: flex; gap: .4rem; }
+    .btn { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: .28rem .8rem; font: inherit; font-size: .8rem; font-weight: 650; color: var(--ink); text-decoration: none; cursor: pointer; }
+    .btn:hover { border-color: var(--muted); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff7f3; }
+    .layout { display: grid; grid-template-columns: 13rem minmax(0, 46rem); gap: 2rem; justify-content: center; padding: 1.5rem 1.2rem 4rem; }
+    nav.toc { position: sticky; top: 4.6rem; align-self: start; display: grid; gap: .1rem; font-size: .84rem; }
+    nav.toc a { color: var(--muted); text-decoration: none; padding: .22rem .6rem; border-left: 2px solid var(--line); }
+    nav.toc a:hover { color: var(--ink); border-left-color: var(--accent); }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } nav.toc { display: none; } }
+    h1 { font-size: 1.9rem; margin: 0 0 .3rem; line-height: 1.25; }
+    .lede { color: var(--muted); margin: 0 0 1.6rem; }
+    section.sec { margin: 0 0 2.2rem; }
+    h2 { font-size: 1.3rem; margin: 0 0 .4rem; display: flex; gap: .6rem; align-items: baseline; }
+    h2 small { color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .02em; }
+    p { margin: .4rem 0; }
+    .muted { color: var(--muted); }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem; margin: .7rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th { text-align: left; font-size: .72rem; color: var(--muted); font-weight: 700; padding: .25rem .6rem; }
+    td { padding: .4rem .6rem; border-top: 1px solid var(--line); vertical-align: top; }
+    td.num { font-weight: 700; white-space: nowrap; }
+    .chip { display: inline-block; border-radius: 8px; padding: 0 .45rem; font-weight: 700; font-size: .85rem; }
+    .chip.ner { background: var(--ner-bg); color: var(--ner); }
+    .chip.nirai { background: var(--nirai-bg); color: var(--nirai); }
+    .c-maa { color: var(--maa); } .c-vila { color: var(--vila); } .c-kaai { color: var(--kaai); } .c-kani { color: var(--kani); }
+    .rule { border-left: 3px solid var(--accent); padding: .1rem 0 .1rem .8rem; margin: .6rem 0; }
+    .rule.warn { border-left-color: var(--warn); }
+    ul.plain { margin: .4rem 0; padding-left: 1.2rem; }
+    ul.plain li { margin: .15rem 0; }
+    .try { font-size: .78rem; margin-left: .4rem; }
+    .ex { font-size: 1.1rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <b>யாப்பு அளவி · இலக்கணம்</b>
+    <div class="nav">
+      <a class="btn primary" href="/">← அளவியைத் திற</a>
+      <button class="btn" id="theme" type="button">இருள்</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="உள்ளடக்கம்">
+      <a href="#maathirai">1 · மாத்திரை</a>
+      <a href="#asai">2 · அசை</a>
+      <a href="#seer">3 · சீர்</a>
+      <a href="#thalai">4 · தளை</a>
+      <a href="#adi">5 · அடி</a>
+      <a href="#thodai">6 · தொடை</a>
+      <a href="#paa">பா வகைகள்</a>
+      <a href="#special">சிறப்பு விதிகள்</a>
+      <a href="#infer">இடைவெளி ஊகம்</a>
+      <a href="#marks">குறியீடுகள்</a>
+    </nav>
+
+    <main>
+      <h1>யாப்பு இலக்கணம்</h1>
+      <p class="lede">இந்த அளவி பயன்படுத்தும் விதிகள், அடுக்கடுக்காக. ஒவ்வோர் அடுக்கும் முந்தையதன் வெளியீட்டை உள்ளீடாகக் கொள்ளும். அகராதி இல்லை; ஒலிப்பு மட்டும்.</p>
+
+      <section class="sec" id="maathirai">
+        <h2>1 · மாத்திரை <small>எழுத்து</small></h2>
+        <p>ஒவ்வோர் எழுத்தின் கால அளவு. மெய் எழுத்து தனியாக அசையை உருவாக்காது; முன் உள்ள உயிர் அலகோடு ஒட்டிக்கொள்ளும்.</p>
+        <div class="card"><table>
+          <tr><th>வகை</th><th>எழுத்துகள்</th><th>மாத்திரை</th></tr>
+          <tr><td>உயிர்க் / உயிர்மெய்க் குறில்</td><td>அ இ உ எ ஒ · க சி து பெ நொ</td><td class="num">1</td></tr>
+          <tr><td>உயிர் / உயிர்மெய் நெடில்</td><td>ஆ ஈ ஊ ஏ ஐ ஓ ஔ · கா சீ மை</td><td class="num">2</td></tr>
+          <tr><td>மெய், ஆய்தம்</td><td>க் ச் த் ம் ன் · ஃ</td><td class="num">½</td></tr>
+          <tr><td>குற்றியலுகரம், குற்றியலிகரம்</td><td>நாடு-வின் டு · நாடியாது-வின் டி</td><td class="num">½</td></tr>
+          <tr><td>ஆய்தக்குறுக்கம், மகரக்குறுக்கம்</td><td>கஃறீது · போன்ம்</td><td class="num">¼</td></tr>
+          <tr><td>அளபெடை</td><td>ஆஅ, ஓஒ, தொழாஅர்</td><td class="num">நெடில் 2 + கூடுதல் உயிர் 1 = 3</td></tr>
+        </table></div>
+      </section>
+
+      <section class="sec" id="asai">
+        <h2>2 · அசை <small>சொல்லுக்குள்ளே</small></h2>
+        <p>எழுத்துகள் இடமிருந்து வலமாக ஓர் அசைச் சாளரத்தில் விழுகின்றன. ஒவ்வொரு சாளரமும் நேர் (1) அல்லது நிரை (0).</p>
+        <div class="card"><table>
+          <tr><th>அசை</th><th>வடிவம்</th><th>எடுத்துக்காட்டு</th></tr>
+          <tr><td><span class="chip ner">நேர் 1</span></td><td>தனிக்குறில்</td><td class="ex">க · அ</td></tr>
+          <tr><td></td><td>குறில் + ஒற்று</td><td class="ex">கல் · அம் · கற்</td></tr>
+          <tr><td></td><td>தனிநெடில்</td><td class="ex">கா · வா</td></tr>
+          <tr><td></td><td>நெடில் + ஒற்று</td><td class="ex">கால் · பார்</td></tr>
+          <tr><td><span class="chip nirai">நிரை 0</span></td><td>இருக்குறில்</td><td class="ex">கட · அணி</td></tr>
+          <tr><td></td><td>இருக்குறில் + ஒற்று</td><td class="ex">கடல் · அணிந்</td></tr>
+          <tr><td></td><td>குறில் + நெடில்</td><td class="ex">கலா · பலா</td></tr>
+          <tr><td></td><td>குறில் + நெடில் + ஒற்று</td><td class="ex">கலான் · நிலாம்</td></tr>
+        </table></div>
+        <div class="rule"><b>விதி 2.1 · உயிர் எண்ணிக்கை.</b> ஓர் அசையில் உயிர் அலகு இரண்டுக்கு மேல் இராது. மூன்றாவது வந்தால் அதற்கு முன்பே அசை பிரியும்: அகர → அக | ர.</div>
+        <div class="rule"><b>விதி 2.2 · நெடில் நிரையைத் தொடங்காது.</b> நெடிலைத் தொடர்ந்து குறில் வந்தால் இரண்டு நேர்: காடை → கா | டை.</div>
+        <div class="rule"><b>விதி 2.3 · ஒற்று அசையை மூடும்.</b> குறிலைத் தொடர்ந்து ஒற்று வந்தால் அது நேர்; அடுத்த எழுத்தோடு நிரை சேராது: கற்க → கற் | க (நேர் நேர்), கற்பவை → கற் | பவை.</div>
+        <div class="rule"><b>விதி 2.4 · அசை சொல்லைத் தாண்டாது.</b> நிரை ஒரே சொல்லுக்குள் மட்டும் அமையும். சொல்லின் இறுதியில் தனியே நிற்கும் குறில் நேர்: ஆதி → ஆ | தி.</div>
+      </section>
+
+      <section class="sec" id="seer">
+        <h2>3 · சீர் <small>அசைகளின் தொகுதி</small></h2>
+        <p>அசைகள் தொகுந்து சீர் ஆகின்றன. வாய்பாடு இறுதி அசையால் மா, விளம், காய், கனி என்று வகைப்படும்.</p>
+        <div class="card"><table>
+          <tr><th>வாய்பாடு</th><th>அசை</th><th>வகை</th></tr>
+          <tr><td colspan="3" class="muted">ஈரசைச் சீர் · இயற்சீர்</td></tr>
+          <tr><td class="ex">தேமா</td><td>1 1 · நேர் நேர்</td><td class="c-maa">மா</td></tr>
+          <tr><td class="ex">புளிமா</td><td>0 1 · நிரை நேர்</td><td class="c-maa">மா</td></tr>
+          <tr><td class="ex">கூவிளம்</td><td>1 0 · நேர் நிரை</td><td class="c-vila">விளம்</td></tr>
+          <tr><td class="ex">கருவிளம்</td><td>0 0 · நிரை நிரை</td><td class="c-vila">விளம்</td></tr>
+          <tr><td colspan="3" class="muted">மூவசைச் சீர் · வெண்சீர் (காய்: ஈற்றில் நேர் சேர்ந்தது)</td></tr>
+          <tr><td class="ex">தேமாங்காய்</td><td>1 1 1</td><td class="c-kaai">காய்</td></tr>
+          <tr><td class="ex">புளிமாங்காய்</td><td>0 1 1</td><td class="c-kaai">காய்</td></tr>
+          <tr><td class="ex">கூவிளங்காய்</td><td>1 0 1</td><td class="c-kaai">காய்</td></tr>
+          <tr><td class="ex">கருவிளங்காய்</td><td>0 0 1</td><td class="c-kaai">காய்</td></tr>
+          <tr><td colspan="3" class="muted">மூவசைச் சீர் · வஞ்சியுரிச்சீர் (கனி: ஈற்றில் நிரை சேர்ந்தது)</td></tr>
+          <tr><td class="ex">தேமாங்கனி</td><td>1 1 0</td><td class="c-kani">கனி</td></tr>
+          <tr><td class="ex">புளிமாங்கனி</td><td>0 1 0</td><td class="c-kani">கனி</td></tr>
+          <tr><td class="ex">கூவிளங்கனி</td><td>1 0 0</td><td class="c-kani">கனி</td></tr>
+          <tr><td class="ex">கருவிளங்கனி</td><td>0 0 0</td><td class="c-kani">கனி</td></tr>
+        </table></div>
+        <div class="rule"><b>ஈற்றுச்சீர் (வெண்பா).</b> நாள் (நேர்) · மலர் (நிரை) · காசு (நேர் நேர்) · பிறப்பு (நிரை நேர்). காசு, பிறப்பு இரண்டிலும் இறுதி உகரம் குற்றியலுகரமாக இருப்பது மரபு.</div>
+      </section>
+
+      <section class="sec" id="thalai">
+        <h2>4 · தளை <small>சீர்களின் இணைப்பு</small></h2>
+        <p>நின்ற சீரின் இறுதி வகையும், வரும் சீரின் முதல் அசையும் சேரும் முறை. ஏழு தளைகள்.</p>
+        <div class="card"><table>
+          <tr><th>#</th><th>தளை</th><th>நிபந்தனை</th><th>பா</th></tr>
+          <tr><td class="num">1</td><td>நேரொன்றாசிரியத்தளை</td><td>மா → நேர்</td><td>ஆசிரியப்பா</td></tr>
+          <tr><td class="num">2</td><td>நிரையொன்றாசிரியத்தளை</td><td>விளம் → நிரை</td><td>ஆசிரியப்பா</td></tr>
+          <tr><td class="num">3</td><td>இயற்சீர் வெண்டளை</td><td>மா → நிரை · விளம் → நேர்</td><td>வெண்பா</td></tr>
+          <tr><td class="num">4</td><td>வெண்சீர் வெண்டளை</td><td>காய் → நேர்</td><td>வெண்பா</td></tr>
+          <tr><td class="num">5</td><td>கலித்தளை</td><td>காய் → நிரை</td><td>கலிப்பா</td></tr>
+          <tr><td class="num">6</td><td>ஒன்றிய வஞ்சித்தளை</td><td>கனி → நிரை</td><td>வஞ்சிப்பா</td></tr>
+          <tr><td class="num">7</td><td>ஒன்றாத வஞ்சித்தளை</td><td>கனி → நேர்</td><td>வஞ்சிப்பா</td></tr>
+        </table></div>
+        <p class="muted">அளவி இதைச் சரிபார்க்கும் தொகுப்பி போல் பயன்படுத்துகிறது: தளை தட்டினால் எந்தச் சீரிடையே என்பதைக் குறிக்கும்; ஒரு குறளில் ஒரு தளை தட்டினாலும் அதை வெண்பாவாகவே கருதித் திருத்தம் காட்டும்.</p>
+      </section>
+
+      <section class="sec" id="adi">
+        <h2>5 · அடி <small>வரி</small></h2>
+        <p>அடி என்பது ஒரு வரியில் உள்ள சீர்களின் எண்ணிக்கையால் பெயர் பெறும். பாடலில் புதிய வரி இட்டால் அதுவே அடி எல்லையாகக் கொள்ளப்படும்.</p>
+        <div class="card"><table>
+          <tr><th>பெயர்</th><th>சீர்</th></tr>
+          <tr><td>குறளடி</td><td class="num">2 (வரை)</td></tr>
+          <tr><td>சிந்தடி</td><td class="num">3</td></tr>
+          <tr><td>அளவடி (நேரடி)</td><td class="num">4</td></tr>
+          <tr><td>நெடிலடி</td><td class="num">5</td></tr>
+          <tr><td>கழிநெடிலடி</td><td class="num">6 அல்லது மேல்</td></tr>
+        </table></div>
+      </section>
+
+      <section class="sec" id="thodai">
+        <h2>6 · தொடை <small>ஒலி ஒப்புமை</small></h2>
+        <p>எட்டுத் தொடைகளில் ஏழை எழுத்து ஒப்பால் அளவி காண்கிறது. முரண் சொற்பொருளை நம்பியது; அளவி அதைத் தீர்மானிக்காது.</p>
+        <div class="card"><table>
+          <tr><th>தொடை</th><th>விதி</th></tr>
+          <tr><td>மோனை</td><td>சீர்களின் முதல் எழுத்து ஒன்றுதல். இன எழுத்தும் ஒன்றாகக் கொள்ளப்படும்:<br/>அ ஆ ஐ ஔ · இ ஈ எ ஏ · உ ஊ ஒ ஓ · ம வ · ச த · ந ஞ</td></tr>
+          <tr><td>எதுகை</td><td>இரண்டாம் எழுத்து ஒன்றுதல்; முதல் எழுத்தின் குறில்/நெடிலும் ஒன்றவேண்டும். ற் வேறு, று வேறு.</td></tr>
+          <tr><td>இயைபு</td><td>அடிகளின் இறுதி எழுத்து ஒன்றுதல்.</td></tr>
+          <tr><td>அளபெடை</td><td>ஓர் அடியில் இரண்டு அல்லது மேற்பட்ட சீர்களில் அளபெடை (தொழாஅர், ஓஒதல்).</td></tr>
+          <tr><td>அந்தாதி</td><td>ஓர் அடியின் இறுதிச் சீர், அசை அல்லது எழுத்தே அடுத்த அடியின் தொடக்கம்.</td></tr>
+          <tr><td>இரட்டை</td><td>அடி முழுதும் ஒரே சொல் மீண்டும் வருவது.</td></tr>
+          <tr><td>செந்தொடை</td><td>மேற்கண்ட எந்தத் தொடையும் அடிக்குள் இல்லாதது.</td></tr>
+          <tr><td>முரண்</td><td>எதிர்ச்சொற்கள் (இன்பம் – துன்பம்). பொருள் வேண்டுவதால் கணிக்கப்படாது.</td></tr>
+        </table></div>
+        <div class="card"><b>மோனை, எதுகை, அளபெடை வடிவங்கள்</b> (முதற் சீரோடு ஒன்றும் சீர்கள்)
+          <table>
+            <tr><td>இணை</td><td>1 · 2</td><td>கூழை</td><td>1 · 2 · 3</td></tr>
+            <tr><td>பொழிப்பு</td><td>1 · 3</td><td>மேற்கதுவாய்</td><td>1 · 3 · 4</td></tr>
+            <tr><td>ஒரூஉ</td><td>1 · 4</td><td>கீழ்க்கதுவாய்</td><td>1 · 2 · 4</td></tr>
+            <tr><td></td><td></td><td>முற்று</td><td>1 · 2 · 3 · 4</td></tr>
+          </table></div>
+      </section>
+
+      <section class="sec" id="paa">
+        <h2>பா வகைகள் <small>நான்கு</small></h2>
+        <p>அளவி நான்கு பாவுக்கும் தனித்தனியாகச் சீர் பிரித்து, எது குறைவான விதி மீறலுடன் பொருந்துகிறது என்பதைக் காட்டும்.</p>
+        <div class="card"><table>
+          <tr><th>பா</th><th>ஓசை</th><th>தளை</th><th>சீர்</th><th>அடி</th></tr>
+          <tr><td><b>வெண்பா</b></td><td>செப்பல்</td><td>3, 4</td><td>இயற்சீர், வெண்சீர் (கனி இல்லை)</td><td>4 சீர்; ஈற்றடி 3; ஈறு நாள் · மலர் · காசு · பிறப்பு; குறைந்தது 2 அடி</td></tr>
+          <tr><td><b>ஆசிரியப்பா</b></td><td>அகவல்</td><td>1, 2 (3 கலக்கலாம்)</td><td>இயற்சீர்; காய் அரிது</td><td>அடிக்கு 3–4 சீர்; குறைந்தது 3 அடி</td></tr>
+          <tr><td><b>கலிப்பா</b></td><td>துள்ளல்</td><td>5 (+ வெண்டளை)</td><td>இயற்சீர், வெண்சீர்</td><td>4 சீர்; குறைந்தது 3 அடி</td></tr>
+          <tr><td><b>வஞ்சிப்பா</b></td><td>தூங்கல்</td><td>6, 7</td><td>இயற்சீர், கனி (அடிக்கு ஒன்று)</td><td>2 அல்லது 3 சீர்</td></tr>
+        </table></div>
+        <div class="rule warn"><b>தீர்ப்பு.</b> ஒரு பாவின் விதிகள் அனைத்தும் பொருந்தினால் அதுவே. எதுவும் முழுதாகப் பொருந்தாவிட்டால், வடிவம் (அடி நீளம், ஈற்றுச்சீர், அடையாளச் சீர்) எந்தப் பாவுக்கு நெருக்கமோ அதைத் தேர்ந்து, அதன் தளைத் தவறுகளைத் திருத்தங்களாகக் காட்டும்.</div>
+      </section>
+
+      <section class="sec" id="special">
+        <h2>சிறப்பு விதிகள்</h2>
+        <h3>குற்றியலுகரம்</h3>
+        <p>சொல் இறுதியில் வல்லினத்தின் மேல் ஏறிய உகரம் (நாடு, வரகு, எஃகு, உலகு). தனிக்குறிலுக்குப் பின் வரும் இரண்டெழுத்துச் சொல் (அது, பசு, படு) முற்றியலுகரம்; அது முழு மாத்திரை.</p>
+        <p>குற்றியலுகரத்துக்கு இரண்டு வாசிப்பு: முழு உகரம், அல்லது ½ மாத்திரை ஒற்றுபோல் முன் அசையை மூடுவது (உலகு → உலகு = நிரை, மலர்). இரண்டும் பொருந்தினால் ஒற்றுபோன்ற வாசிப்பே தேர்வு.</p>
+        <h3>அளபெடை</h3>
+        <p>நெடிலுக்குப் பின் வரும் கூடுதல் உயிர் (ஆஅ, ஓஒ, தொழாஅர்) தனி எழுத்தாக அடுத்த அசையைத் தொடங்கும்: தொழாஅர் → தொழா | அர் (நிரை நேர்). அதற்கு 1 மாத்திரை; நெடிலோடு சேர்த்து 3.</p>
+        <h3>சீர் சொல்லைத் தாண்டலாம்</h3>
+        <p>ஒரு சீர் சொல்லுக்கு உட்பட்ட அசைகளால் மட்டுமில்லை. நீண்ட சொல் பல சீராகப் பிரியும்; குறுஞ்சொற்கள் சேர்ந்து ஒரு சீராகும் (வேண்டுதல்வேண் | டாமை). அளவி சொல்லுக்குள் சீரை முடிப்பதை இறுதித் தீர்வாகவே செய்யும்.</p>
+      </section>
+
+      <section class="sec" id="infer">
+        <h2>இடைவெளி ஊகம் <small>தொடர் எழுத்தை மீட்டமைத்தல்</small></h2>
+        <p>இடைவெளி இல்லாத உரையில் சொல் எல்லையை அளவி ஒலிப்பு விதிகளால் மட்டும் ஊகிக்கும்:</p>
+        <ul class="plain">
+          <li><b>தனி உயிர்</b> (அ, ஆ, இ …) சொல்லின் நடுவில் வராது; அதற்கு முன் சொல் முடியும். (அளபெடையின் கூடுதல் உயிர் இதற்கு விலக்கு.)</li>
+          <li><b>மொழி முதல்:</b> சொல் உயிரிலோ க ச த ந ப ம வ ய ஞ ங-விலோ மட்டும் தொடங்கும். ட ர ல ள ழ ற ன ண-வில் தொடங்காது.</li>
+          <li><b>மொழி இறுதி:</b> சொல் உயிர், உயிர்மெய், அல்லது ஞ் ண் ந் ம் ன் ய் ர் ல் வ் ழ் ள்-இல் முடியும். க் ச் ட் த் ப் ற் முடிவது அடுத்த சொல் அதே வல்லினத்தில் தொடங்கும்போது மட்டும் (கசடறக் கற்பவை).</li>
+          <li>மீதமுள்ள ஐயங்களை நேர்/நிரை, தளை, அடி விதிகள் தீர்மானிக்கும். ஒரு சொல்லுக்குள் ஊகிக்கப்பட்ட முடிவுக்கு சிறு தண்டம்; வாசிப்புகள் சமமாக இருந்தால் வேறு வாசிப்பும் சரியாக இருக்கலாம்.</li>
+        </ul>
+        <p><a class="btn" href="/#p=%E0%AE%95%E0%AE%B1%E0%AF%8D%E0%AE%95%E0%AE%95%E0%AE%9A%E0%AE%9F%E0%AE%B1%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%B1%E0%AF%8D%E0%AE%AA%E0%AE%B5%E0%AF%88%E0%AE%95%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%AA%E0%AE%BF%E0%AE%A9%E0%AF%8D%E0%AE%A8%E0%AE%BF%E0%AE%B1%E0%AF%8D%E0%AE%95%E0%AE%85%E0%AE%A4%E0%AE%B1%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%95">தொடர் எழுத்தில் குறள் 391-ஐச் சோதி →</a></p>
+      </section>
+
+      <section class="sec" id="marks">
+        <h2>குறியீடுகள்</h2>
+        <ul class="plain">
+          <li><b>|</b> அசை எல்லை</li>
+          <li><b>இடைவெளி</b> சொல் அல்லது சீர் எல்லை</li>
+          <li><b>புதிய வரி</b> அடி எல்லை · <b>வெற்று வரி</b> பாடலுக்குப் பாடல்</li>
+          <li><span class="chip ner">நேர் 1</span> <span class="chip nirai">நிரை 0</span> · சீர் அட்டையின் நிறம் வகையைக் காட்டும்: மா, விளம், காய், கனி, ஈறு</li>
+          <li>✓ தளை பொருந்தியது · ◐ கலந்து வந்தது · ✗ தளை தட்டியது</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script>
+    const btn = document.getElementById("theme");
+    function setTheme(t) {
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem("yaappu-theme", t); } catch (e) {}
+      btn.textContent = t === "dark" ? "ஒளி" : "இருள்";
+    }
+    btn.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+    setTheme(document.documentElement.dataset.theme);
+  </script>
+</body>
+</html>

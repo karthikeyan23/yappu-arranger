@@ -1,7 +1,7 @@
 """Seer mnemonics: Iyarseer (2 asai) and Venseer (3 asai).
 
 தேமா 1+1, புளிமா 0+1 (Maa, end Ner)
-கருவிளம் 1+0, கூவிளம் 0+0 (Vila, end Nirai)
+கூவிளம் 1+0, கருவிளம் 0+0 (Vila, end Nirai)
 *ங்காய் last Ner (Kaai); *ங்கனி last Nirai (Kani)
 
 Eetru-seer shapes (no lexicon): நாள், மலர், காசு, பிறப்பு.
@@ -14,19 +14,19 @@ from yaappu.models import Asai, Seer, SeerClass
 IYARSEER: dict[tuple[int, ...], tuple[str, SeerClass]] = {
     (1, 1): ("தேமா", "maa"),
     (0, 1): ("புளிமா", "maa"),
-    (1, 0): ("கருவிளம்", "vila"),
-    (0, 0): ("கூவிளம்", "vila"),
+    (1, 0): ("கூவிளம்", "vila"),
+    (0, 0): ("கருவிளம்", "vila"),
 }
 
 VENSEER: dict[tuple[int, ...], tuple[str, SeerClass]] = {
     (1, 1, 1): ("தேமாங்காய்", "kaai"),
     (0, 1, 1): ("புளிமாங்காய்", "kaai"),
-    (1, 0, 1): ("கருவிளங்காய்", "kaai"),
-    (0, 0, 1): ("கூவிளங்காய்", "kaai"),
+    (1, 0, 1): ("கூவிளங்காய்", "kaai"),
+    (0, 0, 1): ("கருவிளங்காய்", "kaai"),
     (1, 1, 0): ("தேமாங்கனி", "kani"),
     (0, 1, 0): ("புளிமாங்கனி", "kani"),
-    (1, 0, 0): ("கருவிளங்கனி", "kani"),
-    (0, 0, 0): ("கூவிளங்கனி", "kani"),
+    (1, 0, 0): ("கூவிளங்கனி", "kani"),
+    (0, 0, 0): ("கருவிளங்கனி", "kani"),
 }
 
 EETRU_SEER: dict[tuple[int, ...], tuple[str, SeerClass]] = {

@@ -4,6 +4,8 @@ from yaappu.api import SAMPLE, SEED_SPACED, app, strip_whitespace
 
 client = TestClient(app)
 
+KURAL_391_NAMES = ["தேமா", "கருவிளம்", "கூவிளம்", "கூவிளம்", "தேமா", "புளிமா", "மலர்"]
+
 
 def test_health():
     res = client.get("/health")
@@ -15,43 +17,79 @@ def test_playground_page():
     res = client.get("/")
     assert res.status_code == 200
     assert "text/html" in res.headers["content-type"]
-    assert "யாப்பு அளவி" in res.text
-    assert "அளவிடு" in res.text
-    assert 'id="source"' in res.text
-    assert 'id="continuous"' in res.text
-    assert SEED_SPACED in res.text
-    assert "இன்னும் அளவீடு இல்லை" in res.text
-    assert "இறுதிப் பாடல்" in res.text
-    assert "அசை · மாத்திரை" in res.text
-    assert "Noto Sans Tamil" in res.text
+    for needle in (
+        "யாப்பு அளவி",
+        "அளவிடு",
+        'id="source"',
+        "இன்னும் அளவீடு இல்லை",
+        "குறள் 391",
+        "இலக்கணம்",
+        "Noto Sans Tamil",
+        "/parse",
+    ):
+        assert needle in res.text, needle
 
 
 def test_strip_whitespace_includes_zwsp():
-    assert strip_whitespace("கற்\u200bக கச") == "கற்ககச"
+    assert strip_whitespace("கற்​க கச") == "கற்ககச"
 
 
 def test_parse_endpoint_kural_391():
-    res = client.post("/parse", json={"text": SAMPLE})
+    res = client.post("/parse", json={"text": SEED_SPACED})
     assert res.status_code == 200
     body = res.json()
-    assert [s["name"] for s in body["seers"]] == [
-        "தேமா",
-        "புளிமாங்காய்",
-        "தேமாங்காய்",
-        "தேமாங்காய்",
-        "தேமா",
-        "புளிமா",
-        "மலர்",
-    ]
+    assert [s["name"] for s in body["seers"]] == KURAL_391_NAMES
     assert [a["name"] for a in body["adis"]] == ["அளவடி", "சிந்தடி"]
     assert body["poem"] == "கற்க கசடறக் கற்பவை கற்றபின்\nநிற்க அதற்குத் தக"
     assert "|" not in body["poem"]
+    assert body["mode"] == "spaced"
+    assert body["paa"]["status"] == "fits"
     assert body["seers"][0]["asais"][0]["glyphs"] == "கற்"
     assert body["seers"][0]["asais"][0]["token_indices"] == [0, 1]
     assert body["notation"].splitlines()[0].replace("|", "") == "கற்க கசடறக் கற்பவை கற்றபின்"
+    assert {r["key"] for r in body["reports"]} == {"venpaa", "kalipaa", "vanjipaa", "asiriyappaa"}
 
 
-def test_parse_strips_spaced_seed():
-    spaced = client.post("/parse", json={"text": SEED_SPACED}).json()
+def test_newlines_are_adi_hints():
+    res = client.post("/parse", json={"text": "கற்க கசடறக் கற்பவை கற்றபின்\nநிற்க அதற்குத் தக"})
+    body = res.json()
+    assert body["line_hints"] is True
+    assert [len(a["seers"]) for a in body["adis"]] == [4, 3]
+
+
+def test_ignore_gaps_matches_the_continuous_sample():
+    gapped = client.post("/parse", json={"text": SEED_SPACED, "ignore_gaps": True}).json()
     tight = client.post("/parse", json={"text": SAMPLE}).json()
-    assert [s["name"] for s in spaced["seers"]] == [s["name"] for s in tight["seers"]]
+    assert gapped["mode"] == "continuous"
+    assert [s["name"] for s in gapped["seers"]] == [s["name"] for s in tight["seers"]]
+
+
+def test_parse_rejects_empty_text():
+    assert client.post("/parse", json={"text": ""}).status_code == 422
+
+
+def test_whitespace_only_text_is_an_empty_result():
+    body = client.post("/parse", json={"text": "  \n "}).json()
+    assert body["paa"]["status"] == "empty"
+    assert body["seers"] == []
+
+
+def test_grammar_page_is_separate():
+    res = client.get("/ilakkanam")
+    assert res.status_code == 200
+    assert "text/html" in res.headers["content-type"]
+    for needle in ("யாப்பு இலக்கணம்", "மாத்திரை", "தளை", "தொடை", "குற்றியலுகரம்", "இடைவெளி ஊகம்"):
+        assert needle in res.text, needle
+    home = client.get("/").text
+    assert 'href="/ilakkanam"' in home
+    assert 'id="grammar"' not in home
+
+
+def test_meter_forces_the_reading():
+    kural = "கற்க கசடறக் கற்பவை கற்றபின்\nநிற்க அதற்குத் தக"
+    best = client.post("/parse", json={"text": kural}).json()
+    assert best["paa"]["meter"] == "venpaa"
+    forced = client.post("/parse", json={"text": kural, "meter": "asiriyappaa"}).json()
+    assert forced["paa"]["meter"] == "asiriyappaa"
+    assert forced["paa"]["status"] != "fits"
+    assert client.post("/parse", json={"text": kural, "meter": "sonnet"}).status_code == 422

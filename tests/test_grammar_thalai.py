@@ -13,13 +13,13 @@ def _seer(bits: tuple[int, ...], cls: str, name: str) -> Seer:
 
 
 def test_yapparungalam_seers_not_swapped():
-    assert IYARSEER[(1, 0)] == ("கருவிளம்", "vila")
-    assert IYARSEER[(0, 0)] == ("கூவிளம்", "vila")
+    assert IYARSEER[(1, 0)] == ("கூவிளம்", "vila")
+    assert IYARSEER[(0, 0)] == ("கருவிளம்", "vila")
 
 
 def test_all_seven_thalai_labels():
     maa = _seer((1, 1), "maa", "தேமா")
-    vila = _seer((1, 0), "vila", "கருவிளம்")
+    vila = _seer((1, 0), "vila", "கூவிளம்")
     kaai = _seer((1, 1, 1), "kaai", "தேமாங்காய்")
     kani = _seer((1, 1, 0), "kani", "தேமாங்கனி")
     starts_ner = _seer((1, 1), "maa", "தேமா")
@@ -27,7 +27,7 @@ def test_all_seven_thalai_labels():
 
     cases = [
         (maa, starts_nirai, "Iyarseer Vendhalai", "இயற்சீர் வெண்டளை", True),
-        (maa, starts_ner, "Neronraasiriya", "நேரோன்றாசிரியத்தளை", False),
+        (maa, starts_ner, "Neronraasiriya", "நேரொன்றாசிரியத்தளை", False),
         (vila, starts_ner, "Iyarseer Vendhalai", "இயற்சீர் வெண்டளை", True),
         (vila, starts_nirai, "Niraiyonraasiriya", "நிரையொன்றாசிரியத்தளை", False),
         (kaai, starts_ner, "Venseer Vendhalai", "வெண்சீர் வெண்டளை", True),

@@ -14,8 +14,11 @@ def main(argv: list[str] | None = None) -> int:
         prog="yaappu",
         description="Tamil Yaappu acoustic parser (Venpaa, Asiriyappa, Kalippa, Vanjippa).",
     )
-    parser.add_argument("text", nargs="?", help="Unspaced Tamil (or stdin)")
+    parser.add_argument("text", nargs="?", help="Tamil verse: spaces mark words, newlines mark adi (or stdin)")
     parser.add_argument("--json", action="store_true", help="Print ParseResult JSON")
+    parser.add_argument(
+        "--continuous", action="store_true", help="Ignore spaces and newlines in the input"
+    )
     parser.add_argument("--serve", action="store_true", help="Start FastAPI playground")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=43173)
@@ -40,16 +43,29 @@ def main(argv: list[str] | None = None) -> int:
         print("empty input", file=sys.stderr)
         return 2
 
-    result = parse_venpaa(text)
+    result = parse_venpaa(text, ignore_gaps=args.continuous)
     if args.json:
         print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
         return 0
 
     print(result.notation)
     if result.paa.get("tamil"):
-        mark = "✓" if result.paa.get("fits") else "·"
+        status = result.paa.get("status", "")
+        mark = {"fits": "✓", "near": "≈", "none": "✗", "fragment": "…"}.get(status, "·")
         osai = result.paa.get("osai") or ""
         print(f"{mark} {result.paa['tamil']}" + (f" · {osai}" if osai else ""))
+    if result.violations:
+        print()
+        print("திருத்தங்கள்:")
+        for vio in result.violations:
+            mark = "●" if vio.severity == "error" else "○"
+            print(f"  {mark} {vio.message}")
+    if len(result.reports) > 1:
+        print()
+        print("பாக்கள் ஒப்பீடு:")
+        for rep in result.reports:
+            verdict = "பொருந்தும்" if rep.fits else f"{rep.errors} மீறல்"
+            print(f"  {rep.tamil}: {verdict}" + (f" (குறிப்பு {rep.notes})" if rep.notes else ""))
     if result.maathirai:
         print()
         print("மாத்திரை:")
@@ -84,17 +100,13 @@ def main(argv: list[str] | None = None) -> int:
         print("தொடை:")
         for hit in result.thodai:
             idxs = ",".join(str(i + 1) for i in hit.seer_indices)
-            print(f"  {hit.tamil}: {hit.value} (சீர் {idxs})")
+            extra = f" · {hit.pattern}" if hit.pattern else ""
+            print(f"  {hit.tamil}: {hit.value} (சீர் {idxs}){extra}")
     if result.kutriyal:
         print()
         print("குற்றியலுகரம்:")
         for dec in result.kutriyal:
             print(f"  {dec.glyph} @ {dec.token_index}: {dec.reading}")
-    if result.violations:
-        print()
-        print("violations:")
-        for vio in result.violations:
-            print(f"  - {vio.code}: {vio.message}")
     return 0
 
 
