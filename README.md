@@ -1,6 +1,10 @@
 # Yaappu Acoustic Parser
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Test](https://github.com/karthikeyan23/yappu-arranger/actions/workflows/pages.yml/badge.svg)](https://github.com/karthikeyan23/yappu-arranger/actions/workflows/pages.yml)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+Live: **https://asaialavi.org**
 
 Turns a Tamil verse (spaced or continuous) into Yaappu scansion — Venpaa, Asiriyappa, Kalippa, Vanjippa — using only phonetic and metric rules. No dictionary.
 
@@ -75,6 +79,8 @@ npm run snapshots
 
 `.github/workflows/pages.yml` runs `npm test` and publishes `yaappu/static` on pushes to `main`. In the repository settings, choose **GitHub Actions** as the Pages source. All app links and assets are relative, so project sites under `https://<user>.github.io/<repository>/` work without rewriting URLs. The same directory can be deployed directly to Firebase Hosting or any other static host.
 
+The live site is served at `asaialavi.org`, set as the Pages custom domain. Its DNS is on Cloudflare: four A and four AAAA records for GitHub Pages on the apex, and `www` as a CNAME to `karthikeyan23.github.io`, all DNS-only (not proxied) so GitHub can issue and renew the HTTPS certificate. `scripts/cloudflare-dns.mjs` creates or checks those records with a Cloudflare API token limited to DNS edits on that zone.
+
 ## Pipeline
 
 1. **Tokenizer** — Unicode grapheme clusters classified as Kural / Nedil / Otru, each carrying its word and line.
@@ -84,6 +90,12 @@ npm run snapshots
 5. **Verdict** — a paa the text satisfies wins. If none does, the closest shape wins and its தளை breaks are reported as mistakes.
 6. **Paavinam** — the twelve kin forms by line shape. When no paa fits but the lines match a பாவினம், the word-following reading becomes the scansion. This needs line breaks.
 7. **Thodai** — மோனை with இன எழுத்து, எதுகை and அளபெடை, plus அடி மோனை / எதுகை, இயைபு, அந்தாதி, இரட்டை and செந்தொடை. Letters only, so no முரண்.
+
+## Contributing
+
+Contributions are welcome, from grammar experts as much as from programmers. Reporting a poem the app scans wrongly, with the reading a grammar book gives, is one of the most useful things you can do. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to start, and the [Code of Conduct](CODE_OF_CONDUCT.md). Security problems go through [SECURITY.md](SECURITY.md).
+
+தமிழிலோ ஆங்கிலத்திலோ பங்களிக்கலாம்; உங்கள் பங்களிப்பை அன்புடன் வரவேற்கிறோம்.
 
 ## Licence
 

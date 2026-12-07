@@ -1,0 +1,39 @@
+name: Scansion looks wrong · தவறான அளவீடு
+description: The app splits அசை or சீர் wrongly, or names the wrong தளை or பா.
+labels: ["grammar"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        நன்றி! Thank you for checking the app against the grammar. Tamil or English is fine.
+  - type: textarea
+    id: poem
+    attributes:
+      label: Poem · பாடல்
+      description: Paste it exactly as you typed it, with its spaces and line breaks.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What the app said · அளவி சொன்னது
+      description: For example, the அசை split, the சீர் name, the தளை or the பா.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected · எதிர்பார்த்தது
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source for the expected reading · சான்று
+      description: A grammar book, commentary, teacher or website. A citation helps us fix the rule, not just this one poem.
+  - type: input
+    id: link
+    attributes:
+      label: Link to the result (optional)
+      description: The share button on the result page copies a link that opens this poem.

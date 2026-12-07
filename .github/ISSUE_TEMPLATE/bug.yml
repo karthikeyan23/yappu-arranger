@@ -1,0 +1,28 @@
+name: Something isn't working · செயல்பாட்டுக் கோளாறு
+description: A page, button, tool or the CLI doesn't behave as it should.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened · என்ன நடந்தது
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it · எப்படி மீண்டும் காணலாம்
+      placeholder: |
+        1. Open https://asaialavi.org/alavi.html
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected · எதிர்பார்த்தது
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device · உலாவியும் கருவியும்
+      placeholder: e.g. Chrome 140 on Android, Safari on iPhone

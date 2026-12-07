@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Grammar notes · இலக்கணக் குறிப்புகள்
+    url: https://asaialavi.org/ilakkanam.html
+    about: The rules the app follows, layer by layer. Worth a look before reporting a scansion.
+  - name: Report a security problem
+    url: https://github.com/karthikeyan23/yappu-arranger/security/advisories/new
+    about: Please report vulnerabilities privately, not as a public issue.

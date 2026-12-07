@@ -1,0 +1,16 @@
+name: Idea or improvement · புதிய யோசனை
+description: Suggest a feature, an example poem, better wording or a grammar topic.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea · உங்கள் யோசனை
+      description: What would you like, and who would it help?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else · கூடுதல் விவரம்
+      description: Examples, sources, screenshots or links.
