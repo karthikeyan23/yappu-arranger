@@ -531,29 +531,29 @@
     <section id="view-analyse">
       <ol class="stepper" id="stepper" aria-label="படிநிலை">
         <li data-stage="input"><button type="button" data-go="input"><span class="n"><svg class="ic" aria-hidden="true"><use href="#i-pen-line"/></svg></span>பாடல்</button></li>
-        <li data-stage="run"><button type="button" disabled><span class="n"><svg class="ic" aria-hidden="true"><use href="#i-scan-search"/></svg></span>அளவிடு</button></li>
+        <li data-stage="run"><button type="button" disabled><span class="n"><svg class="ic" aria-hidden="true"><use href="#i-scan-search"/></svg></span>அளவீடு</button></li>
         <li data-stage="result"><button type="button" data-go="result"><span class="n"><svg class="ic" aria-hidden="true"><use href="#i-circle-check"/></svg></span>முடிவு</button></li>
       </ol>
 
       <div id="stage-input" class="in-grid">
         <section class="card in-card" id="in-card">
           <div class="in-head">
-            <h1>பாடலைத் தாருங்கள்</h1>
-            <p>ஒட்டுங்கள் அல்லது எழுதுங்கள், .txt கோப்பாக ஏற்றுங்கள், அல்லது ஓர் எடுத்துக்காட்டைத் தேர்ந்தெடுங்கள்.</p>
+            <h1>உங்கள் பாடலைத் தாருங்கள்</h1>
+            <p>பாடலை இங்கே எழுதலாம் அல்லது ஒட்டலாம்; .txt கோப்பாகவும் ஏற்றலாம். முதன்முறை என்றால், ஓர் எடுத்துக்காட்டிலிருந்து தொடங்கிப் பாருங்கள்.</p>
           </div>
           <div class="tabs" role="tablist" aria-label="உள்ளீடு">
-            <button role="tab" type="button" data-tab="paste"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-paste"/></svg>ஒட்டு / எழுது</button>
+            <button role="tab" type="button" data-tab="paste"><svg class="ic" aria-hidden="true"><use href="#i-clipboard-paste"/></svg>எழுத / ஒட்ட</button>
             <button role="tab" type="button" data-tab="file"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>கோப்பு</button>
             <button role="tab" type="button" data-tab="examples"><svg class="ic" aria-hidden="true"><use href="#i-library"/></svg>எடுத்துக்காட்டுகள்</button>
             <button role="tab" type="button" data-tab="saved"><svg class="ic" aria-hidden="true"><use href="#i-history"/></svg>சேமித்தவை <span class="count" id="saved-count"></span></button>
           </div>
 
           <div role="tabpanel" data-panel="paste">
-            <input class="field" id="title" type="text" maxlength="80" placeholder="தலைப்பு (விருப்பம்) — எ.கா. திருக்குறள் 391" autocomplete="off"/>
+            <input class="field" id="title" type="text" maxlength="80" placeholder="தலைப்பு (விரும்பினால்) — எ.கா. திருக்குறள் 391" autocomplete="off"/>
             <textarea id="source" class="poem-in" spellcheck="false" autocomplete="off" aria-label="பாடல்"
-              placeholder="கற்க கசடறக் கற்பவை கற்றபின்&#10;நிற்க அதற்குத் தக&#10;&#10;சொற்களுக்கு இடையே இடைவெளி, ஓர் அடிக்கு ஒரு வரி, பாடலுக்குப் பாடல் ஒரு வெற்று வரி."></textarea>
+              placeholder="கற்க கசடறக் கற்பவை கற்றபின்&#10;நிற்க அதற்குத் தக&#10;&#10;சொற்களுக்கு இடையே ஓர் இடைவெளி, ஓர் அடிக்கு ஒரு வரி, இரண்டு பாடல்களுக்கு இடையே ஒரு வெற்று வரி விடுங்கள்."></textarea>
             <div class="editor-foot">
-              <label class="switch" title="அணைத்தால், இடைவெளியையும் வரியையும் புறக்கணித்து இலக்கணமே சீரைப் பிரிக்கும்"><input type="checkbox" id="gaps" checked/> <svg class="ic" aria-hidden="true"><use href="#i-space"/></svg>என் இடைவெளியையும் வரிப் பிரிவையும் பின்பற்று</label>
+              <label class="switch" title="இதை அணைத்தால், நீங்கள் இட்ட இடைவெளியையும் வரிப் பிரிவையும் விட்டுவிட்டு, இலக்கண விதிகளைக் கொண்டே சீர் பிரிக்கப்படும்"><input type="checkbox" id="gaps" checked/> <svg class="ic" aria-hidden="true"><use href="#i-space"/></svg>நான் இட்ட இடைவெளியையும் வரிப் பிரிவையும் பின்பற்றவும்</label>
               <span id="count"></span>
             </div>
           </div>
@@ -562,8 +562,8 @@
             <label class="dropzone" id="dropzone">
               <input type="file" id="file" accept=".txt,text/plain" multiple hidden/>
               <span class="big"><svg class="ic xl" aria-hidden="true"><use href="#i-file-up"/></svg></span>
-              <b>.txt கோப்புகளை இங்கே இழுத்து விடுங்கள்</b>
-              <span>அல்லது இங்கே தொட்டுத் தேர்ந்தெடுங்கள். ஒவ்வொரு கோப்பும் சேமித்தவையில் சேரும்; முதல் கோப்பு அளவிடத் திறக்கும். நீண்ட நூலில் பாடலுக்குப் பாடல் ஒரு வெற்று வரி இருந்தால், ஒவ்வொன்றும் தனிப் பகுதியாக அளக்கப்படும்.</span>
+              <b>.txt கோப்புகளை இங்கே இழுத்துவிடலாம்</b>
+              <span>அல்லது இங்கே தொட்டுத் தேர்ந்தெடுக்கலாம். ஒவ்வொரு கோப்பும் ‘சேமித்தவை’ பட்டியலில் சேரும்; முதல் கோப்பு அளவிடத் தயாராகத் திறக்கும். நீண்ட நூலில் பாடல்களுக்கு இடையே வெற்று வரி இருந்தால், ஒவ்வொரு பாடலும் தனிப் பகுதியாக அளக்கப்படும்.</span>
             </label>
           </div>
 
@@ -576,36 +576,36 @@
           </div>
 
           <div class="in-actions" id="in-actions">
-            <button class="btn primary lg" id="analyse" type="button"><svg class="ic" aria-hidden="true"><use href="#i-scan-search"/></svg>அளவிடு <kbd>⌘↵</kbd></button>
-            <button class="btn ghost" id="clear" type="button"><svg class="ic" aria-hidden="true"><use href="#i-eraser"/></svg>அழி</button>
+            <button class="btn primary lg" id="analyse" type="button"><svg class="ic" aria-hidden="true"><use href="#i-scan-search"/></svg>அளவிடுங்கள் <kbd>⌘↵</kbd></button>
+            <button class="btn ghost" id="clear" type="button"><svg class="ic" aria-hidden="true"><use href="#i-eraser"/></svg>அழிக்க</button>
             <span id="status" class="status" role="status"></span>
           </div>
         </section>
 
         <aside class="in-side">
           <section class="card">
-            <h2><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>அளவி என்ன செய்கிறது?</h2>
+            <h2><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>அளவி உங்களுக்கு என்ன காட்டும்?</h2>
             <ol class="pipeline">
               <li><div><b>எழுத்து</b> <span>— குறில், நெடில், ஒற்று; மாத்திரை</span></div></li>
               <li><div><b>அசை</b> <span>— நேர், நிரை</span></div></li>
               <li><div><b>சீர்</b> <span>— மா, விளம், காய், கனி</span></div></li>
               <li><div><b>தளை</b> <span>— சீருக்குச் சீர் இணைப்பு</span></div></li>
-              <li><div><b>அடி</b> <span>— வரிக்குச் சீர் எண்ணிக்கை</span></div></li>
+              <li><div><b>அடி</b> <span>— ஒவ்வொரு வரியிலும் எத்தனை சீர்</span></div></li>
               <li><div><b>தொடை</b> <span>— மோனை, எதுகை, இயைபு</span></div></li>
               <li><div><b>பா</b> <span>— வெண்பா, ஆசிரியப்பா, கலிப்பா, வஞ்சிப்பா, பாவினம்</span></div></li>
             </ol>
             <div class="side-links">
               <a class="btn sm" href="./ilakkanam.html"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>இலக்கண விளக்கம்</a>
-              <a class="btn sm" href="#tools"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>இடைவெளி நீக்கல் / மீட்பு</a>
+              <a class="btn sm" href="#tools"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left-right"/></svg>இடைவெளி நீக்கவும் மீட்கவும்</a>
             </div>
           </section>
           <section class="card">
-            <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>எழுதும் முறை</h2>
+            <h2><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg>எழுதும்போது கவனிக்க</h2>
             <ul class="fmt">
-              <li>சொற்களுக்கு இடையே ஓர் இடைவெளி.</li>
-              <li>ஓர் அடிக்கு ஒரு வரி.</li>
-              <li>பாடலுக்குப் பாடல் ஒரு வெற்று வரி; நீண்ட நூல் பகுதி பகுதியாக அளக்கப்படும்.</li>
-              <li>அகராதி இல்லை: ஒலிப்பு விதிகள் மட்டுமே.</li>
+              <li>சொற்களுக்கு இடையே ஓர் இடைவெளி விடுங்கள்.</li>
+              <li>ஓர் அடியை ஒரு வரியில் எழுதுங்கள்.</li>
+              <li>பாடல்களுக்கு இடையே ஒரு வெற்று வரி விட்டால், நீண்ட நூலையும் பகுதி பகுதியாக அளக்கலாம்.</li>
+              <li>அளவி அகராதியைப் பார்ப்பதில்லை; எழுத்தின் ஒலிப்பு விதிகளை மட்டுமே பின்பற்றுகிறது.</li>
             </ul>
           </section>
         </aside>
@@ -613,9 +613,9 @@
 
       <div id="stage-result" hidden>
         <div class="result-bar">
-          <button class="btn" id="back" type="button"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="bl">திருத்து</span></button>
+          <button class="btn" id="back" type="button"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="bl">திருத்த</span></button>
           <div class="rb-title"><b id="r-title"></b><small id="r-meta"></small></div>
-          <button class="btn sm" id="share" type="button" title="இந்தப் பாடலைத் திறக்கும் இணைப்பை நகலெடு"><svg class="ic" aria-hidden="true"><use href="#i-share-2"/></svg><span class="bl">இணைப்பை நகலெடு</span></button>
+          <button class="btn sm" id="share" type="button" title="இந்தப் பாடலைத் திறக்கும் இணைப்பை நகலெடுக்க"><svg class="ic" aria-hidden="true"><use href="#i-share-2"/></svg><span class="bl">இணைப்பைப் பகிர</span></button>
           <button class="btn sm" id="new" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="bl">புதிய பாடல்</span></button>
         </div>
         <section id="result" aria-live="polite"></section>
@@ -760,14 +760,15 @@
 
   /* ───────── session library ───────── */
   const LIB = "yaappu-library";
+  const places = n => n === 1 ? "ஓர் இடத்தில்" : `${n} இடங்களில்`;
   const SOURCE = { paste: "ஒட்டியது", file: "கோப்பு", link: "இணைப்பு", tool: "கருவி" };
   const SOURCE_IC = { paste: "clipboard", file: "file-text", link: "link", tool: "wrench" };
   function libAll() { try { return JSON.parse(sess.get(LIB) || "[]"); } catch { return []; } }
-  function libPut(list) { if (!sess.set(LIB, JSON.stringify(list))) toast("சேமிக்க இடமில்லை: சில பாடல்களை நீக்குங்கள்", true); renderLibrary(); }
+  function libPut(list) { if (!sess.set(LIB, JSON.stringify(list))) toast("சேமிக்க இடம் போதவில்லை. பழைய பாடல்கள் சிலவற்றை நீக்கிவிட்டு மீண்டும் முயலுங்கள்.", true); renderLibrary(); }
   function deriveTitle(text) {
     const words = text.trim().split("\n")[0].trim().split(/\s+/);
     const t = words.slice(0, 3).join(" ");
-    return (t.length > 40 ? t.slice(0, 40) + "…" : t) || "தலைப்பில்லை";
+    return (t.length > 40 ? t.slice(0, 40) + "…" : t) || "தலைப்பு இல்லாத பாடல்";
   }
   function libSave({ id, title, text, source }) {
     text = text.trim();
@@ -803,13 +804,13 @@
     $("#saved-count").textContent = list.length || "";
     const root = $("#library");
     if (!list.length) {
-      root.replaceChildren(h("div", { class: "empty-note" }, icon("history", "xl"), h("b", { text: "இன்னும் எதுவும் சேமிக்கப்படவில்லை" }),
-        "நீங்கள் ஒட்டி அளவிடும் பாடல்களும் ஏற்றும் கோப்புகளும் தாமாக இங்கே சேரும்."));
+      root.replaceChildren(h("div", { class: "empty-note" }, icon("history", "xl"), h("b", { text: "இன்னும் பாடல் எதுவும் இல்லை" }),
+        "நீங்கள் அளவிடும் பாடல்களும் ஏற்றும் கோப்புகளும் தாமாகவே இங்கே சேமிக்கப்படும்."));
       return;
     }
     root.replaceChildren(
-      h("p", { class: "lib-note" }, h("span", { text: "இந்தத் தாவல் திறந்திருக்கும் வரை மட்டுமே நினைவில் இருக்கும். தாவலை மூடினால் அழிந்துவிடும்; எதுவும் சேவையகத்தில் சேமிக்கப்படுவதில்லை." }),
-        h("button", { class: "btn sm ghost", type: "button", ic: "trash-2", text: "எல்லாம் நீக்கு", onclick: () => { if (confirm("சேமித்த எல்லாப் பாடல்களையும் நீக்கவா?")) { libPut([]); state.editing = null; } } })),
+      h("p", { class: "lib-note" }, h("span", { text: "உங்கள் பாடல்கள் இந்த உலாவித் தாவலிலேயே இருக்கும்; எங்கும் அனுப்பப்படுவதில்லை. தாவலை மூடியதும் அவை அழிந்துவிடும், எனவே தேவையானவற்றை நகலெடுத்து வைத்துக்கொள்ளுங்கள்." }),
+        h("button", { class: "btn sm ghost", type: "button", ic: "trash-2", text: "அனைத்தையும் நீக்க", onclick: () => { if (confirm("சேமித்த எல்லாப் பாடல்களையும் நீக்கலாமா? இதைத் திரும்பப் பெற முடியாது.")) { libPut([]); state.editing = null; } } })),
       h("div", { class: "lib-list" }, list.map(e => {
         const lines = e.text.split("\n").filter(Boolean);
         const parts = verses(e.text).length;
@@ -818,9 +819,9 @@
             h("div", { class: "lib-meta" }, h("span", { class: "tag", ic: SOURCE_IC[e.source] || "file-text", text: SOURCE[e.source] || e.source }), h("span", { ic: "clock", text: clockText(e.savedAt) }),
               h("span", { text: (parts > 1 ? parts + " பகுதி · " : "") + lines.length + " வரி" }), e.summary ? h("span", { class: "sum", text: e.summary }) : null)),
           h("div", { class: "lib-actions" },
-            h("button", { class: "btn sm primary", type: "button", ic: "play", text: "அளவிடு", onclick: () => { openInEditor(e); analyse(e.text, { id: e.id, title: e.title, source: e.source }); } }),
-            h("button", { class: "btn sm", type: "button", ic: "pencil", text: "திருத்து", onclick: () => { openInEditor(e); setTab("paste"); src.focus(); } }),
-            h("button", { class: "btn sm ghost", type: "button", ic: "trash-2", text: "நீக்கு", "aria-label": e.title + " — நீக்கு", onclick: () => libRemove(e.id) })),
+            h("button", { class: "btn sm primary", type: "button", ic: "play", text: "அளவிட", onclick: () => { openInEditor(e); analyse(e.text, { id: e.id, title: e.title, source: e.source }); } }),
+            h("button", { class: "btn sm", type: "button", ic: "pencil", text: "திருத்த", onclick: () => { openInEditor(e); setTab("paste"); src.focus(); } }),
+            h("button", { class: "btn sm ghost", type: "button", ic: "trash-2", text: "நீக்க", "aria-label": e.title + " — நீக்க", onclick: () => libRemove(e.id) })),
           h("div", { class: "lib-pv", text: lines.slice(0, 2).join("\n") + (lines.length > 2 ? " …" : "") }));
       })));
   }
@@ -847,7 +848,7 @@
             } },
             h("b", { text: item.label }),
             h("span", { class: "pv", text: item.text.split("\n").slice(0, 2).join("\n") }), h("small", { text: item.note }),
-            h("span", { class: "go", icAfter: "arrow-right", text: "அளவிடு" }))))));
+            h("span", { class: "go", icAfter: "arrow-right", text: "அளவிடலாம்" }))))));
     }
   }
   function updateCount() {
@@ -863,7 +864,7 @@
     if (!files.length) return;
     let first = null, n = 0;
     for (const f of files) {
-      if (f.size > 2_000_000) { toast(`${f.name}: கோப்பு மிகப் பெரியது (2 MB வரை)`, true); continue; }
+      if (f.size > 2_000_000) { toast(`${f.name}: இந்தக் கோப்பு மிகப் பெரியது. 2 MB வரையிலான கோப்புகளை ஏற்றலாம்.`, true); continue; }
       const text = (await f.text()).replace(/\r\n?/g, "\n").trim();
       if (!text) continue;
       const title = f.name.replace(/\.txt$/i, "");
@@ -871,10 +872,10 @@
       n++;
       if (!first) first = { id, title, text };
     }
-    if (!first) { toast("கோப்பில் உரை இல்லை", true); return; }
+    if (!first) { toast("இந்தக் கோப்பில் உரை எதுவும் இல்லை. வேறொரு .txt கோப்பை முயலுங்கள்.", true); return; }
     openInEditor(first);
-    if (n > 1) { setTab("saved"); toast(`${n} கோப்புகள் சேமித்தவையில் சேர்ந்தன`); }
-    else { setTab("paste"); setStatus(`“${first.title}” ஏற்றப்பட்டது. அளவிடு அழுத்துங்கள்.`); }
+    if (n > 1) { setTab("saved"); toast(`${n} கோப்புகள் ‘சேமித்தவை’ பட்டியலில் சேர்ந்தன`); }
+    else { setTab("paste"); setStatus(`“${first.title}” ஏற்றப்பட்டது. அளவிட, ‘அளவிடுங்கள்’ பொத்தானை அழுத்துங்கள்.`); }
   }
 
   /* ───────── local engine ───────── */
@@ -917,7 +918,7 @@
   let ctl = null;
   async function analyse(text, { id = null, title = "", source = "paste" } = {}) {
     const vs = verses(text);
-    if (!vs.length) { setStatus("முதலில் ஒரு பாடலைத் தாருங்கள்.", true); src.focus(); return; }
+    if (!vs.length) { setStatus("அளவிட ஒரு பாடல் தேவை. மேலே எழுதுங்கள் அல்லது ஒட்டுங்கள்.", true); src.focus(); return; }
     if (source !== "example") id = libSave({ id, title, text, source });
     state.current = { id, title: title || deriveTitle(text), text, source };
     if (ctl) ctl.abort();
@@ -925,7 +926,7 @@
     const my = ++state.seq;
     setStage("run");
     let done = 0;
-    const sk = skeleton(vs.length > 1 ? `${vs.length} பகுதிகளை அளவிடுகிறது…` : "அளவிடுகிறது…");
+    const sk = skeleton(vs.length > 1 ? `${vs.length} பகுதிகளை அளந்துகொண்டிருக்கிறோம்…` : "அளந்துகொண்டிருக்கிறோம்…");
     $("#r-title").textContent = state.current.title;
     $("#r-meta").textContent = vs.length > 1 ? `${vs.length} பகுதி` : "";
     $("#result").replaceChildren(sk.el);
@@ -935,7 +936,7 @@
       const signal = ctl.signal;
       const out = await pool(vs, 6, async v => {
         const r = await parseOne(v, ignore, signal);
-        if (vs.length > 1) sk.label.textContent = `அளவிடுகிறது… ${++done} / ${vs.length}`;
+        if (vs.length > 1) sk.label.textContent = `அளந்துகொண்டிருக்கிறோம்… ${++done} / ${vs.length}`;
         return r;
       });
       if (my !== state.seq) return;
@@ -948,7 +949,7 @@
     } catch (e) {
       if (e.name === "AbortError") return;
       setStage("input");
-      setStatus("அளவிட முடியவில்லை: " + e.message, true);
+      setStatus("மன்னிக்கவும், இந்தப் பாடலை அளவிட முடியவில்லை: " + e.message, true);
     }
   }
   function renderAll() {
@@ -985,9 +986,9 @@
   const statusOf = r => (r.paa.paavinam ? "inam" : r.paa.status);
   function shortVerdict(r) {
     if (r.paa.paavinam) return `${r.paa.paavinam} · பாவினம்`;
-    if (!r.seers.length) return "தமிழ் இல்லை";
+    if (!r.seers.length) return "தமிழ் எழுத்து இல்லை";
     const err = r.violations.filter(v => v.severity === "error").length;
-    return { fits: subtype(r), near: `${r.paa.tamil} · ${err} மீறல்`, none: `${r.paa.tamil}? · ${err} மீறல்`, fragment: "துண்டு" }[r.paa.status] || r.paa.tamil;
+    return { fits: subtype(r), near: `${r.paa.tamil} · ${err} திருத்தம்`, none: `${r.paa.tamil}? · ${err} திருத்தம்`, fragment: "பாடலின் ஒரு பகுதி" }[r.paa.status] || r.paa.tamil;
   }
   function goSection(k, toTop) {
     state.sec = Math.max(0, Math.min(state.last.length - 1, k));
@@ -997,9 +998,9 @@
   function pager() {
     const n = state.last.length;
     return h("div", { class: "pager" },
-      h("button", { class: "btn", type: "button", ic: "chevron-left", text: "முந்தைய", disabled: state.sec === 0, onclick: () => goSection(state.sec - 1, true) }),
+      h("button", { class: "btn", type: "button", ic: "chevron-left", text: "முந்தையது", disabled: state.sec === 0, onclick: () => goSection(state.sec - 1, true) }),
       h("span", { class: "v-sub", text: `${state.sec + 1} / ${n}` }),
-      h("button", { class: "btn", type: "button", icAfter: "chevron-right", text: "அடுத்த", disabled: state.sec === n - 1, onclick: () => goSection(state.sec + 1, true) }));
+      h("button", { class: "btn", type: "button", icAfter: "chevron-right", text: "அடுத்தது", disabled: state.sec === n - 1, onclick: () => goSection(state.sec + 1, true) }));
   }
   function outline() {
     const all = state.last;
@@ -1015,8 +1016,8 @@
       stat(adis, "அடி"), stat(seers, "சீர்"),
       stat(counts.fits, "பொருந்துவன", "good"),
       counts.inam ? stat(counts.inam, "பாவினம்", "good") : null,
-      counts.near ? stat(counts.near, "நெருக்கம்") : null,
-      counts.none ? stat(counts.none, "பொருந்தாதவை", "bad") : null,
+      counts.near ? stat(counts.near, "நெருங்குவன") : null,
+      counts.none ? stat(counts.none, "சீராய வேண்டியவை", "bad") : null,
       h("div", { class: "stat" }, h("b", { style: "font-size:.85rem", text: Object.entries(kinds).map(([k, v]) => `${k} ${v}`).join(" · ") || "—" }), h("span", { text: "பா வகை" }))));
     box.append(h("div", { class: "sec-grid" }, all.map((r, k) =>
       h("button", { class: `sec-btn st-${statusOf(r)}`, type: "button", "aria-current": String(k === state.sec), onclick: () => goSection(k, false) },
@@ -1040,7 +1041,7 @@
     ["thalai", "தளை", "அடுத்தடுத்த சீர்களின் இணைப்பு"],
     ["adi", "அடி", "ஒரு வரியில் எத்தனை சீர்"],
     ["thodai", "தொடை", "மோனை, எதுகை, இயைபு …"],
-    ["paa", "பா", "முடிவு, மீறல்கள், நான்கு பாக்களுடன் ஒப்பீடு"],
+    ["paa", "பா", "முடிவு, திருத்தங்கள், நான்கு பாக்களுடன் ஒப்பீடு"],
   ];
   const LEARN = {
     ezhuthu: ["குறில் (க, அ) 1 மாத்திரை; நெடில் (கா, ஐ, ஔ) 2; ஒற்று (க்) ½.",
@@ -1064,20 +1065,20 @@
       "முரண் (எதிர்ச்சொல்) பொருளைச் சார்ந்தது; எழுத்து ஒப்பால் காண முடியாது."],
     paa: ["வெண்பா — செப்பலோசை, வெண்டளை, ஈற்றுச்சீர் நாள் / மலர் / காசு / பிறப்பு.",
       "ஆசிரியப்பா — அகவலோசை, ஆசிரியத்தளை · கலிப்பா — துள்ளலோசை, கலித்தளை · வஞ்சிப்பா — தூங்கலோசை, வஞ்சித்தளை, கனிச்சீர்.",
-      "ஒவ்வொரு பாவுக்கும் தனியாகச் சீர் பிரித்து, குறைவான மீறல் உள்ள பா தேர்ந்தெடுக்கப்படுகிறது."],
+      "ஒவ்வொரு பாவுக்கும் தனியாகச் சீர் பிரித்து, மிகக் குறைந்த திருத்தம் தேவைப்படும் பா தேர்ந்தெடுக்கப்படுகிறது."],
   };
   const DOC = { ezhuthu: "maathirai", asai: "asai", seer: "seer", thalai: "thalai", adi: "adi", thodai: "thodai", paa: "paa" };
   function step(n, key, title, sub, body) {
     return h("section", { class: "card step", id: `step-${key}` },
       h("div", { class: "step-head" }, h("div", { class: "step-no", text: n }), h("div", {}, h("h3", { text: title }), h("p", { text: sub }))),
       h("details", { class: "learn" }, h("summary", { ic: "graduation-cap", text: "இலக்கணம் · இந்தப் படியின் விதி" }), h("ul", {}, LEARN[key].map(t => h("li", { text: t }))),
-        h("a", { class: "doclink", href: "./ilakkanam.html#" + DOC[key], target: "_blank", rel: "noopener", icAfter: "external-link", text: "முழு விளக்கம் இலக்கணப் பகுதியில்" })),
+        h("a", { class: "doclink", href: "./ilakkanam.html#" + DOC[key], target: "_blank", rel: "noopener", icAfter: "external-link", text: "முழு விளக்கத்தை இலக்கணப் பக்கத்தில் படிக்கலாம்" })),
       body);
   }
   function renderSection(r, vi, total) {
     const wrap = h("article", { class: "verse" });
     if (total > 1) wrap.append(h("div", { class: "sec-title" }, h("h2", { text: `பகுதி ${vi + 1}` }), pager()));
-    if (!r.seers.length) { wrap.append(h("div", { class: "card", text: "தமிழ் எழுத்துகள் கிடைக்கவில்லை." })); return wrap; }
+    if (!r.seers.length) { wrap.append(h("div", { class: "card", text: "இதில் தமிழ் எழுத்துகள் எதுவும் கிடைக்கவில்லை. தமிழில் ஒரு பாடலைத் தந்து பாருங்கள்." })); return wrap; }
     const stack = h("div", { class: "stack" });
     stack.append(summary(r));
     stack.append(h("nav", { class: "stepnav", "aria-label": "படிகள்" }, STEPS.map(([k, t], i) =>
@@ -1102,15 +1103,15 @@
     box.append(h("div", { class: "verdict-top" }, h("div", { class: "v-badge", "aria-hidden": "true", text: STATUS_ICON[st] || "?" }),
       h("div", {}, h("h2", { class: "v-title", text: shortVerdict(r) }),
         h("p", { class: "v-sub", text: st === "inam"
-          ? `${r.paavinam[0].family_tamil} இனம் · ${r.paa.osai} · அடி வடிவம் ${r.paavinam[0].shape.join(" + ")} சீர் — படி 5 பார்க்க`
-          : `${r.paa.osai} · ${errors.length ? errors.length + " இடம் திருத்தம் வேண்டும் — படி 7 பார்க்க" : "எல்லா விதிகளும் பொருந்துகின்றன"}` }))));
+          ? `${r.paavinam[0].family_tamil} இனம் · ${r.paa.osai} · அடி வடிவம் ${r.paavinam[0].shape.join(" + ")} சீர் — படி 5-இல் பாருங்கள்`
+          : `${r.paa.osai} · ${errors.length ? places(errors.length) + " சிறு திருத்தம் தேவை — படி 7-இல் பாருங்கள்" : "எல்லா விதிகளும் பொருந்துகின்றன"}` }))));
     box.append(h("p", { class: "poem-text", text: r.poem }));
     box.append(h("div", { class: "stats" },
       stat(r.tokens.filter(t => t.kind !== "otru").length, "எழுத்து"), stat(r.asais.length, "அசை"), stat(r.seers.length, "சீர்"),
       stat(r.adis.length, "அடி"), stat(fmtClock(totalClock), "மாத்திரை"),
-      errors.length ? stat(errors.length, "மீறல்", "bad") : null));
+      errors.length ? stat(errors.length, "திருத்தம்", "bad") : null));
     if (r.mode === "continuous" && r.tokens.length > 20) {
-      box.append(h("div", { class: "tip", text: "இடைவெளி இல்லாத உரை: சொல் எல்லை ஊகிக்கப்பட்டது. கருவிகள் பகுதியில் இலக்கணப்படி இடைவெளியை மீட்டுப் பார்க்கலாம்." }));
+      box.append(h("div", { class: "tip", text: "இந்த உரையில் இடைவெளி இல்லை, எனவே சொல் எல்லைகளை அளவி ஊகித்துள்ளது. ‘கருவிகள்’ பக்கத்தில் இலக்கணப்படி இடைவெளியை மீட்டும் பார்க்கலாம்." }));
     }
     return box;
   }
@@ -1162,7 +1163,7 @@
   function paavinamPanel(r) {
     const box = h("div", {}, h("h3", { class: "sec", style: "margin:1rem 0 .2rem", text: "பாவினம் · அடி வடிவத்தால்" }));
     if (!r.line_hints) {
-      box.append(h("p", { class: "v-sub", text: "வரிகள் பிரிக்கப்படாததால் பாவினம் பார்க்கப்படவில்லை. அடிக்கு ஒரு வரி இட்டால் பார்க்கும்." }));
+      box.append(h("p", { class: "v-sub", text: "வரிகள் பிரிக்கப்படாததால் பாவினத்தைப் பார்க்க இயலவில்லை. ஓர் அடிக்கு ஒரு வரியாக எழுதினால், அதையும் பார்த்துச் சொல்லும்." }));
       return box;
     }
     if (!r.paavinam.length) {
@@ -1202,16 +1203,16 @@
     const head = {
       fits: subtype(r),
       inam: `${r.paa.paavinam} · ${r.paa.tamil} இனம்`,
-      near: r.paa.tamil + " — நெருங்கி வருகிறது",
-      none: "எந்தப் பாவுக்கும் முழுதாகப் பொருந்தவில்லை",
-      fragment: "பாடல் துண்டு",
+      near: r.paa.tamil + " — மிக நெருங்கி வருகிறது",
+      none: "இன்னும் எந்தப் பாவோடும் முழுமையாகப் பொருந்தவில்லை",
+      fragment: "பாடலின் ஒரு பகுதி",
     }[st];
     const sub = {
       fits: `${r.paa.osai} · எல்லா விதிகளும் பொருந்துகின்றன`,
-      inam: "நான்கு பாவில் எதுவும் முழுதும் பொருந்தவில்லை; அடி வடிவம் இந்தப் பாவினத்தோடு ஒக்கிறது. பாவினம் தாய்ப் பாவின் தளையைக் கட்டாயப்படுத்தாது.",
-      near: `${errors.length} இடம் திருத்தம் வேண்டும் · ${r.paa.osai}`,
-      none: `மிக அருகில்: ${r.paa.tamil} (${errors.length} மீறல்)`,
-      fragment: `முழுப் பாடல் இல்லை; தளை வகை மட்டும் பார்க்கப்பட்டது · அருகில்: ${r.paa.tamil}`,
+      inam: "நான்கு பாக்களில் எதுவும் முழுமையாகப் பொருந்தவில்லை; ஆனால் அடி வடிவம் இந்தப் பாவினத்தோடு ஒத்துப்போகிறது. பாவினத்துக்குத் தாய்ப் பாவின் தளை கட்டாயமில்லை.",
+      near: `${places(errors.length)} சிறு திருத்தம் தேவை · ${r.paa.osai}`,
+      none: `மிக அருகில் வருவது ${r.paa.tamil} (${errors.length} திருத்தம்)`,
+      fragment: `இது முழுப் பாடலாகத் தெரியவில்லை, எனவே தளையை மட்டும் பார்த்தோம் · அருகில் வருவது ${r.paa.tamil}`,
     }[st];
     const totalClock = r.maathirai.reduce((s, m) => s + m.clock, 0);
     const links = r.thalai.length, okLinks = r.thalai.filter(t => t.satisfied).length;
@@ -1221,12 +1222,12 @@
     box.append(h("div", { class: "stats" },
       stat(r.asais.length, "அசை"), stat(r.seers.length, "சீர்"), stat(r.adis.length, "அடி"), stat(fmtClock(totalClock), "மாத்திரை"),
       links ? stat(okLinks + "/" + links, "தளை", okLinks === links ? "good" : "bad") : null,
-      errors.length ? stat(errors.length, "மீறல்", "bad") : null));
+      errors.length ? stat(errors.length, "திருத்தம்", "bad") : null));
     if (r.mode === "continuous" && r.tokens.length > 20) {
-      box.append(h("div", { class: "tip", text: "இடைவெளி இல்லாத உரை: சொல் எல்லையை ஊகிக்க வேண்டும். சொற்களுக்கு இடையே இடைவெளி இட்டால் அசைப் பிரிப்பு துல்லியமாகும்." }));
+      box.append(h("div", { class: "tip", text: "இந்த உரையில் இடைவெளி இல்லை, எனவே சொல் எல்லைகள் ஊகிக்கப்பட்டன. சொற்களுக்கு இடையே இடைவெளி விட்டால், அசைப் பிரிப்பு இன்னும் துல்லியமாக இருக்கும்." }));
     }
     if (r.violations.length) {
-      box.append(h("div", {}, h("h3", { class: "sec", text: errors.length ? "திருத்த வேண்டியவை · தொட்டால் சீரைக் காட்டும்" : "குறிப்புகள்" }),
+      box.append(h("div", {}, h("h3", { class: "sec", text: errors.length ? "கவனிக்க வேண்டியவை · தொட்டால் அந்தச் சீரைக் காட்டும்" : "குறிப்புகள்" }),
         h("ul", { class: "issues" }, [...errors, ...notes].map(v =>
           h("li", {}, h("button", { type: "button", onclick: () => focusSeers(box.closest(".verse"), v.index, v.end ?? v.index) },
             h("span", { class: "dot " + v.severity, text: v.severity === "error" ? "●" : "○" }), h("span", { class: "msg" }, v.message)))))));
@@ -1239,10 +1240,10 @@
   function compare(r) {
     const reports = [...r.reports].sort((a, b) => (b.key === r.paa.meter) - (a.key === r.paa.meter) || a.cost - b.cost);
     const best = reports[0];
-    return h("div", {}, h("h3", { class: "sec", text: "நான்கு பாக்களுடன் ஒப்பீடு · ஒவ்வொன்றிலும் தனித்தனியாகச் சீர் பிரிக்கப்பட்டது" }),
+    return h("div", {}, h("h3", { class: "sec", text: "நான்கு பாக்களுடன் ஒப்பீடு · ஒவ்வொன்றுக்கும் தனியாகச் சீர் பிரிக்கப்பட்டது" }),
       h("div", { class: "compare" }, reports.map(rep => {
         const bad = rep.errors > 2;
-        const chip = rep.fits ? (rep.notes ? `பொருந்தும் · குறிப்பு ${rep.notes}` : "முழுப் பொருத்தம்") : `${rep.errors} மீறல்`;
+        const chip = rep.fits ? (rep.notes ? `பொருந்தும் · குறிப்பு ${rep.notes}` : "முழுப் பொருத்தம்") : `${rep.errors} திருத்தம்`;
         const pct = Math.max(6, Math.round(100 * Math.max(0, 1 - rep.errors * 0.22 - rep.notes * 0.03)));
         const d = h("details", { class: "cmp" + (rep === best ? " best" : "") + (bad ? " bad" : rep.fits ? "" : " worse") },
           h("summary", {}, h("b", { text: rep.tamil }), h("span", { class: "bar" }, h("i", { style: `width:${pct}%` })), h("span", { class: "chip", text: chip })));
@@ -1276,7 +1277,7 @@
           const end = lastTokenOfSeer(s);
           let cls = "", mark = "·", tip = "சீர் எல்லை";
           if (userSpaced) {
-            if (wordEnds.has(end)) { cls = "agree"; mark = "●"; agree++; tip = "உங்கள் சொல் முடிவோடு ஒத்தது"; }
+            if (wordEnds.has(end)) { cls = "agree"; mark = "●"; agree++; tip = "உங்கள் சொல் எல்லையோடு ஒத்துப்போகிறது"; }
             else { cls = "cut"; mark = "◆"; cuts++; tip = "உங்கள் சொல்லின் நடுவே சீர் முடிகிறது"; }
           }
           line.append(h("span", { class: "rc-sep " + cls, title: tip, text: k === adi.seers.length - 1 ? "" : mark }));
@@ -1287,21 +1288,21 @@
     card.append(poem);
 
     const meta = h("div", { class: "recon-meta" });
-    const verdictText = { fits: "பொருந்துகிறது", near: "நெருங்கி வருகிறது", none: "பொருந்தவில்லை", fragment: "துண்டு" }[rc.paa.status] || "";
+    const verdictText = { fits: "பொருந்துகிறது", near: "நெருங்கி வருகிறது", none: "இன்னும் பொருந்தவில்லை", fragment: "பாடலின் ஒரு பகுதி" }[rc.paa.status] || "";
     meta.append(h("span", { class: "pill " + (rc.paa.status === "fits" ? "good" : "warn"), text: `${rc.paa.tamil} · ${verdictText}` }));
     meta.append(h("span", { text: `${rc.seers.length} சீர் · ${rc.adis.length} அடி` }));
     if (userSpaced) {
       const total = agree + cuts;
       const pct = total ? Math.round(100 * agree / total) : 100;
-      meta.append(h("span", { class: "pill " + (cuts === 0 ? "good" : "warn"), text: `உங்கள் இடைவெளியோடு ஒப்பீடு: ${agree}/${total} சீர் எல்லை ஒத்தது (${pct}%)` }));
-      if (cuts) meta.append(h("span", { text: "◆ = உங்கள் சொல்லின் நடுவே இலக்கணம் சீரை முடித்த இடம். இரண்டும் சரியாக இருக்கலாம்." }));
+      meta.append(h("span", { class: "pill " + (cuts === 0 ? "good" : "warn"), text: `உங்கள் இடைவெளியோடு ஒப்பிட்டால்: ${agree}/${total} சீர் எல்லைகள் ஒத்துப்போகின்றன (${pct}%)` }));
+      if (cuts) meta.append(h("span", { text: "◆ = உங்கள் சொல்லின் நடுவே இலக்கணம் சீரை முடித்த இடம். இரண்டு வாசிப்பும் சரியாக இருக்கக்கூடும்." }));
     } else {
-      meta.append(h("span", { text: "சொல் எல்லை தெரியாததால் சில எல்லைகள் ஊகம்; வேறு வாசிப்பும் பொருந்தக்கூடும்." }));
+      meta.append(h("span", { text: "சொல் எல்லைகள் தெரியாததால் சில இடங்கள் ஊகமே; வேறு வாசிப்பும் பொருந்தக்கூடும்." }));
     }
     card.append(meta);
     card.append(h("div", { class: "copyrow", style: "margin-top:0" },
-      copyBtn("மறுகட்டமைத்த பாடலை நகலெடு", () => rc.poem),
-      adopt ? h("button", { class: "btn", type: "button", ic: "scan-search", text: "இதை அளவிடு", onclick: adopt }) : null));
+      copyBtn("மீட்ட பாடலை நகலெடுக்க", () => rc.poem),
+      adopt ? h("button", { class: "btn", type: "button", ic: "scan-search", text: "இதை அளவிட", onclick: adopt }) : null));
     card.append(h("details", {}, h("summary", { ic: "lightbulb", text: "இடைவெளி எப்படி ஊகிக்கப்படுகிறது?" }),
       h("p", { text: "1) தனி உயிர் எழுத்து (அ, ஆ, இ …) சொல்லின் நடுவில் வராது; அது புதிய சொல்லைத் தொடங்கும் (அளபெடை தவிர). 2) சொல் ட, ர, ல, ள, ழ, ற, ன, ண-வில் தொடங்காது; க ச த ந ப ம வ ய ஞ ங அல்லது உயிரில் மட்டும். 3) சொல் ஞ் ண் ந் ம் ன் ய் ர் ல் வ் ழ் ள் என்னும் மெய்யிலோ உயிர்/உயிர்மெய்யிலோ முடியும்; க் ச் ட் த் ப் ற் முடிவது அடுத்த எழுத்து அதையே இரட்டிக்கும்போது மட்டும். 4) நேர்/நிரை, தளை, அடி விதிகள் எஞ்சியவற்றைத் தீர்மானிக்கும்." })));
     return card;
@@ -1357,9 +1358,9 @@
     });
     box.append(h("pre", { class: "notation", text: r.notation }));
     box.append(h("div", { class: "copyrow" },
-      copyBtn("பாடலை நகலெடு", () => r.poem, "சீர்கள் இடைவெளியுடன், அடி வரிசையுடன் — அச்சிடத் தயாரான பாடல்"),
-      copyBtn("அசைக் குறியீடு நகலெடு", () => r.notation, "கற்|க கச|டறக் … என அசை எல்லை | குறித்த வடிவம்"),
-      copyBtn("நேர்/நிரை எண்கள் நகலெடு", () => r.adis.map(a => a.seers.map(s => s.asais.map(x => x.bit).join("")).join(" ")).join("\n"), "நேர் = 1, நிரை = 0: எ.கா. 11 00 10 10"),
+      copyBtn("பாடலை நகலெடுக்க", () => r.poem, "சீர்கள் இடைவெளியுடன், அடி வரிசையுடன் — அச்சிடத் தயாரான பாடல்"),
+      copyBtn("அசைக் குறியீட்டை நகலெடுக்க", () => r.notation, "கற்|க கச|டறக் … என அசை எல்லை | குறித்த வடிவம்"),
+      copyBtn("நேர்/நிரை எண்களை நகலெடுக்க", () => r.adis.map(a => a.seers.map(s => s.asais.map(x => x.bit).join("")).join(" ")).join("\n"), "நேர் = 1, நிரை = 0: எ.கா. 11 00 10 10"),
       h("button", { class: "btn", type: "button", ic: "download", text: "முழு முடிவு (JSON கோப்பு)", title: "அசை, சீர், தளை, மாத்திரை, தொடை அனைத்தையும் .json கோப்பாகப் பதிவிறக்கும் — நிரல்கள், விரிதாள்களில் பயன்படுத்த. கவிதை எழுத இது தேவையில்லை.",
         onclick: () => downloadJson(r) })));
     return box;
@@ -1378,10 +1379,10 @@
     return h("button", { class: "btn", type: "button", title: tip || "", onclick: async () => {
       try {
         await navigator.clipboard.writeText(get());
-        lbl.textContent = "நகலெடுக்கப்பட்டது"; ic.firstChild.setAttribute("href", "#i-check");
+        lbl.textContent = "நகலெடுக்கப்பட்டது ✓"; ic.firstChild.setAttribute("href", "#i-check");
         setTimeout(() => { lbl.textContent = label; ic.firstChild.setAttribute("href", "#i-copy"); }, 1200);
       }
-      catch { setStatus("நகலெடுக்க முடியவில்லை", true); } } }, ic, lbl);
+      catch { setStatus("மன்னிக்கவும், நகலெடுக்க முடியவில்லை. உரையைத் தேர்ந்தெடுத்துக் கைமுறையாக நகலெடுக்கலாம்.", true); } } }, ic, lbl);
   }
   function focusSeers(verse, from, to) {
     if (from == null) return;
@@ -1394,7 +1395,7 @@
   }
 
   /* ───────── tools: forward and reverse ───────── */
-  const METERS = [["auto", "தானாக (மிகப் பொருந்துவது)"], ["venpaa", "வெண்பா"], ["asiriyappaa", "ஆசிரியப்பா"], ["kalipaa", "கலிப்பா"], ["vanjipaa", "வஞ்சிப்பா"]];
+  const METERS = [["auto", "தானாக (மிகப் பொருந்தும் பா)"], ["venpaa", "வெண்பா"], ["asiriyappaa", "ஆசிரியப்பா"], ["kalipaa", "கலிப்பா"], ["vanjipaa", "வஞ்சிப்பா"]];
   const squash = v => v.replace(/[\s​-‍﻿]+/g, "");
   let toolsBuilt = false;
   function sendToAnalyse(text, title) {
@@ -1425,7 +1426,7 @@
   const commonsPage = f => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
   function relicFigure(r) {
     return h("figure", { class: "relic" + (r.leafy ? " leafy" : "") + (r.strip ? " strip" : "") },
-      h("a", { class: "ph", href: commonsPage(r.file), target: "_blank", rel: "noopener", "aria-label": r.title + " — விக்கிமீடியா காமன்சில் பெரிதாகப் பார்" },
+      h("a", { class: "ph", href: commonsPage(r.file), target: "_blank", rel: "noopener", "aria-label": r.title + " — விக்கிமீடியா காமன்சில் பெரிதாகப் பார்க்க" },
         h("img", r.strip ? { src: commons(r.file, 1600) } : { src: commons(r.file, 640), srcset: `${commons(r.file, 480)} 480w, ${commons(r.file, 960)} 960w`, sizes: "(max-width: 560px) 100vw, 50vw",
           alt: r.title, loading: "lazy", decoding: "async" })),
       h("figcaption", {}, h("b", { text: r.title }), h("span", { text: r.text }),
@@ -1438,10 +1439,10 @@
       h("summary", {},
         h("span", { class: "km-ic" }, icon("scroll-text")),
         h("span", { class: "km-head" },
-          h("span", { class: "km-tag", ic: "lightbulb", text: "மேலும் அறிக" }),
+          h("span", { class: "km-tag", ic: "lightbulb", text: "மேலும் அறிய" }),
           h("b", { text: "ஓலைச்சுவடியும் கல்வெட்டும் · இடைவெளி இல்லா எழுத்து" }),
-          h("span", { class: "km-sub", text: "பழந்தமிழர் இடைவெளியே இல்லாத எழுத்தை யாப்பால் எப்படிப் படித்தனர் — படங்களுடன்." })),
-        h("span", { class: "km-open" }, h("span", { class: "km-o", text: "விரிவாகப் பார்" }), h("span", { class: "km-c", text: "மூடு" }), icon("chevron-down"))),
+          h("span", { class: "km-sub", text: "இடைவெளியே இல்லாத எழுத்தை நம் முன்னோர் யாப்பின் துணையால் எப்படிப் படித்தனர் — படங்களுடன்." })),
+        h("span", { class: "km-open" }, h("span", { class: "km-o", text: "விரிவாகப் பார்க்க" }), h("span", { class: "km-c", text: "மூடு" }), icon("chevron-down"))),
       h("div", { class: "km-body" },
       h("p", { class: "km-lead" }, "பழந்தமிழ்ப் பாடல்கள் ஓலையிலும் கல்லிலும் பெரும்பாலும் சொல் இடைவெளியும் வரிப் பிரிவும் இன்றித் தொடர்ந்து எழுதப்பட்டன. பல சுவடிகளில் புள்ளியும் (மெய்யெழுத்தின் மேல்) எ/ஏ, ஒ/ஓ வேறுபாடும் கூட எழுதப்படவில்லை. இருந்தும் பின்வந்த வாசகர் பாடலைப் பிழையின்றிப் படித்தனர் — பாவின் ஓசையும் அசை, சீர், தளை விதிகளும் எங்கே சீர் முடிகிறது, எங்கே அடி முடிகிறது என்று காட்டின. இந்தக் கருவியின் ‘மீட்பு’ அதே வேலையைச் செய்கிறது."),
       h("div", { class: "relics" }, RELICS.map(relicFigure)),
@@ -1451,7 +1452,7 @@
           h("span", { class: "meta", text: "யாப்பால் பிரித்துப் படித்தால் · குறள் 1 (வெண்பா)" }),
           h("div", { class: "poem-text", text: LEAF_READ }),
           h("div", { class: "copyrow", style: "margin:0" },
-            h("button", { class: "btn primary", type: "button", ic: "wand-sparkles", text: "சுவடியை மீட்டுப் பார்", onclick: () => tryIt(LEAF_TEXT) })))),
+            h("button", { class: "btn primary", type: "button", ic: "wand-sparkles", text: "சுவடியை மீட்டுப் பாருங்கள்", onclick: () => tryIt(LEAF_TEXT) })))),
       h("p", { class: "meta", style: "margin:.8rem 0 0" }, "குறிப்பு: ஓலையில் எழுதும் முறை இடத்துக்கும் காலத்துக்கும் ஏற்ப மாறியது; மேலே உள்ள ஓலை விளக்கத்துக்காக வரைந்தது, உண்மைச் சுவடியின் படி அன்று. படங்கள் விக்கிமீடியா காமன்சிலிருந்து நேரடியாக ஏற்றப்படுகின்றன.")));
     return d;
   }
@@ -1463,7 +1464,7 @@
 
     // 1. forward: remove the spaces
     const fIn = h("textarea", { class: "poem-in", spellcheck: "false", "aria-label": "இடைவெளியுடன் பாடல்", placeholder: "இடைவெளியுடன் உள்ள பாடல்…" });
-    const fOut = h("div", { class: "out", "data-empty": "இடைவெளி நீக்கிய தொடர் எழுத்து இங்கே வரும்." });
+    const fOut = h("div", { class: "out", "data-empty": "இடைவெளி நீக்கிய தொடர் எழுத்து இங்கே தோன்றும்." });
     const fMeta = h("div", { class: "meta" });
     const doSquash = () => {
       const vs = verses(fIn.value);
@@ -1480,10 +1481,10 @@
     const rOut = h("div");
     const doRebuild = async () => {
       const vs = verses(rIn.value);
-      if (!vs.length) { rOut.replaceChildren(h("p", { class: "meta", text: "முதலில் உரையைத் தாருங்கள்." })); return; }
+      if (!vs.length) { rOut.replaceChildren(h("p", { class: "meta", text: "மீட்க, முதலில் மேலே உரையைத் தாருங்கள்." })); return; }
       const meter = meterSel.value === "auto" ? null : meterSel.value;
       rOut.replaceChildren(h("div", { class: "check-grid", "aria-busy": "true" }, h("div", { class: "check-col" },
-        h("div", { class: "sk-loader" }, YaappuUI.loader("இலக்கணத்தால் மீட்கிறது…", "3rem")),
+        h("div", { class: "sk-loader" }, YaappuUI.loader("இலக்கணத்தின் துணையால் மீட்டுக்கொண்டிருக்கிறோம்…", "3rem")),
         h("div", { class: "sk sk-line poem", style: "width:80%" }), h("div", { class: "sk sk-line poem", style: "width:55%" }),
         h("div", { class: "sk sk-line", style: "width:40%" }))));
       try {
@@ -1497,21 +1498,21 @@
         rOut.replaceChildren(...rows.map(row => checkRow(row, rows.length, adopt(row.k))));
         YaappuUI.attach(rOut);
       } catch (e) {
-        rOut.replaceChildren(h("p", { class: "meta", text: "மீட்க முடியவில்லை: " + e.message }));
+        rOut.replaceChildren(h("p", { class: "meta", text: "மன்னிக்கவும், மீட்க முடியவில்லை: " + e.message }));
       }
     };
 
     // 3. sections
     const sIn = h("textarea", { class: "poem-in", spellcheck: "false", "aria-label": "நீண்ட பாடல்", placeholder: "நீண்ட பாடல்…" });
     const per = h("input", { class: "field", type: "number", min: "1", max: "40", value: store.get("yaappu-split") || "4", style: "width:5rem;margin:0", "aria-label": "ஒரு பகுதிக்கு அடி" });
-    const sOut = h("div", { class: "out", "data-empty": "பிரித்த அல்லது இணைத்த பாடல் இங்கே வரும்." });
+    const sOut = h("div", { class: "out", "data-empty": "பிரித்த அல்லது இணைத்த பாடல் இங்கே தோன்றும்." });
     const lineList = () => sIn.value.split("\n").map(l => l.trim()).filter(Boolean);
 
     root.replaceChildren(
       h("header", { class: "page-head" },
-        h("div", {}, h("h1", { text: "கருவிகள்" }), h("p", { text: "இடைவெளியை நீக்கவும், இலக்கணத்தால் மீட்கவும், பாவின் கட்டமைப்பைச் சோதிக்கவும்." })),
-        h("button", { class: "btn", type: "button", ic: "import", text: "அளவீட்டில் உள்ள பாடலை எல்லாக் கருவியிலும் இடு", onclick: () => {
-          const t = fromEditor(); fIn.value = t; rIn.value = t; sIn.value = t; doSquash(); toast("பாடல் கருவிகளில் இடப்பட்டது"); } })),
+        h("div", {}, h("h1", { text: "கருவிகள்" }), h("p", { text: "இடைவெளியை நீக்கலாம், இலக்கணத்தின் துணையால் மீட்கலாம், பாவின் கட்டமைப்பைச் சோதித்தும் பார்க்கலாம்." })),
+        h("button", { class: "btn", type: "button", ic: "import", text: "அளவீட்டில் உள்ள பாடலை எல்லாக் கருவிகளிலும் இட", onclick: () => {
+          const t = fromEditor(); fIn.value = t; rIn.value = t; sIn.value = t; doSquash(); toast("பாடல் எல்லாக் கருவிகளிலும் இடப்பட்டது"); } })),
       h("section", { class: "callout big" },
         h("span", { class: "glyph" }, icon("arrow-left-right")),
         h("b", { class: "t", text: "இரு திசையிலும் இயங்கும் இலக்கணம்" }),
@@ -1523,32 +1524,32 @@
         toolCard("fold-horizontal", "இடைவெளி நீக்கி · முன்னோக்கு", "இடைவெளியையும் வரி முறிவையும் நீக்கி, சுவடி போன்ற தொடர் எழுத்தாக்கும். வெற்று வரியால் பிரிந்த பகுதிகள் தனித்தனியே இருக்கும்.", false,
           fIn, fOut, fMeta,
           h("div", { class: "copyrow" },
-            copyBtn("நகலெடு", () => fOut.textContent),
-            h("button", { class: "btn primary", type: "button", ic: "send", text: "மீட்புக்கு அனுப்பு", onclick: () => { if (!fOut.textContent) return toast("முதலில் பாடலைத் தாருங்கள்", true); rIn.value = fOut.textContent; doRebuild(); rIn.scrollIntoView({ behavior: "smooth", block: "center" }); } }))),
-        toolCard("scissors", "பகுதிகளாகப் பிரி", "நீண்ட பாடலை N அடிக்கு ஒரு பகுதியாகப் பிரிக்கும்; அல்லது பகுதிகளை ஒரே பாடலாக இணைக்கும். ஒவ்வொரு பகுதியும் தனிப் பாடலாக அளக்கப்படும்.", false,
+            copyBtn("நகலெடுக்க", () => fOut.textContent),
+            h("button", { class: "btn primary", type: "button", ic: "send", text: "மீட்புக்கு அனுப்ப", onclick: () => { if (!fOut.textContent) return toast("முதலில் மேலே ஒரு பாடலைத் தாருங்கள்.", true); rIn.value = fOut.textContent; doRebuild(); rIn.scrollIntoView({ behavior: "smooth", block: "center" }); } }))),
+        toolCard("scissors", "பகுதிகளாகப் பிரிக்க", "நீண்ட பாடலை N அடிக்கு ஒரு பகுதியாகப் பிரிக்கும்; அல்லது பகுதிகளை ஒரே பாடலாக இணைக்கும். ஒவ்வொரு பகுதியும் தனிப் பாடலாக அளக்கப்படும்.", false,
           sIn,
           h("div", { class: "tool-row", style: "margin:.6rem 0 0" }, "ஒரு பகுதிக்கு", per, "அடி",
-            h("button", { class: "btn", type: "button", ic: "scissors", text: "பிரி", onclick: () => {
+            h("button", { class: "btn", type: "button", ic: "scissors", text: "பிரிக்க", onclick: () => {
               const k = Math.max(1, Math.min(40, parseInt(per.value, 10) || 4)); store.set("yaappu-split", String(k));
               const ls = lineList(), chunks = [];
               for (let i = 0; i < ls.length; i += k) chunks.push(ls.slice(i, i + k).join("\n"));
               sOut.textContent = chunks.join("\n\n"); } }),
-            h("button", { class: "btn", type: "button", ic: "merge", text: "ஒரே பாடலாக இணை", onclick: () => { sOut.textContent = lineList().join("\n"); } })),
+            h("button", { class: "btn", type: "button", ic: "merge", text: "ஒரே பாடலாக இணைக்க", onclick: () => { sOut.textContent = lineList().join("\n"); } })),
           sOut,
-          h("div", { class: "copyrow" }, copyBtn("நகலெடு", () => sOut.textContent),
-            h("button", { class: "btn primary", type: "button", ic: "scan-search", text: "அளவிடு", onclick: () => sOut.textContent ? sendToAnalyse(sOut.textContent, "பிரித்த பாடல்") : toast("முதலில் பிரியுங்கள்", true) }))),
+          h("div", { class: "copyrow" }, copyBtn("நகலெடுக்க", () => sOut.textContent),
+            h("button", { class: "btn primary", type: "button", ic: "scan-search", text: "அளவிட", onclick: () => sOut.textContent ? sendToAnalyse(sOut.textContent, "பிரித்த பாடல்") : toast("முதலில் பாடலைப் பிரித்துக்கொள்ளுங்கள்.", true) }))),
         toolCard("unfold-horizontal", "இடைவெளி மீட்பு · பின்னோக்கு · பா கட்டமைப்புச் சோதனை", "தொடர் எழுத்தைத் தந்தால், தேர்ந்த பாவின் சீர், தளை, அடி விதிகளால் மட்டும் சீர் எல்லையையும் அடியையும் மீட்கும். இடைவெளியுடன் தந்தால், உங்கள் அமைப்பையும் இலக்கணம் மீட்டதையும் அருகருகே ஒப்பிடும்.", true,
           rIn,
           h("div", { class: "tool-row", style: "margin:.6rem 0" }, "பா:", meterSel,
-            h("button", { class: "btn primary", type: "button", ic: "wand-sparkles", text: "மீட்டுச் சோதி", onclick: doRebuild }),
-            h("span", { class: "meta", text: "● உங்கள் சொல் எல்லையோடு ஒத்தது · ◆ சொல்லின் நடுவே சீர் முடிந்தது" })),
+            h("button", { class: "btn primary", type: "button", ic: "wand-sparkles", text: "மீட்டுச் சோதிக்க", onclick: doRebuild }),
+            h("span", { class: "meta", text: "● உங்கள் சொல் எல்லையோடு ஒத்தது · ◆ சொல்லின் நடுவே சீர் முடிகிறது" })),
           rOut)));
   }
   function verdictPill(r) {
     const err = r.violations.filter(v => v.severity === "error").length;
     const good = r.paa.status === "fits";
     if (!good && r.paa.paavinam) return h("span", { class: "ok", text: `◈ ${r.paa.paavinam}` });
-    return h("span", { class: good ? "ok" : err ? "no" : "nt", text: good ? `✓ ${subtype(r)}` : `${r.paa.tamil} · ${err} மீறல்` });
+    return h("span", { class: good ? "ok" : err ? "no" : "nt", text: good ? `✓ ${subtype(r)}` : `${r.paa.tamil} · ${err} திருத்தம்` });
   }
   function issueList(r) {
     const errs = r.violations.filter(v => v.severity === "error");
@@ -1558,7 +1559,7 @@
   function checkRow({ k, mine, rc, spaced }, total, adopt) {
     const sec = h("div", { class: "check-sec" });
     if (total > 1) sec.append(h("h4", { text: `பகுதி ${k + 1}` }));
-    if (!rc.seers.length) { sec.append(h("p", { class: "v-sub", text: "தமிழ் எழுத்துகள் கிடைக்கவில்லை." })); return sec; }
+    if (!rc.seers.length) { sec.append(h("p", { class: "v-sub", text: "இதில் தமிழ் எழுத்துகள் எதுவும் கிடைக்கவில்லை." })); return sec; }
     const rcCol = h("div", { class: "check-col" }, h("h4", {}, h("span", { text: "இலக்கணம் மீட்டது" }), verdictPill(rc)),
       reconstruction(mine, rc, adopt), issueList(rc));
     if (!spaced) { sec.append(h("div", { class: "check-grid" }, rcCol)); return sec; }
@@ -1570,7 +1571,7 @@
   }
 
   function tabThalai(r, verse) {
-    if (!r.thalai.length) return h("p", { class: "v-sub", text: "இரண்டு சீருக்குக் குறைவு; தளை இல்லை." });
+    if (!r.thalai.length) return h("p", { class: "v-sub", text: "இரண்டு சீர்களுக்குக் குறைவாக இருப்பதால் தளை இல்லை." });
     const counts = {};
     r.thalai.forEach(t => counts[t.label] = (counts[t.label] || 0) + 1);
     const tbl = h("table", { class: "t" }, h("thead", {}, h("tr", {}, ["#", "சீர்", "தளை", "வகை", ""].map(x => h("th", { text: x })))),
@@ -1584,7 +1585,7 @@
     return h("div", {}, h("p", { class: "v-sub", text: Object.entries(counts).map(([k, v]) => `${k} ×${v}`).join(" · ") }), tbl);
   }
   function tabThodai(r, verse) {
-    if (!r.thodai.length) return h("p", { class: "v-sub", text: "எழுத்து ஒப்புமையில் தொடை எதுவும் கிடைக்கவில்லை." });
+    if (!r.thodai.length) return h("p", { class: "v-sub", text: "எழுத்து ஒப்புமையால் காணும் தொடை எதுவும் இந்தப் பாடலில் இல்லை." });
     const groups = [
       ["monai", "மோனை", "அடிக்குள் சீர்களின் முதல் எழுத்து (இன எழுத்தும் ஒன்றாகக் கொள்ளப்படும்)"],
       ["ethukai", "எதுகை", "அடிக்குள் இரண்டாம் எழுத்து"],
@@ -1608,7 +1609,7 @@
             onclick: () => focusSeers(verse, Math.min(...t.seer_indices), Math.max(...t.seer_indices)) },
             t.value, " ", h("small", { text: `சீர் ${t.seer_indices.map(i => i + 1).join("·")}` + (t.pattern ? " · " + t.pattern : "") }))))));
     }
-    wrap.append(h("p", { class: "v-sub", text: "முரண் தொடைக்குச் சொற்பொருள் வேண்டும்; இந்தப் பாகுபாடு எழுத்து ஒப்பை மட்டும் பார்ப்பதால் அதைக் காட்டாது." }));
+    wrap.append(h("p", { class: "v-sub", text: "முரண் தொடையைக் காணச் சொற்பொருள் தெரிய வேண்டும்; அளவி எழுத்து ஒப்புமையை மட்டுமே பார்ப்பதால் அதைக் காட்டுவதில்லை." }));
     return wrap;
   }
   function tabMaathirai(r) {
@@ -1639,7 +1640,7 @@
     const kut = r.kutriyal.map(k => `${k.glyph}: ${k.reading === "otru-like" ? "ஒற்றுபோல் (½)" : "முழு உகரம்"}`).join(" · ") || "—";
     const kv = h("dl", { class: "kv" },
       h("dt", { text: "உள்ளீடு" }), h("dd", { text: r.mode === "spaced" ? "இடைவெளிகள் சொல் எல்லையாகப் பயன்படுத்தப்பட்டன" : "தொடர் எழுத்து; சொல் எல்லை ஊகிக்கப்பட்டது" }),
-      h("dt", { text: "வரிகள்" }), h("dd", { text: r.line_hints ? "புதிய வரிகள் அடி எல்லையாக எடுக்கப்பட்டன" : "வரி குறிக்கப்படவில்லை; பாவின் முறைப்படி அடி பிரிக்கப்பட்டது" }),
+      h("dt", { text: "வரிகள்" }), h("dd", { text: r.line_hints ? "புதிய வரிகள் அடி எல்லையாக எடுக்கப்பட்டன" : "வரிகள் குறிக்கப்படாததால், பாவின் முறைப்படி அடிகள் பிரிக்கப்பட்டன" }),
       h("dt", { text: "எழுத்துகள்" }), h("dd", { text: r.tokens.length }),
       h("dt", { text: "குற்றியலுகரம்" }), h("dd", { text: kut }),
       h("dt", { text: "ஓசை" }), h("dd", { text: r.paa.osai || "—" }));
@@ -1684,7 +1685,7 @@
   $("#new").addEventListener("click", () => { src.value = ""; titleIn.value = ""; state.editing = null; saveDraft(); updateCount(); setStage("input"); setTab("paste"); src.focus(); });
   $("#share").addEventListener("click", async () => {
     const url = location.origin + location.pathname + "#p=" + encodeURIComponent(state.current?.text || src.value);
-    try { await navigator.clipboard.writeText(url); toast("இணைப்பு நகலெடுக்கப்பட்டது"); } catch { toast("நகலெடுக்க முடியவில்லை", true); }
+    try { await navigator.clipboard.writeText(url); toast("இணைப்பு நகலெடுக்கப்பட்டது. யாருடனும் பகிர்ந்துகொள்ளலாம்."); } catch { toast("மன்னிக்கவும், இணைப்பை நகலெடுக்க முடியவில்லை.", true); }
   });
   $("#file").addEventListener("change", e => { loadFiles(e.target.files); e.target.value = ""; });
   for (const el of [$("#dropzone"), src]) {

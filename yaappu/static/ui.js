@@ -206,7 +206,7 @@
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
     const bar = el("div", "bar");
     const dots = el("span", "dots"); dots.append(el("i"), el("i"), el("i"));
-    dots.firstChild.title = "மூடு";
+    dots.firstChild.title = "மூட";
     dots.firstChild.style.cursor = "pointer";
     dots.firstChild.addEventListener("click", hide);
     bar.append(dots, el("span", "kind", g.kind));
@@ -333,7 +333,7 @@
       item.addEventListener("click", () => { setFont(f.key); close(); btn.focus(); });
       menu.append(item);
     }
-    const note = document.createElement("div"); note.className = "note"; note.textContent = "பாடல் வரிகள் எப்போதும் Noto Serif Tamil-இல்.";
+    const note = document.createElement("div"); note.className = "note"; note.textContent = "பாடல் வரிகள் எப்போதும் Noto Serif Tamil எழுத்துருவில் காட்டப்படும்.";
     menu.append(note);
     const open = () => { menu.classList.add("show"); btn.setAttribute("aria-expanded", "true"); menu.querySelector('[aria-checked="true"]')?.focus(); };
     const close = () => { menu.classList.remove("show"); btn.setAttribute("aria-expanded", "false"); };
