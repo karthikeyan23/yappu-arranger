@@ -47,7 +47,7 @@ These images are loaded from Wikimedia Commons at runtime. They are not stored i
 
 ## Texts
 
-The example poems are classical Tamil works in the public domain: Thirukkural, Puranaanuru, Kurunthokai, Silappathikaram, Kambaramayanam, Periyapuranam, Thiruppugazh and Moothurai.
+The example poems are classical Tamil works in the public domain: Thirukkural, Puranaanuru, Kurunthokai, Silappathikaram, Kambaramayanam, Periyapuranam, Thiruppugazh and Moothurai, and the Bhakti and Sangam poems added later. The Malaipadukadam passages follow the line-numbered text on [Tamil Wikisource](https://ta.wikisource.org/wiki/மலைபடுகடாம்).
 
 ## Lucide licence
 
