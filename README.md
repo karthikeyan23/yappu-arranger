@@ -79,7 +79,7 @@ npm run snapshots
 
 `.github/workflows/pages.yml` runs `npm test` and publishes `yaappu/static` on pushes to `main`. In the repository settings, choose **GitHub Actions** as the Pages source. All app links and assets are relative, so project sites under `https://<user>.github.io/<repository>/` work without rewriting URLs. The same directory can be deployed directly to Firebase Hosting or any other static host.
 
-The live site is served at `asaialavi.org`, set as the Pages custom domain. Its DNS is on Cloudflare: four A and four AAAA records for GitHub Pages on the apex, and `www` as a CNAME to `karthikeyan23.github.io`, all DNS-only (not proxied) so GitHub can issue and renew the HTTPS certificate. `scripts/cloudflare-dns.mjs` creates or checks those records with a Cloudflare API token limited to DNS edits on that zone.
+The live site is served at `asaialavi.org`, set as the Pages custom domain. Its DNS is on Cloudflare: four A and four AAAA records for GitHub Pages on the apex, and `www` as a CNAME to `karthikeyan23.github.io`, all DNS-only (not proxied) so GitHub can issue and renew the HTTPS certificate.
 
 ## Pipeline
 
