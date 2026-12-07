@@ -1,35 +1,35 @@
-# Yaappu Acoustic Parser
+# யாப்பு அசைப் பகுப்பாய்வி
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Test](https://github.com/karthikeyan23/yappu-arranger/actions/workflows/pages.yml/badge.svg)](https://github.com/karthikeyan23/yappu-arranger/actions/workflows/pages.yml)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Live: **https://asaialavi.org**
+நேரடித் தளம்: **https://asaialavi.org**
 
-Turns a Tamil verse (spaced or continuous) into Yaappu scansion — Venpaa, Asiriyappa, Kalippa, Vanjippa — using only phonetic and metric rules. No dictionary.
+இடைவெளியுடனோ தொடர்ச்சியான உரையாகவோ இருக்கும் தமிழ்ப் பாடலை, ஒலியியல் மற்றும் அளவு விதிகளை மட்டும் பயன்படுத்தி யாப்பு அலசல் செய்கிறது — வெண்பா, ஆசிரியப்பா, கலிப்பா, வஞ்சிப்பா. அகராதி பயன்படுத்தப்படவில்லை.
 
 ```
 text → tokens (word, line) → syllables → Asai lattice → Seer DP per paa → verdict
 ```
 
-The engine is plain JavaScript ES modules. The browser app is entirely static: scans run on the visitor's device, with no server, runtime package or build step. Spaces mark words and newlines mark adi; both are optional, though continuous text makes the parser guess word boundaries.
+இயக்கி எளிய JavaScript ES modules ஆல் எழுதப்பட்டுள்ளது. உலாவிச் செயலி முற்றிலும் நிலையானது: பகுப்பாய்வு பார்வையாளரின் சாதனத்திலேயே நடைபெறுகிறது; சேவையகம், runtime package அல்லது build step தேவையில்லை. இடைவெளிகள் சொற்களையும், புதிய வரிகள் அடிகளையும் குறிக்கின்றன; இரண்டும் கட்டாயமல்ல. இருப்பினும், தொடர்ச்சியான உரையில் பகுப்பாய்வி சொல் எல்லைகளை யூகிக்க வேண்டியிருக்கும்.
 
-## Run the static app
+## நிலையான செயலியை இயக்குதல்
 
 ```bash
 npm start
 ```
 
-Open [http://127.0.0.1:43174](http://127.0.0.1:43174). `npm start` runs a small dependency-free server for `yaappu/static` (`node scripts/serve.js 8080` picks another port); any static web server works too. The analyser is at `/alavi.html`, grammar notes at `/ilakkanam.html`, and licence notices at `/urimangal.html`. ES modules require HTTP; opening the HTML through `file://` is not supported.
+[http://127.0.0.1:43174](http://127.0.0.1:43174) என்ற முகவரியைத் திறக்கவும். `npm start`, `yaappu/static` அடைவிற்கான சார்புகளற்ற சிறு சேவையகத்தை இயக்குகிறது (`node scripts/serve.js 8080` மற்றொரு port ஐத் தேர்வுசெய்யும்); வேறு எந்த நிலையான இணையச் சேவையகத்தையும் பயன்படுத்தலாம். பகுப்பாய்வி `/alavi.html` இலும், இலக்கணக் குறிப்புகள் `/ilakkanam.html` இலும், உரிம அறிவிப்புகள் `/urimangal.html` இலும் உள்ளன. ES modules இயங்க HTTP தேவை; HTML கோப்புகளை `file://` வழியாகத் திறப்பது ஆதரிக்கப்படவில்லை.
 
-In the analyser, type or paste a poem, or load a `.txt` file (button or drag and drop). Use spaces between words, a line per adi and a blank line between sections. The link button shares the poem in the URL.
+பகுப்பாய்வியில் பாடலைத் தட்டச்சு செய்யவோ ஒட்டவோ அல்லது `.txt` கோப்பை ஏற்றவோ முடியும் (பொத்தான் அல்லது இழுத்துவிடுதல் மூலம்). சொற்களுக்கிடையே இடைவெளியும், ஒவ்வொரு அடிக்கும் ஒரு வரியும், பகுதிகளுக்கிடையே வெற்று வரியும் பயன்படுத்தவும். இணைப்புப் பொத்தான் பாடலை URL இல் பகிர உதவுகிறது.
 
-- **பகுப்பாய்வு (analysis).** A long poem gets a section map with every section's verdict and totals. Each section has seven numbered steps: எழுத்து → அசை → சீர் → தளை → அடி → தொடை → பா. The last step lists mistakes with the exact சீர் they touch and compares all four paa.
-- **கருவிகள் (tools).** Remove spaces; split a long poem into sections of N lines, or merge it into one; and check its structure as a chosen paa or the best fit.
+- **பகுப்பாய்வு.** நீண்ட பாடலுக்கு, ஒவ்வொரு பகுதியின் தீர்ப்பு மற்றும் மொத்தங்களைக் காட்டும் பகுதி வரைபடம் கிடைக்கும். ஒவ்வொரு பகுதியிலும் எழுத்து → அசை → சீர் → தளை → அடி → தொடை → பா என ஏழு எண்ணிடப்பட்ட படிகள் உள்ளன. இறுதிப் படி, பிழைகளை அவை தொடர்புடைய குறிப்பிட்ட சீர்களுடன் பட்டியலிட்டு, நான்கு பா வகைகளையும் ஒப்பிடுகிறது.
+- **கருவிகள்.** இடைவெளிகளை நீக்குதல்; நீண்ட பாடலை N வரிகள் கொண்ட பகுதிகளாகப் பிரித்தல் அல்லது ஒரே பகுதியாக இணைத்தல்; தேர்ந்தெடுத்த பா அல்லது மிகவும் பொருத்தமான பா அடிப்படையில் அதன் அமைப்பைச் சரிபார்த்தல்.
 
 ## JavaScript API
 
-No dependencies or installation are needed. Node.js 20 or newer is supported.
+எந்தச் சார்புகளும் நிறுவலும் தேவையில்லை. Node.js 20 அல்லது அதற்குப் புதிய பதிப்பு ஆதரிக்கப்படுகிறது.
 
 ```js
 import { parseVenpaa } from "./yaappu/static/engine/index.js";
@@ -41,7 +41,7 @@ const result = parseVenpaa("கற்க கசடறக் கற்பவை �
 console.log(result.toDict());
 ```
 
-`meter` may be `venpaa`, `asiriyappaa`, `kalipaa`, or `vanjipaa` to force that reading instead of choosing the best fit. `toDict()` returns a plain JSON-ready object.
+மிகவும் பொருத்தமான பாவைத் தேர்வுசெய்யாமல் ஒரு குறிப்பிட்ட வாசிப்பைக் கட்டாயப்படுத்த, `meter` மதிப்பு `venpaa`, `asiriyappaa`, `kalipaa` அல்லது `vanjipaa` ஆக இருக்கலாம். `toDict()` JSON ஆக மாற்றத்தக்க எளிய பொருளை வழங்குகிறது.
 
 ## CLI
 
@@ -52,28 +52,28 @@ node yaappu/static/cli.js --json "கற்க கசடறக் கற்ப�
 node yaappu/static/cli.js --continuous "கற்ககசடறக்கற்பவைகற்றபின்நிற்கஅதற்குத்தக"
 ```
 
-With no text argument, the CLI reads standard input. Run `npm link` if you want to invoke it as `yaappu`.
+உரை அளவுரு இல்லையெனில், CLI நிலையான உள்ளீட்டிலிருந்து வாசிக்கும். `yaappu` என்ற கட்டளையாக இயக்க விரும்பினால் `npm link` ஐ இயக்கவும்.
 
-## Tests
+## சோதனைகள்
 
 ```bash
 npm test
 ```
 
-The Node built-in test runner covers three kinds of check:
+Node இன் உள்ளமைந்த test runner மூன்று வகைச் சோதனைகளை மேற்கொள்கிறது:
 
-- **Grammar-book results** (`tests/js/grammar-book.test.js`). Answers taken from grammar and the literature, not from the engine: each வாய்பாடு name scans as itself, and the குறள், மூதுரை, குறுந்தொகை, புறநானூறு and மலைபடுகடாம் examples get their known paa. One open question is kept as a `todo` test (see the comment there).
-- **Rule checks** (`tests/js/invariants.test.js`). 250 generated poems from a fixed seed, checked against the அசை, மாத்திரை, சீர் and தளை rules restated independently in the test.
-- **Snapshots** (`tests/js/snapshots.test.js`). The full JSON result for 74 requests in `tests/fixtures/parse-snapshots.json`: every example poem plus the inputs of the original test suite. The baseline was produced by the earlier Python engine and matched the JavaScript port exactly. Snapshots catch changes; they do not prove the old answers were right.
+- **இலக்கண நூல் முடிவுகள்** (`tests/js/grammar-book.test.js`). இயக்கியிலிருந்து அல்லாமல் இலக்கண நூல்களிலும் இலக்கியங்களிலிருந்தும் எடுக்கப்பட்ட விடைகள்: ஒவ்வொரு வாய்பாட்டுப் பெயரும் அதற்கேற்ற பாவாக அலக்கப்படுகிறது; குறள், மூதுரை, குறுந்தொகை, புறநானூறு, மலைபடுகடாம் ஆகியவற்றின் எடுத்துக்காட்டுகள் அவற்றின் அறியப்பட்ட பாவைப் பெறுகின்றன. ஒரு தீர்க்கப்படாத கேள்வி `todo` சோதனையாக வைக்கப்பட்டுள்ளது (அங்குள்ள குறிப்பைப் பார்க்கவும்).
+- **விதிச் சோதனைகள்** (`tests/js/invariants.test.js`). நிலையான seed மூலம் உருவாக்கப்பட்ட 250 பாடல்கள்; சோதனையில் தனியாக மீண்டும் கூறப்பட்டுள்ள அசை, மாத்திரை, சீர், தளை விதிகளுக்கு எதிராகச் சரிபார்க்கப்படுகின்றன.
+- **Snapshots** (`tests/js/snapshots.test.js`). `tests/fixtures/parse-snapshots.json` இலுள்ள 74 கோரிக்கைகளுக்கான முழு JSON முடிவு: எடுத்துக்காட்டுப் பாடல்கள் அனைத்தும் மற்றும் அசல் சோதனைத் தொகுப்பின் உள்ளீடுகள். இந்த baseline முந்தைய Python இயக்கியால் உருவாக்கப்பட்டு, JavaScript port உடன் பூரணமாகப் பொருந்தியது. Snapshots மாற்றங்களைக் கண்டறிகின்றன; பழைய விடைகள் சரியானவை என்பதை அவை நிரூபிப்பதில்லை.
 
-After an intentional grammar change, refresh the snapshots and read which requests moved:
+நோக்கம் கொண்ட இலக்கண மாற்றத்திற்குப் பிறகு snapshots ஐப் புதுப்பித்து, எந்தக் கோரிக்கைகள் மாறின என்பதை வாசிக்கவும்:
 
 ```bash
 npm run snapshots -- --check
 npm run snapshots
 ```
 
-`--check` lists what would change and exits non-zero without writing. Only the poems you meant to affect should appear.
+`--check`, என்ன மாறும் என்பதைப் பட்டியலிட்டு, எதையும் எழுதாமல் non-zero நிலையில் வெளியேறும். நீங்கள் பாதிக்க நோக்கிய பாடல்கள் மட்டும் பட்டியலில் இருக்க வேண்டும்.
 
 ## Deploy to GitHub Pages
 
@@ -81,26 +81,26 @@ npm run snapshots
 
 The live site is served at `asaialavi.org`, set as the Pages custom domain. Its DNS is on Cloudflare: four A and four AAAA records for GitHub Pages on the apex, and `www` as a CNAME to `karthikeyan23.github.io`, all DNS-only (not proxied) so GitHub can issue and renew the HTTPS certificate.
 
-## Pipeline
+## செயல்பாட்டு வரிசை
 
-1. **Tokenizer** — Unicode grapheme clusters classified as Kural / Nedil / Otru, each carrying its word and line.
-2. **Syllables → Asai** — a syllable is a vowel plus its trailing ஒற்று. நேர் (1): a நெடில், a syllable closed by an ஒற்று (`கற்`), or a lone குறில் ending a word. நிரை (0): an open குறில் followed, in the same word, by any syllable. An Asai never crosses a word gap. Unspaced stretches may guess a word end at a cost.
-3. **Kutriyalukaram** — word-final உகரம் on a வல்லினம் is read full or as a ½-மாத்திரை ஒற்று; both readings are in the lattice.
-4. **Seer DP** — for each paa an exact dynamic programme groups Asai into Seer with the fewest rule breaks (தளை, allowed சீர், line lengths, ஈற்றுச்சீர் and signature தளை). Seers follow words unless the grammar forces a cut.
-5. **Verdict** — a paa the text satisfies wins. If none does, the closest shape wins and its தளை breaks are reported as mistakes.
-6. **Paavinam** — the twelve kin forms by line shape. When no paa fits but the lines match a பாவினம், the word-following reading becomes the scansion. This needs line breaks.
-7. **Thodai** — மோனை with இன எழுத்து, எதுகை and அளபெடை, plus அடி மோனை / எதுகை, இயைபு, அந்தாதி, இரட்டை and செந்தொடை. Letters only, so no முரண்.
+1. **Tokenizer** — Unicode grapheme cluster கள் குறில் / நெடில் / ஒற்று என வகைப்படுத்தப்பட்டு, ஒவ்வொன்றும் தன் சொல் மற்றும் வரித் தகவலைக் கொண்டிருக்கும்.
+2. **ஒலியெழுத்துகள் → அசை** — ஒரு ஒலியெழுத்து என்பது ஒரு உயிரும் அதன் பின் வரும் ஒற்றும் ஆகும். நேர் (1): நெடில், ஒற்றால் முடிந்த எழுத்து (`கற்`), அல்லது சொல்லின் இறுதியில் தனியாக வரும் குறில். நிரை (0): அதே சொல்லில் வேறு எந்த எழுத்தும் பின்தொடரும், திறந்த குறில். ஒரு அசை சொல் இடைவெளியைக் கடப்பதில்லை. இடைவெளியற்ற பகுதிகளில் குறைப்புச் செலவில் சொல் முடிவு யூகிக்கப்படலாம்.
+3. **குற்றியலுகரம்** — வல்லின மெய்யின் மேல் வரும் சொல்லிறுதி உகரம் முழுமையாகவோ அல்லது ½-மாத்திரை ஒற்றாகவோ வாசிக்கப்படும்; இரு வாசிப்புகளும் lattice இல் உள்ளன.
+4. **சீர் மாறும் நிரலாக்கம் (Seer DP)** — ஒவ்வொரு பாவிற்கும், அசைகளை மிகக் குறைந்த விதிமீறல்களுடன் சீர்களாகக் குழுவாக்க exact dynamic programme பயன்படுகிறது (தளை, அனுமதிக்கப்பட்ட சீர்கள், வரி நீளங்கள், ஈற்றுச்சீர், சிறப்புத் தளை). இலக்கணம் பிரிக்கக் கட்டாயப்படுத்தாத வரை, சீர்கள் சொல் எல்லைகளைப் பின்பற்றும்.
+5. **தீர்ப்பு** — உரை பூர்த்திசெய்யும் பா வெற்றி பெறும். எதுவும் பொருந்தாவிட்டால், மிக அருகிலுள்ள அமைப்பு தேர்ந்தெடுக்கப்பட்டு, அதன் தளை மீறல்கள் பிழைகளாக அறிவிக்கப்படுகின்றன.
+6. **பாவினம்** — வரி அமைப்பை அடிப்படையாகக் கொண்ட பன்னிரண்டு உறவு வடிவங்கள். பொருந்தும் பா இல்லையென்றாலும் வரிகள் ஒரு பாவினத்துடன் பொருந்தினால், சொல் எல்லைகளைப் பின்பற்றும் வாசிப்பே அலசலாக அமைகிறது. இதற்கு வரி முறிவுகள் தேவை.
+7. **தொடை** — இன எழுத்து கொண்ட மோனை, எதுகை, அளபெடை; மேலும் அடி மோனை / எதுகை, இயைபு, அந்தாதி, இரட்டை, செந்தொடை. எழுத்துகளை மட்டும் கருத்தில் கொள்வதால் முரண் கணக்கிடப்படுவதில்லை.
 
-## Contributing
+## பங்களித்தல்
 
-Contributions are welcome, from grammar experts as much as from programmers. Reporting a poem the app scans wrongly, with the reading a grammar book gives, is one of the most useful things you can do. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to start, and the [Code of Conduct](CODE_OF_CONDUCT.md). Security problems go through [SECURITY.md](SECURITY.md).
+நிரலாளர்களைப் போலவே இலக்கண நிபுணர்களின் பங்களிப்பையும் வரவேற்கிறோம். செயலி தவறாக அலக்கும் ஒரு பாடலையும், இலக்கண நூல் வழங்கும் வாசிப்பையும் தெரிவிப்பது மிகவும் பயனுள்ள பங்களிப்பாகும். தொடங்குவது எப்படி என [CONTRIBUTING.md](CONTRIBUTING.md) இலும், [நடத்தை விதிமுறைகள்](CODE_OF_CONDUCT.md) இலும் பார்க்கவும். பாதுகாப்புச் சிக்கல்களுக்கு [SECURITY.md](SECURITY.md) ஐப் பார்க்கவும்.
 
 தமிழிலோ ஆங்கிலத்திலோ பங்களிக்கலாம்; உங்கள் பங்களிப்பை அன்புடன் வரவேற்கிறோம்.
 
-## Licence
+## உரிமம்
 
-Copyright 2026 Karthikeyan Venkatesan. Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE).
+[Apache License, Version 2.0](LICENSE) உரிமத்தின் கீழ் வழங்கப்படுகிறது. [NOTICE](NOTICE) ஐப் பார்க்கவும்.
 
-Open-source libraries, fonts, icons and freely licensed images are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and on the in-app licence page.
+திறந்த மூல நூலகங்கள், எழுத்துருக்கள், படவுருக்கள், கட்டற்ற உரிம படிமங்கள் [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) இலும் செயலியின் உரிமப் பக்கத்திலும் பட்டியலிடப்பட்டுள்ளன.
 
-Source: https://github.com/karthikeyan23/yappu-arranger
+மூல நிரல்: https://github.com/karthikeyan23/yappu-arranger
