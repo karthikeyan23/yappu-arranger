@@ -187,7 +187,7 @@
   }
 
   /* ───────── popover ───────── */
-  const DOCS = "/ilakkanam";
+  const DOCS = "./ilakkanam.html";
   let pop = null, current = null, showT = 0, hideT = 0, pinned = false;
   function ensurePop() {
     if (pop) return pop;
@@ -218,7 +218,8 @@
     const a = el("a", "", "இலக்கணத்தில் படிக்க");
     if (window.icon) a.append(window.icon("external-link"));
     a.href = DOCS + "#" + g.doc;
-    if (location.pathname === DOCS) a.addEventListener("click", hide);
+    const docsPath = new URL(DOCS, document.baseURI).pathname;
+    if (location.pathname === docsPath || location.pathname === docsPath.replace(/\.html$/, "")) a.addEventListener("click", hide);
     else { a.target = "_blank"; a.rel = "noopener"; }
     foot.append(a, el("span", "", "Esc · மூட"));
     p.append(el("div", "arrow"), bar, body, foot);
@@ -361,7 +362,7 @@
     f.innerHTML =
       '<a href="' + REPO + '/blob/main/LICENSE" target="_blank" rel="noopener">' + ic("scale") + 'Apache 2.0 உரிமம்</a>' +
       '<a href="' + REPO + '" target="_blank" rel="noopener">' + ic("code-xml") + 'மூல நிரல் · GitHub</a>' +
-      '<a href="/urimangal">' + ic("heart") + 'திறந்த மூல நன்றி</a>';
+      '<a href="./urimangal.html">' + ic("heart") + 'திறந்த மூல நன்றி</a>';
     document.body.append(f);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", footer); else footer();

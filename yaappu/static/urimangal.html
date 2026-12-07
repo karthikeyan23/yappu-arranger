@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@300..700&family=Noto+Sans+Tamil:wght@100..900&family=Noto+Serif+Tamil:wght@400..700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="/theme.css"/>
-  <script src="/icons.js"></script>
+  <link rel="stylesheet" href="./theme.css"/>
+  <script src="./icons.js"></script>
   <script>
     try { document.documentElement.dataset.font = localStorage.getItem("yaappu-font") || "anek"; } catch (e) {}
     try {
@@ -35,11 +35,11 @@
 </head>
 <body>
   <header class="appbar">
-    <a class="brand" href="/"><span class="mark" aria-hidden="true">யா</span><span><b>யாப்பு அளவி</b><small>தமிழ்ப் பாவின் ஒலிப்புப் பகுப்பாய்வு</small></span></a>
+    <a class="brand" href="./index.html"><span class="mark" aria-hidden="true">யா</span><span><b>யாப்பு அளவி</b><small>தமிழ்ப் பாவின் ஒலிப்புப் பகுப்பாய்வு</small></span></a>
     <nav class="nav" aria-label="முதன்மை">
-      <a href="/alavi"><svg class="ic" aria-hidden="true"><use href="#i-scan-text"/></svg>அளவீடு</a>
-      <a href="/alavi#tools"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>கருவிகள்</a>
-      <a href="/ilakkanam"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>இலக்கணம்</a>
+      <a href="./alavi.html"><svg class="ic" aria-hidden="true"><use href="#i-scan-text"/></svg>அளவீடு</a>
+      <a href="./alavi.html#tools"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>கருவிகள்</a>
+      <a href="./ilakkanam.html"><svg class="ic" aria-hidden="true"><use href="#i-book-open"/></svg>இலக்கணம்</a>
       <button class="theme" id="theme" type="button">இருள்</button>
     </nav>
   </header>
@@ -101,7 +101,7 @@
       <p class="lead">படங்கள் விக்கிமீடியா காமன்சிலிருந்து நேரடியாக ஏற்றப்படுகின்றன; இந்தக் களஞ்சியத்தில் சேமிக்கப்படவில்லை. எடுத்துக்காட்டுப் பாடல்கள் (திருக்குறள், சங்க இலக்கியம், காப்பியங்கள், திருப்புகழ், மூதுரை) பொதுக் களத்தில் உள்ள பழந்தமிழ் நூல்கள்.</p>
     </section>
   </main>
-  <script src="/ui.js"></script>
+  <script src="./ui.js"></script>
   <script>
     const btn = document.getElementById("theme");
     function setTheme(t) {

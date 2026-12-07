@@ -16,11 +16,12 @@ def test_health():
 def test_home_page():
     res = client.get("/")
     assert res.status_code == 200
+    assert client.get("/index.html").status_code == 200
     assert "text/html" in res.headers["content-type"]
-    for needle in ('href="/alavi"', 'href="/alavi#tools"', 'href="/ilakkanam"', "data-poem", "/ui.js", "/theme.css"):
+    for needle in ('href="./alavi.html"', 'href="./alavi.html#tools"', 'href="./ilakkanam.html"', "data-poem", "./ui.js", "./theme.css"):
         assert needle in res.text, needle
     # Old links to "/#p=…" and "/#tools" are sent on to the analyser.
-    assert 'location.replace("/alavi" + location.hash)' in res.text and "hashchange" in res.text
+    assert 'location.replace("./alavi.html" + location.hash)' in res.text and "hashchange" in res.text
 
 
 def test_playground_page():
@@ -37,8 +38,9 @@ def test_playground_page():
         "குறள் 391",
         "இலக்கணம்",
         "Anek+Tamil",
-        "/theme.css",
-        "/parse",
+        "./theme.css",
+        "./engine/venpaa.js",
+        "parseVenpaa(text, { ignoreGaps",
     ):
         assert needle in res.text, needle
 
@@ -55,6 +57,10 @@ def test_theme_and_grammar_pages():
     icons = client.get("/icons.js")
     assert icons.status_code == 200
     assert 'id="i-scan-search"' in icons.text and "Lucide" in icons.text
+    engine = client.get("/engine/venpaa.js")
+    assert engine.status_code == 200
+    assert "javascript" in engine.headers["content-type"]
+    assert "parseVenpaa" in engine.text
     page = client.get("/ilakkanam")
     assert 'id="twoway"' in page.text
     assert "/theme.css" in page.text
@@ -112,7 +118,7 @@ def test_grammar_page_is_separate():
     for needle in ("யாப்பு இலக்கணம்", "மாத்திரை", "தளை", "தொடை", "குற்றியலுகரம்", "இடைவெளி ஊகம்"):
         assert needle in res.text, needle
     home = client.get("/alavi").text
-    assert 'href="/ilakkanam"' in home
+    assert 'href="./ilakkanam.html"' in home
     assert 'id="grammar"' not in home
 
 

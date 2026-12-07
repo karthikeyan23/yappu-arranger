@@ -10,6 +10,12 @@
         "--reload", "--reload-dir", "yaappu"
       ],
       "port": 43173
+    },
+    {
+      "name": "yaappu-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "43174", "--bind", "127.0.0.1", "--directory", "yaappu/static"],
+      "port": 43174
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "name": "yaappu",
+  "version": "0.1.0",
+  "description": "Tamil Yaappu acoustic parser for the browser and Node.js",
+  "type": "module",
+  "main": "./yaappu/static/engine/index.js",
+  "exports": {
+    ".": "./yaappu/static/engine/index.js",
+    "./engine/*": "./yaappu/static/engine/*.js"
+  },
+  "bin": {
+    "yaappu": "./yaappu/static/cli.js"
+  },
+  "scripts": {
+    "test": "node --test tests/js/*.test.js",
+    "test:python": "pytest",
+    "snapshots": "python tests/export_snapshots.py"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0"
+}
