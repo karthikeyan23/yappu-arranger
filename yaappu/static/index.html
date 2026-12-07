@@ -517,7 +517,7 @@
     </div>
   </div>
   <header class="appbar">
-    <a class="brand" href="#" data-home><span class="mark" aria-hidden="true">யா</span><span><b>யாப்பு அளவி</b><small>தமிழ்ப் பாவின் ஒலிப்புப் பகுப்பாய்வு</small></span></a>
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">யா</span><span><b>யாப்பு அளவி</b><small>தமிழ்ப் பாவின் ஒலிப்புப் பகுப்பாய்வு</small></span></a>
     <nav class="nav" aria-label="முதன்மை">
       <a href="#" data-route="analyse"><svg class="ic" aria-hidden="true"><use href="#i-scan-text"/></svg>அளவீடு</a>
       <a href="#tools" data-route="tools"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>கருவிகள்</a>
@@ -1685,7 +1685,6 @@
     const url = location.origin + location.pathname + "#p=" + encodeURIComponent(state.current?.text || src.value);
     try { await navigator.clipboard.writeText(url); toast("இணைப்பு நகலெடுக்கப்பட்டது"); } catch { toast("நகலெடுக்க முடியவில்லை", true); }
   });
-  $("[data-home]").addEventListener("click", e => { e.preventDefault(); location.hash = ""; setStage(state.last.length && state.stage === "result" ? "result" : "input"); });
   $("#file").addEventListener("change", e => { loadFiles(e.target.files); e.target.value = ""; });
   for (const el of [$("#dropzone"), src]) {
     el.addEventListener("dragover", e => { if (e.dataTransfer?.types?.includes("Files")) { e.preventDefault(); el.classList.add("drop"); } });

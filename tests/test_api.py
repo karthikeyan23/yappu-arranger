@@ -13,8 +13,18 @@ def test_health():
     assert res.json()["status"] == "ok"
 
 
-def test_playground_page():
+def test_home_page():
     res = client.get("/")
+    assert res.status_code == 200
+    assert "text/html" in res.headers["content-type"]
+    for needle in ('href="/alavi"', 'href="/alavi#tools"', 'href="/ilakkanam"', "data-poem", "/ui.js", "/theme.css"):
+        assert needle in res.text, needle
+    # Old links to "/#p=…" and "/#tools" are sent on to the analyser.
+    assert 'location.replace("/alavi" + location.hash)' in res.text and "hashchange" in res.text
+
+
+def test_playground_page():
+    res = client.get("/alavi")
     assert res.status_code == 200
     assert "text/html" in res.headers["content-type"]
     for needle in (
@@ -101,7 +111,7 @@ def test_grammar_page_is_separate():
     assert "text/html" in res.headers["content-type"]
     for needle in ("யாப்பு இலக்கணம்", "மாத்திரை", "தளை", "தொடை", "குற்றியலுகரம்", "இடைவெளி ஊகம்"):
         assert needle in res.text, needle
-    home = client.get("/").text
+    home = client.get("/alavi").text
     assert 'href="/ilakkanam"' in home
     assert 'id="grammar"' not in home
 

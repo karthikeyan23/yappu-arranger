@@ -70,6 +70,13 @@ def grammar() -> str:
     return (STATIC / "grammar.html").read_text(encoding="utf-8")
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.get("/alavi", response_class=HTMLResponse)
 def playground() -> str:
+    """The analyser: paste a poem, scan it, read the result."""
     return (STATIC / "index.html").read_text(encoding="utf-8")
+
+
+@app.get("/", response_class=HTMLResponse)
+def home() -> str:
+    """Landing page."""
+    return (STATIC / "home.html").read_text(encoding="utf-8")

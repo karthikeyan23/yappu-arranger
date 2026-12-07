@@ -33,7 +33,7 @@ python -m yaappu --continuous "கற்ககசடறக்கற்பவை�
 python -m yaappu --serve
 ```
 
-Opens [http://127.0.0.1:43173](http://127.0.0.1:43173). Type or paste a poem, or load a `.txt` file (button or drag and drop). Use spaces between words, a line per adi and a blank line between sections. It is scanned live.
+Opens the landing page at [http://127.0.0.1:43173](http://127.0.0.1:43173); the analyser is at [/alavi](http://127.0.0.1:43173/alavi) and the grammar notes at [/ilakkanam](http://127.0.0.1:43173/ilakkanam). In the analyser, type or paste a poem, or load a `.txt` file (button or drag and drop). Use spaces between words, a line per adi and a blank line between sections. It is scanned live.
 
 - **பகுப்பாய்வு (analysis).** A long poem gets a section map: every section's verdict at a glance, with totals. One section is shown at a time, as seven numbered steps: எழுத்து → அசை → சீர் → தளை → அடி → தொடை → பா. Each step has a short grammar note and this section's result. The last step lists the mistakes, with the exact சீர் they touch, and compares the section with all four paa.
 - **கருவிகள் (tools).** Remove spaces; split a long poem into sections of N lines, or merge it into one; and a structure check. The check reads a section, or all of them, as a chosen paa (or the best fit). It shows whether your own spacing and lines fit that paa, beside the layout grammar alone recovers once every space is removed.
