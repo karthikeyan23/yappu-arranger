@@ -2,19 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "yaappu",
-      "runtimeExecutable": ".venv/bin/python",
-      "runtimeArgs": [
-        "-m", "uvicorn", "yaappu.api:app",
-        "--host", "127.0.0.1", "--port", "43173",
-        "--reload", "--reload-dir", "yaappu"
-      ],
-      "port": 43173
-    },
-    {
       "name": "yaappu-static",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "43174", "--bind", "127.0.0.1", "--directory", "yaappu/static"],
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve.js", "43174"],
       "port": 43174
     }
   ]

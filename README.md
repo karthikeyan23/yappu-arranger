@@ -8,17 +8,15 @@ Turns a Tamil verse (spaced or continuous) into Yaappu scansion — Venpaa, Asir
 text → tokens (word, line) → syllables → Asai lattice → Seer DP per paa → verdict
 ```
 
-The engine is plain JavaScript ES modules. The browser app is entirely static: scans run on the visitor's device, with no server, runtime package, Python download or build step. Spaces mark words and newlines mark adi; both are optional, though continuous text makes the parser guess word boundaries.
+The engine is plain JavaScript ES modules. The browser app is entirely static: scans run on the visitor's device, with no server, runtime package or build step. Spaces mark words and newlines mark adi; both are optional, though continuous text makes the parser guess word boundaries.
 
 ## Run the static app
 
-Serve `yaappu/static` with any static web server, for example:
-
 ```bash
-python3 -m http.server 43173 --directory yaappu/static
+npm start
 ```
 
-Open [http://127.0.0.1:43173](http://127.0.0.1:43173). The analyser is at `/alavi.html`, grammar notes at `/ilakkanam.html`, and licence notices at `/urimangal.html`. ES modules require HTTP; opening the HTML through `file://` is not supported.
+Open [http://127.0.0.1:43174](http://127.0.0.1:43174). `npm start` runs a small dependency-free server for `yaappu/static` (`node scripts/serve.js 8080` picks another port); any static web server works too. The analyser is at `/alavi.html`, grammar notes at `/ilakkanam.html`, and licence notices at `/urimangal.html`. ES modules require HTTP; opening the HTML through `file://` is not supported.
 
 In the analyser, type or paste a poem, or load a `.txt` file (button or drag and drop). Use spaces between words, a line per adi and a blank line between sections. The link button shares the poem in the URL.
 
@@ -39,7 +37,7 @@ const result = parseVenpaa("கற்க கசடறக் கற்பவை �
 console.log(result.toDict());
 ```
 
-`meter` may be `venpaa`, `asiriyappaa`, `kalipaa`, or `vanjipaa` to force that reading instead of choosing the best fit. `toDict()` returns the same JSON shape as the original Python engine.
+`meter` may be `venpaa`, `asiriyappaa`, `kalipaa`, or `vanjipaa` to force that reading instead of choosing the best fit. `toDict()` returns a plain JSON-ready object.
 
 ## CLI
 
@@ -52,25 +50,26 @@ node yaappu/static/cli.js --continuous "கற்ககசடறக்கற்�
 
 With no text argument, the CLI reads standard input. Run `npm link` if you want to invoke it as `yaappu`.
 
-## Tests and Python parity
+## Tests
 
 ```bash
 npm test
 ```
 
-The Node built-in test runner covers the grammar modules, CLI and static pages. It also checks full JSON results against `tests/fixtures/parse-snapshots.json`: 74 unique requests covering all 33 example poems and the Python test inputs.
+The Node built-in test runner covers three kinds of check:
 
-Python is retained as the reference implementation. To regenerate the snapshots after an intentional reference change:
+- **Grammar-book results** (`tests/js/grammar-book.test.js`). Answers taken from grammar and the literature, not from the engine: each வாய்பாடு name scans as itself, and the குறள், மூதுரை, குறுந்தொகை, புறநானூறு and மலைபடுகடாம் examples get their known paa. One open question is kept as a `todo` test (see the comment there).
+- **Rule checks** (`tests/js/invariants.test.js`). 250 generated poems from a fixed seed, checked against the அசை, மாத்திரை, சீர் and தளை rules restated independently in the test.
+- **Snapshots** (`tests/js/snapshots.test.js`). The full JSON result for 74 requests in `tests/fixtures/parse-snapshots.json`: every example poem plus the inputs of the original test suite. The baseline was produced by the earlier Python engine and matched the JavaScript port exactly. Snapshots catch changes; they do not prove the old answers were right.
+
+After an intentional grammar change, refresh the snapshots and read which requests moved:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
-pytest
-python tests/export_snapshots.py
+npm run snapshots -- --check
+npm run snapshots
 ```
 
-The old playground and HTTP API remain available during the parity period with `python -m yaappu --serve`. The static app itself never calls that API.
+`--check` lists what would change and exits non-zero without writing. Only the poems you meant to affect should appear.
 
 ## Deploy to GitHub Pages
 

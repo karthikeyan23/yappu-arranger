@@ -251,7 +251,7 @@ function solve(profile, ctx) {
         if (!seen || cost < seen.cost) {
           best.set(key, { cost, backKey: stateId, opt });
           // A key enters `best` and `byNode` together, so a new key is the only one to queue.
-          // This keeps Python's first-seen order without scanning the node's list.
+          // This keeps first-seen order, which decides ties, without scanning the node's list.
           if (!seen) {
             if (!byNode.has(opt.end)) byNode.set(opt.end, []);
             byNode.get(opt.end).push(next);

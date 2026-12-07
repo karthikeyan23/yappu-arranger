@@ -12,9 +12,9 @@
     "yaappu": "./yaappu/static/cli.js"
   },
   "scripts": {
+    "start": "node scripts/serve.js",
     "test": "node --test tests/js/*.test.js",
-    "test:python": "pytest",
-    "snapshots": "python tests/export_snapshots.py"
+    "snapshots": "node scripts/export-snapshots.js"
   },
   "engines": {
     "node": ">=20"

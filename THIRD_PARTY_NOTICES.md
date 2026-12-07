@@ -2,30 +2,9 @@
 
 Yaappu Alavi is licensed under the [Apache License 2.0](LICENSE). It uses the open-source components below. Each one stays under its own licence.
 
-## Python runtime dependencies
+## Code dependencies
 
-These are installed from PyPI by `pip install .`. None of them is copied into this repository.
-
-| Package | Licence | Project |
-|---|---|---|
-| FastAPI | MIT | https://github.com/fastapi/fastapi |
-| Starlette | BSD-3-Clause | https://github.com/Kludex/starlette |
-| Pydantic, pydantic-core | MIT | https://github.com/pydantic/pydantic |
-| Uvicorn (`uvicorn[standard]`) | BSD-3-Clause | https://uvicorn.dev |
-| uvloop | MIT or Apache-2.0 | https://github.com/MagicStack/uvloop |
-| httptools | MIT | https://github.com/MagicStack/httptools |
-| websockets | BSD-3-Clause | https://github.com/python-websockets/websockets |
-| watchfiles | MIT | https://github.com/samuelcolvin/watchfiles |
-| python-dotenv | BSD-3-Clause | https://github.com/theskumar/python-dotenv |
-| PyYAML | MIT | https://pyyaml.org |
-| click | BSD-3-Clause | https://github.com/pallets/click |
-| AnyIO | MIT | https://github.com/agronholm/anyio |
-| h11 | MIT | https://github.com/python-hyper/h11 |
-| idna | BSD-3-Clause | https://github.com/kjd/idna |
-| annotated-types, annotated-doc, typing-inspection | MIT | https://github.com/pydantic |
-| typing-extensions | PSF-2.0 | https://github.com/python/typing_extensions |
-
-Development only (tests; not shipped): pytest (MIT), HTTPX and httpcore (BSD-3-Clause), pluggy and iniconfig (MIT), packaging (Apache-2.0 or BSD-2-Clause), certifi (MPL-2.0).
+None. The engine, app and CLI are plain JavaScript with no third-party packages. Tests use the test runner built into Node.js.
 
 ## Browser assets
 
